@@ -1,0 +1,40 @@
+{
+  "description": "Curated mevzuat.gov.tr corpus: internet/e-commerce law (v1). Tertip is the Dustur series used in the PDF URL pattern mevzuatmetin/1.{tertip}.{no}.pdf. Related yonetmelik (secondary legislation) are a planned addition; their mevzuat tur codes need verification first.",
+  "documents": [
+    {
+      "mevzuat_no": "6563",
+      "tertip": 5,
+      "title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+      "short_name": "E-Ticaret Kanunu",
+      "year": 2015
+    },
+    {
+      "mevzuat_no": "5809",
+      "tertip": 5,
+      "title": "5809 sayılı Elektronik Haberleşme Kanunu",
+      "short_name": "Elektronik Haberleşme Kanunu",
+      "year": 2008
+    },
+    {
+      "mevzuat_no": "6698",
+      "tertip": 5,
+      "title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+      "short_name": "KVKK",
+      "year": 2016
+    },
+    {
+      "mevzuat_no": "5651",
+      "tertip": 5,
+      "title": "5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun",
+      "short_name": "İnternet Kanunu",
+      "year": 2007
+    },
+    {
+      "mevzuat_no": "7194",
+      "tertip": 5,
+      "title": "Dijital Hizmet Vergisi ile Bazı Kanunlarda ve 375 sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılması Hakkında Kanun",
+      "short_name": "Dijital Hizmet Vergisi Kanunu",
+      "year": 2019
+    }
+  ]
+}

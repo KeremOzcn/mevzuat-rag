@@ -17,6 +17,7 @@ DEFAULT_TOP_K = 6
 @dataclass(frozen=True)
 class RetrievedChunk:
     id: str
+    mevzuat_no: str
     law_title: str
     article_label: str | None
     article_number: int | None
@@ -66,6 +67,7 @@ class ChunkRetriever:
             chunks.append(
                 RetrievedChunk(
                     id=chunk_id,
+                    mevzuat_no=metadata.get("mevzuat_no", ""),
                     law_title=metadata.get("law_title", ""),
                     article_label=metadata.get("article_label"),
                     article_number=metadata.get("article_number"),

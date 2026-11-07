@@ -29,8 +29,52 @@ Two differentiators in one repo:
 - [x] Vector index: ChromaDB + local bge-m3 embeddings (cosine, incremental upsert)
 - [x] Retrieval + citation-enforced generation with canonical refusals
 - [x] Multi-turn sessions (query rewriting from the last 6 turns) + Gradio interface
-- [ ] Golden-set evaluation: hit@k, MRR, citation validity, faithfulness *(Week 3)*
-- [ ] Public deployment *(Week 4 — see [ADR-0004](docs/adr/0004-local-first-generation-via-ollama.md) for the local-generation wrinkle)*
+- [x] Golden-set evaluation: 46 questions (40 answerable + 6 refusal probes), hit@k/MRR,
+      citation validity, refusal correctness — numbers below
+- [x] Deployment packaging (`Dockerfile`, [DEPLOY.md](DEPLOY.md)); public Space creation
+      left as a one-click step for the repo owner
+
+## Evaluation
+
+Hand-built golden set: **46 questions** — 40 answerable (24 Turkish, 16 English)
+with known statute+article, 6 out-of-corpus probes that must trigger the
+canonical refusal. Retrieval is scored at the article level (any chunk of the
+expected article counts). Regenerate with:
+
+```bash
+uv run python -m mevzuat_rag.eval                  # both stages
+uv run python -m mevzuat_rag.eval --retrieval-only # embeddings only, ~2 s
+```
+
+| retrieval mode (40 answerable Qs) | hit@1 | hit@3 | hit@5 | mrr@10 |
+|---|---|---|---|---|
+| dense top-6 (app default) | 0.875 | 0.950 | 0.950 | 0.9125 |
+| dense top-10 | 0.875 | 0.950 | 0.950 | 0.9125 |
+| lexical-rescue rerank of top-20 | 0.725 | 0.925 | 0.925 | 0.8208 |
+
+The lexical-rescue experiment is an honest negative result: overlap-based
+reranking penalizes paraphrased questions and lost to plain dense retrieval,
+so it is not the default. Answer-side metrics come from running the full
+pipeline (local `qwen2.5:7b`) on all 46 questions, each with a fresh session;
+full per-question detail is committed at
+[`docs/eval-report.json`](docs/eval-report.json).
+
+| answer checks (46 questions) | value |
+|---|---|
+| refusal correctness — out-of-corpus → refuse, in-corpus → answer | **0.935** |
+| citation validity — every `[n]` marker resolves to a retrieved chunk | **0.973** |
+| cited-article match — expected article among cited sources | **0.850** |
+
+Error analysis (the interesting part):
+- **2 false refusals** on in-corpus questions (`g008`, `g032`) — the model
+  chose the canonical refusal where the answer existed in context.
+- **1 missed refusal**: a KDV-rate question was answered by blending the
+  *digital services tax* chunks into an answer about a different tax — the
+  exact over-generalization the citation contract exists to expose.
+- **1 invalid citation** (`[7]`, `[8]` from a 6-chunk context) — caught
+  mechanically, as designed.
+- Article-level misses (`0.85 → 0.935` achievable) are mostly the model
+  citing a *related* article of the same law instead of the expected one.
 
 ## How it works
 
@@ -71,6 +115,12 @@ uv run python -m mevzuat_rag.app             # Gradio UI on http://127.0.0.1:786
 
 Tests: `uv run pytest`. Lint: `uv run ruff check .`.
 Model and endpoint overrides live in `.env` (see [`.env.example`](.env.example)).
+
+## Deployment
+
+See [DEPLOY.md](DEPLOY.md): a self-contained Docker image (Ollama + models
+baked in), Hugging Face Spaces steps, and the trade-offs of running
+generation locally ([ADR-0004](docs/adr/0004-local-first-generation-via-ollama.md)).
 
 ## Corpus
 

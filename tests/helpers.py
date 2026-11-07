@@ -3,19 +3,32 @@
 from mevzuat_rag.chat.retriever import RetrievedChunk
 
 
+def _label_from_id(chunk_id: str) -> str | None:
+    slug = chunk_id.split(":")[1]
+    if slug == "preamble":
+        return None
+    words = slug.split("-")
+    if words[0] in ("gecici", "ek"):
+        return f"{words[0].upper()} MADDE {words[-1]}"
+    return f"MADDE {words[-1]}"
+
+
 def make_chunk(
     chunk_id: str = "6563:madde-5:1",
-    text: str = "MADDE 5 – (1) Aracı hizmet sağlayıcılar kimlik doğrulama yükümlülüğü altındadır.",
-    article_label: str | None = "MADDE 5",
+    text: str = "",
+    article_label: str | None = None,
     law_title: str = "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
     source_url: str = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5",
     distance: float = 0.2,
 ) -> RetrievedChunk:
+    if not text:
+        text = f"{_label_from_id(chunk_id) or 'Preamble'} – örnek hüküm metni."
     return RetrievedChunk(
         id=chunk_id,
+        mevzuat_no=chunk_id.split(":")[0],
         law_title=law_title,
-        article_label=article_label,
-        article_number=5 if article_label == "MADDE 5" else None,
+        article_label=article_label if article_label is not None else _label_from_id(chunk_id),
+        article_number=None,
         source_url=source_url,
         text=text,
         distance=distance,
@@ -74,6 +87,7 @@ def chroma_response(chunks: list[RetrievedChunk]) -> dict:
         "metadatas": [
             [
                 {
+                    "mevzuat_no": chunk.mevzuat_no,
                     "law_title": chunk.law_title,
                     "article_label": chunk.article_label,
                     "article_number": chunk.article_number,

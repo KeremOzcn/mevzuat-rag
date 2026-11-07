@@ -1,0 +1,655 @@
+{
+  "generated_at": "2026-11-07T13:07:08+00:00",
+  "chat_model": "qwen2.5:7b",
+  "embed_model": "bge-m3",
+  "golden_set": {
+    "total": 46,
+    "answerable": 40,
+    "unanswerable": 6
+  },
+  "answers": {
+    "n": 46,
+    "n_answerable": 40,
+    "n_unanswerable": 6,
+    "refusal_correctness": 0.9348,
+    "citation_validity": 0.973,
+    "cited_article_match": 0.85,
+    "n_with_markers": 37,
+    "seconds": 214.9
+  },
+  "answers_detail": [
+    {
+      "id": "g001",
+      "question": "Ticari elektronik ileti göndermek için hangi koşullar gereklidir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5",
+        "MADDE 6",
+        "MADDE 7"
+      ],
+      "expected_article": "MADDE 6",
+      "text": "Ticari elektronik ileti göndermek için aşağıdaki koşullar gereklidir:\n\n- Alıcının önceden verilen onayla ileti gönderilebilir. Bu onay, yazılı veya elektronik iletişim araçları üzerinden alınabilir. [1]\n\n- Esnaf ve tacirlere önceden onay alınmaksızın ticari elektronik iletiler gönderilebilir. [1]\n\n- İleti gönderildikten sonra alıcıdan gelen onay veya reddi iletilen içeriğe uygun olmalıdır. [3]\n\n- İletide alıcının iletişim bilgileri ve haberleşmenin türüne göre gerekli bilgiler yer almalıdır. [2] [3]"
+    },
+    {
+      "id": "g002",
+      "question": "Alıcı, ticari elektronik ileti almayı reddettiğinde hizmet sağlayıcı ne yapmalıdır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 7"
+      ],
+      "expected_article": "MADDE 8",
+      "text": "Alıcı, ticari elektronik ileti almayı reddettiğinde, hizmet sağlayıcı ret bildiriminin elektronik iletişim araçlarıyla kolay ve ücretsiz olarak iletilmesini ve gönderdiği iletide buna ilişkin gerekli bilgileri sunması yükümlüdür. [2]"
+    },
+    {
+      "id": "g003",
+      "question": "Ticari elektronik iletinin içeriği nasıl olmalıdır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 7"
+      ],
+      "expected_article": "MADDE 7",
+      "text": "Ticari elektronik iletinin içeriği, alıcıdan alınan onaya uygun olmalıdır. Ayrıca, haberleşmenin türüne bağlı olarak, iletinin konu su, amacı ve başkası adına yapılması hâlinde kimin adına yapıldığına ilişkin bilgilere de yer verilir. [1]"
+    },
+    {
+      "id": "g004",
+      "question": "Ticari iletişimde hangi bilgilerin sunulması gerekir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 5",
+      "text": "Ticari iletişimde, ve bu iletişimin adına yapıldığı gerçek ya da tüzel kişinin açıkça belirlenebilir olmasını sağlayan bilgiler sunulmalıdır. Ayrıca, indirim ve hediye gibi promosyonlar ile promosyon amaçlı yarışma veya oyunların bu niteliği de açıkça belirlenebilmeli, bunlara katılımın ve bunlardan faydalanmanın şartlarına kolayca ulaşılabilmeli ve bu şartlar açık ve şüpheye yer bırakmayacak şekilde anlaşılır olmalıdır. [1]"
+    },
+    {
+      "id": "g005",
+      "question": "Bir defada birden fazla kişiye onaysız ticari elektronik ileti gönderilirse ceza nasıl artar?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 12"
+      ],
+      "expected_article": "MADDE 12",
+      "text": "[1] Bir defada birden fazla kişiye onaysız ticari elektronik ileti gönderilmesi hâlinde, idari para cezası on katına kadar artırılarak uygulanır."
+    },
+    {
+      "id": "g006",
+      "question": "İdari para cezalarını verme yetkisi kime aittir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 12"
+      ],
+      "expected_article": "MADDE 12",
+      "text": "Bakanlığa aittir. Bu yetki, merkezde Bakanlığın ilgili genel müdürlüğüne, taşrada ise Bakanlığın il müdürlüklerine devredilebilir. [1]"
+    },
+    {
+      "id": "g007",
+      "question": "Bakanlığın elektronik ticaretle ilgili görevleri nelerdir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 11"
+      ],
+      "expected_article": "MADDE 11",
+      "text": "Bakanlığın elektronik ticaretle ilgili görevleri şunlardır:\n\n- Bu Kanunun uygulanmasını ve elektronik ticaretin gelişimini sağlamaya,\n- Etkin ve adil rekabet ortamını korumaya,\n- Hizmet sağlayıcı ve aracı hizmet sağlayıcının faaliyetlerine yönelik düzenleme yapmaya ve\n- Aracılık sözleşmesinde yer verilmesi zorunlu unsurları belirlemeye yetkili olma. [1]"
+    },
+    {
+      "id": "g008",
+      "question": "Aracı hizmet sağlayıcı, hizmet sağlayıcının içeriğini kontrol etmekle yükümlü müdür?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": "MADDE 9",
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+    },
+    {
+      "id": "g009",
+      "question": "6563 sayılı Kanun ne zaman yürürlüğe girmiştir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 15"
+      ],
+      "expected_article": "MADDE 15",
+      "text": "6563 sayılı Kanun, MADDE 15’te belirtilen 1/5/2015 tarihinde yürürlüğe girmiştir. [6]"
+    },
+    {
+      "id": "g010",
+      "question": "Elektronik ticaretle ilgili denetim nasıl yapılır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 11",
+        "MADDE 59"
+      ],
+      "expected_article": "MADDE 11",
+      "text": "Elektronik ticaretle ilgili denetim, 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun, MADDE 11 [1] ve 5809 sayılı Elektronik Haberleşme Kanunu, MADDE 59 [5] hükümlerine göre yapılır. \n\nBakanlık, denetim yapmaya ve denetim sonuçlarını açıklamaya yetkilidir. Ayrıca, özel uzmanlık veya teknik bilgi gerektiren durumlarda bilirkişi görevlendirme usul ve esasları da belirleyebilir. [1]\n\nKurum, ihbar veya şikayet üzerine veya kendisine intikal eden bilgiye dayanarak, elektronik haberleşme sektöründe yer alan gerçek ve tüzel kişileri denetleyebilir. Bu denetimlerde gerekli gördüğü hallerde, mahallinde de inceleme yapabilir ve/ora yaptırabilir. [5]"
+    },
+    {
+      "id": "g011",
+      "question": "Do recipients have the right to refuse commercial electronic messages?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [
+        8,
+        7
+      ],
+      "cited_articles": [],
+      "expected_article": "MADDE 8",
+      "text": "Evet, alıcılar ticari elektronik iletileri almayı reddetme hakkı vardır. Bu hakkı kullanmak için hiçbir gerekçe belirtmek zorunlu değildir. [8] [7]"
+    },
+    {
+      "id": "g012",
+      "question": "Under what conditions may commercial electronic messages be sent to recipients?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 6"
+      ],
+      "expected_article": "MADDE 6",
+      "text": "Ticari elektronik iletiler, alıcılara önceden onayları alınmak kaydıyla gönderilebilir. Bu onay, yazılı olarak veya her türlü elektronik iletişim araçlarıyla alınabilir. Alıcı ile iletişime geçilmesi amacıyla alıcının iletişim bilgilerini vermesi hâlinde, temin edilen mal veya hizmetlere ilişkin değişiklik, kullanım ve bakıma yönelik ticari elektronik iletiler için ayrıca onay alınmaz. [1]"
+    },
+    {
+      "id": "g013",
+      "question": "Is the intermediary service provider obliged to monitor the content and services provided by the service provider?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 9",
+      "text": "[2] Yer sağlayıcı, yer sağladığı içeriği kontrol etmek veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir. [2]"
+    },
+    {
+      "id": "g014",
+      "question": "Kişisel verilerin işlenmesinin genel ilkeleri nelerdir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 4"
+      ],
+      "expected_article": "MADDE 4",
+      "text": "Kişisel verilerin işlenmesinin genel ilkeleri, 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 4 sayesinde belirtilmiştir:\n\nMADDE 4- (1) Kişisel veriler, ancak bu Kanunda ve diğer kanunlarda öngörülen usul ve esaslara uygun olarak işlenebilir. (2) Kişisel verilerin işlenmesinde aşağıdaki ilkelere uyulması zorunludur: a) Hukuka ve dürüstlük kurallarına uygun olma. b) Doğru ve gerektiğinde güncel olma. c) Belirli, açık ve meşru amaçlar için işlenme. ç) İşlendikleri amaçla bağlantılı, sınırlı ve ölçülü olma. d) İlgili mevzuatta öngörülen veya işlendikleri amaç için gerekli olan süre kadar muhafaza edilme. [1]"
+    },
+    {
+      "id": "g015",
+      "question": "Açık rıza olmaksızın kişisel veriler işlenebilir mi?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 5",
+      "text": "Açık rıza olmaksızın kişisel veriler işlenemez. Ancak, Kanun 6698, MADDE 5-1 numaralı maddede belirtilen şartlardan birinin varlığı hâlinde, ilgili kişinin açık rızası aranmaksızın kişisel verilerinin işlenmesi mümkündür. [1]"
+    },
+    {
+      "id": "g016",
+      "question": "Özel nitelikli kişisel veri hangi bilgileri kapsar?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 6"
+      ],
+      "expected_article": "MADDE 6",
+      "text": "[1] \n\nMADDE 6- (1) Kişilerin ırkı, etnik kökeni, siyasi düşüncesi, felsefi inancı, dini, mezhebi veya diğer inançları, kılık ve kıyafeti, dernek, vakıf ya da sendika üyeliği, sağlığı, cinsel hayatı, ceza mahkûmiyeti ve güvenlik tedbirleriyle ilgili verileri ile biyometrik ve genetik verileri özel nitelikli kişisel veridir."
+    },
+    {
+      "id": "g017",
+      "question": "Veri toplanması sırasında veri sorumlusunun bilgilendirme yükümlülüğü nelerdir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 10"
+      ],
+      "expected_article": "MADDE 10",
+      "text": "Veri toplanması sırasında veri sorumlusunun bilgilendirme yükümlülüğü, 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 10 [1] tarafından belirtilmiştir. Bu madde, veri sorumlusu veya yetkilendirdiği kişi, ilgili kişilere aşağıdaki bilgileri vermekle yükümlü olduğunu belirtmektedir:\n\na) Veri sorumlusunun ve varsa temsilcisinin kimliği,\nb) İşlenen kişisel verilerin hangi amaçla işleneceği,\nc) İşlenen kişisel verilerin kimlere ve hangi amaçla aktarılabileceği,\nd) Kişisel veri toplamanın yöntemi ve hukuki sebebi,\ne) 11. maddede sayılan diğer hakları."
+    },
+    {
+      "id": "g018",
+      "question": "İlgili kişinin veri sorumlusuna başvurarak hangi hakları vardır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 11"
+      ],
+      "expected_article": "MADDE 11",
+      "text": "Herkes, veri sorumlusuna başvurarak kendisiyle ilgili; a) Kişisel veri işlenip işlenmediğini öğrenme, b) Kişisel verileri işlenmişse buna ilişkin bilgi talep etme, c) Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, ç) Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme, d) Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme, e) 7 nci maddede öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme, f) (d) ve (e) bentleri uyarınca yapılan işlemlerin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme, g) İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme, ğ) Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme haklarına sahiptir. [1]"
+    },
+    {
+      "id": "g019",
+      "question": "Veri sorumlusunun veri güvenliğine ilişkin yükümlülükleri nelerdir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": "MADDE 12",
+      "text": "Veri sorumlusu, kişisel verilerin güvenliğini sağlamak için aşağıdaki yükümlülükleri yerine getirmek zorundadır:\n\n- Uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbirleri almak [1, 12.1].\n- Kişisel verilerin kendi adına başka bir gerçek veya tüzel kişi tarafından işlenmesi hâlinde, birinci fıkrada belirtilen tedbirlerin alınması hususunda bu kişilerle birlikte müştereken sorumlu olmak [1, 12.2].\n- Kendi kurumunda veya kuruluşunda, bu Kanun hükümlerinin uygulanmasını sağlamak amacıyla gerekli denetimleri yapmak veya yaptırmak [1, 12.3].\n- Öğrendikleri kişisel verileri bu Kanun hükümlerine aykırı olarak başkasına açıklayamaz ve işleme amacı dışında kullanamazlar. Bu yükümlülük görevden ayrılmalarından sonra da devam eder [1, 12.4].\n- İşlenen kişisel verilerin kanuni olmayan yollarla başkaları tarafından elde edilmesi hâlinde, veri sorumlusu bu durumu en kısa sürede ilgilisine ve Kurula bildirir. Kurul, gerekmesi hâlinde bu durumu, kendi internet sitesinde ya da uygun göreceği başka bir yöntemle ilan edebilir [1, 12.5]."
+    },
+    {
+      "id": "g020",
+      "question": "KVKK'da açık rıza nasıl tanımlanır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 3"
+      ],
+      "expected_article": "MADDE 3",
+      "text": "[1] Açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder."
+    },
+    {
+      "id": "g021",
+      "question": "İlgili kişi veri sorumlusuna taleplerini nasıl iletir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 13"
+      ],
+      "expected_article": "MADDE 13",
+      "text": "İlgili kişi, bu Kanunun uygulanmasıyla ilgili taleplerini yazılı olarak veya Kurulun belirleyeceği diğer yöntemlerle veri sorumlusuna iletir. [1]"
+    },
+    {
+      "id": "g022",
+      "question": "Can personal data be processed without the explicit consent of the data subject?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 5",
+      "text": "Evet, bazı koşullarda kişisel verilerin açık rızası olmadan işlenmesi mümkündür. Bu koşullar, 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 5 incisinde belirtilmiştir:\n\na) Kanunlarda açıkça öngörülmesi.\n\nb) Fiili imkânsızlık nedeniyle rızasını açıklayamayacak durumda bulunan veya rızasına hukuki geçerlilik tanınmayan kişinin, kendisinin ya da bir başkasının hayatı veya beden bütünlüğünün korunması için zorunlu olması.\n\nc) Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması kaydıyla, sözleşmenin taraflarına ait kişisel verilerin işlenmesinin gerekli olması.\n\nç) Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması.\n\nd) İlgili kişinin kendisi tarafından alenileştirilmiş olması.\n\ne) Bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması.\n\nf) İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması. [1]"
+    },
+    {
+      "id": "g023",
+      "question": "What rights does a data subject have when applying to the data controller?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 11"
+      ],
+      "expected_article": "MADDE 11",
+      "text": "Herkes, veri sorumlusuna başvurarak kendisiyle ilgili; a) Kişisel veri işlenip işlenmediğini öğrenme, b) Kişisel verileri işlenmişse buna ilişkin bilgi talep etme, c) Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, ç) Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme, d) Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme, e) 7 nci maddede öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme, f) (d) ve (e) bentleri uyarınca yapılan işlemlerin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme, g) İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme, ğ) Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme haklarına sahiptir. [1]"
+    },
+    {
+      "id": "g024",
+      "question": "What are the data controller's obligations regarding data security?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 12"
+      ],
+      "expected_article": "MADDE 12",
+      "text": "[1] Veri sorumlusu, a) Kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, b) Kişisel verilere hukuka aykırı olarak erişilmesini önlemek, c) Kişisel verilerin muhafazasını sağlamak, amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbirleri almak zorundadır. [1] Veri sorumlusu, kendi kurum veya kuruluşunda, bu Kanun hükümlerinin uygulanmasını sağlamak amacıyla gerekli denetimleri yapmak veya yaptırmak zorundadır. [1] Veri sorumluları ile veri işleyen kişiler, öğrendikleri kişisel verileri bu Kanun hükümlerine aykırı olarak başkasına açıklayamaz ve işleme amacı dışında kullanamazlar. Bu yükümlülük görevden ayrılmalarından sonra da devam eder. [1] İşlenen kişisel verilerin kanuni olmayan yollarla başkaları tarafından elde edilmesi hâlinde, veri sorumlusu bu durumu en kısa sürede ilgilisine ve Kurula bildirir."
+    },
+    {
+      "id": "g025",
+      "question": "Yer sağlayıcı, barındırdığı içeriği kontrol etmekle yükümlü müdür?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 5",
+      "text": "[1] Yer sağlayıcı, barındırdığı içeriği kontrol etmekle yükümlü değildir."
+    },
+    {
+      "id": "g026",
+      "question": "İnternette içerik çıkarma veya erişim engelleme kararı hangi durumlarda verilir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 8"
+      ],
+      "expected_article": "MADDE 8",
+      "text": "İnternette içerik çıkarma veya erişim engelleme kararı, içeriği belirtilen suçları oluşturduğu yorumda yeterli şüphe sebebi bulunan yayınlarla ilgili olarak verilebilir. Bu kararı, Başkan tarafından verilebilir ve genellikle dört saat içinde yerine getirilmeye çalışılır. [1] [2]"
+    },
+    {
+      "id": "g027",
+      "question": "Is a hosting provider required to investigate whether hosted content is unlawful?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 5",
+      "text": "[1] Yer sağlayıcı, yer sağladığı içeriği kontrol etmek veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir."
+    },
+    {
+      "id": "g028",
+      "question": "Which publications are subject to content removal or access blocking decisions?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 8"
+      ],
+      "expected_article": "MADDE 8",
+      "text": "İnternet ortamında yapılan ve içeriği aşağıdaki suçları oluşturduğu hususunda yeterli şüphe sebebi bulunan yayınlarla ilgili olarak içeriğin çıkarılmasına ve/veya erişimin engellenmesine karar verilir:\n\na) 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununda yer alan; 1) İntihara yönlendirme (madde 84), 2) Çocukların cinsel istismarı (madde 103, birinci fıkra), 3) Uyuşturucu veya uyarıcı madde kullanılmasını kolaylaştırma (madde 190), 4) Sağlık için tehlikeli madde temini (madde 194), 5) Müstehcenlik (madde 226),\n\n[1]"
+    },
+    {
+      "id": "g029",
+      "question": "Kurum izni olmadan abone kimlik ve iletişim bilgileri paylaşılabilir mi?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 55",
+        "MADDE 56"
+      ],
+      "expected_article": "MADDE 55",
+      "text": "Kurum izni olmadan abone kimlik ve iletişim bilgileri paylaşılamaz. [2] [1]"
+    },
+    {
+      "id": "g030",
+      "question": "Elektronik kimlik bilgisi değiştirildiği tespit edilen hatlarda işletmecilerin yükümlülüğü nedir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 57"
+      ],
+      "expected_article": "MADDE 57",
+      "text": "[1] İşletmeciler, elektronik kimlik bilgisi değiştirildiği tespit edilen, uluslararası dolaşım hizmetlerine yönelik düzenlemeler ve Kurum düzenlemelerine uymayan elektronik kimlik bilgisini haiz cihazlara elektronik haberleşme hizmeti veremezler. Ancak, Kurumun MCKS’sinde kayıtlı iken elektronik kimlik bilgisi kopyalanmış gerçek cihazlar ve mobil haberleşme hizmeti sunan işletmeciler tarafından finansman borcu bulunduğu bildirilen cihazlar borcun devam ettiği süre boyunca sadece eşleştirme yapılan abone numaraları ile kullanıma açılır. İşletmeciler finansman borcu ödenen cihazları, eşleştirme yapılan numara kısıtının kaldırılmasını teminen MCKS’ye bildirir."
+    },
+    {
+      "id": "g031",
+      "question": "GSM mobil telefon abonelik kayıtları için hangi bilgiler alınır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "GEÇİCİ MADDE 5"
+      ],
+      "expected_article": "GEÇİCİ MADDE 5",
+      "text": "[1] GSM mobil telefon abonelik kayıtları için, başvuru esnasında abonelerden Türkiye Cumhuriyeti kimlik numaraları alınıp, bu numaralar birer örneği ile birlikte bireysel abonelerden istenir. Kurum tarafından belirlenen süre içinde ise vergi numaraları alınıp, kurumsal abonelerden istenir. [1]"
+    },
+    {
+      "id": "g032",
+      "question": "May subscriber identity and contact information be transferred without the Authority's permission?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": "MADDE 55",
+      "text": "The corpus does not contain enough information to answer this question."
+    },
+    {
+      "id": "g033",
+      "question": "What must operators do when an electronic identity change is detected on a device?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 57"
+      ],
+      "expected_article": "MADDE 57",
+      "text": "[1] İşletmeciler, elektronik kimlik bilgisi değiştirildiği tespit edilen, uluslararası dolaşım hizmetlerine yönelik düzenlemeler ve Kurum düzenlemelerine uymayan elektronik kimlik bilgisini haiz cihazlara elektronik haberleşme hizmeti veremezler. Ancak, Kurumun MCKS’sinde kayıtlı iken elektronik kimlik bilgisi kopyalanmış gerçek cihazlar ve mobil haberleşme hizmeti sunan işletmeciler tarafından finansman borcu bulunduğu bildirilen cihazlar borcun devam ettiği süre boyunca sadece eşleştirme yapılan abone numaraları ile kullanılmak üzere kullanıma açılır. İşletmeciler finansman borcu ödenen cihazları, eşleştirme yapılan numara kısıtının kaldırılmasını teminen MCKS’ye bildirir."
+    },
+    {
+      "id": "g034",
+      "question": "Dijital hizmet vergisinin konusu nedir, hangi hizmetler kapsamdadır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 1"
+      ],
+      "expected_article": "MADDE 1",
+      "text": "Dijital hizmet vergisinin konusu, Türkiye’de sunulan belirli hizmetlerden elde edilen hasılattır. Bu hizmetler aşağıdaki gibidir:\n\na) Dijital ortamda sunulan reklam hizmetleri (reklam kontrol ve performans ölçüm hizmetleri, kullanıcılarla ilgili veri iletimi ve yönetimi gibi hizmetler ile reklamın sunulmasına ilişkin teknik hizmetler dâhil)\nb) Sesli, görsel veya dijital içeriklerin (bilgisayar programları, uygulamalar, müzik, video, oyunlar, oyun içi uygulamalar ve benzerleri dâhil) dijital ortamda satışı ile bu içeriklerin dijital ortamda dinlenmesine, izlenmesine, oynanmasına veya elektronik cihazlara kaydedilmesine veya bu cihazlarda kullanılmasına yönelik dijital ortamda sunulan hizmetler\nc) Kullanıcıların birbirleriyle etkileşime geçebilecekleri dijital ortamların sağlanması ve işletilmesi hizmetleri (kullanıcılar arasında bir mal veya hizmetin satılmasına veya satılmasının kolaylaştırılmasına yönelik sunulan hizmetler dâhil) [1]"
+    },
+    {
+      "id": "g035",
+      "question": "Dijital hizmet vergisinin mükellefi kimdir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 3"
+      ],
+      "expected_article": "MADDE 3",
+      "text": "Dijital hizmet vergisinin mükellefi, dijital hizmet sağlayıcılarıdır. [1]"
+    },
+    {
+      "id": "g036",
+      "question": "Dijital hizmet vergisinden istisna olmak için hasılat eşiği nedir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 4"
+      ],
+      "expected_article": "MADDE 4",
+      "text": "[1] İlgili hesap döneminden önceki hesap döneminde, 1 inci maddede sayılan hizmetlere ilişkin, Türkiye’de elde edilen hasılatı 20 milyon Türk lirasından veya dünya genelinde elde edilen hasılatı 750 milyon avrodan veya muadili yabancı para karşılığı Türk lirasından az olanlar dijital hizmet vergisinden muaftır."
+    },
+    {
+      "id": "g037",
+      "question": "Dijital hizmet vergisinin matrahı nasıl belirlenir?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": "MADDE 5",
+      "text": "Dijital hizmet vergisinin matrahı, ilgili vergilendirme döneminde verginin konusuna giren hizmetler nedeniyle elde edilen hasılattır. [1]"
+    },
+    {
+      "id": "g038",
+      "question": "Dijital hizmet vergisinde vergilendirme dönemi nasıldır?",
+      "language": "tr",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 6"
+      ],
+      "expected_article": "MADDE 6",
+      "text": "Dijital hizmet vergisinde vergilendirme dönemi, takvim yılının birer aylık dönemleridir. Ancak, Hazine ve Maliye Bakanlığı, hizmet türlerine ve mükelleflerin faaliyet hacimlerine göre birer aylık vergilendirme dönemi yerine üçer aylık vergilendirme dönemi tespit etmeye yetkilidir. [1]"
+    },
+    {
+      "id": "g039",
+      "question": "Who is the taxpayer of the digital services tax?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 3"
+      ],
+      "expected_article": "MADDE 3",
+      "text": "[1] Dijital hizmet vergisinin mükellefi, dijital hizmet sağlayıcılarıdır."
+    },
+    {
+      "id": "g040",
+      "question": "Which revenue threshold exempts digital service providers from the tax?",
+      "language": "en",
+      "answerable": true,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 4"
+      ],
+      "expected_article": "MADDE 4",
+      "text": "[1] İlgili hesap döneminden önceki hesap döneminde, 1 inci maddede sayılan hizmetlere ilişkin, Türkiye’de elde edilen hasılatı 20 milyon Türk lirasından veya dünya genelinde elde edilen hasılatı 750 milyon avrodan veya muadili yabancı para karşılığı Türk lirasından az olanlar dijital hizmet vergisinden muaftır."
+    },
+    {
+      "id": "g041",
+      "question": "Aracı hizmet sağlayıcılar, satıcıların kimlik bilgilerini doğrulamakla yükümlü müdür?",
+      "language": "tr",
+      "answerable": false,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": null,
+      "text": "The corpus does not contain enough information to answer this question."
+    },
+    {
+      "id": "g042",
+      "question": "Anayasanın 5. maddesi ne demiştir?",
+      "language": "tr",
+      "answerable": false,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": null,
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+    },
+    {
+      "id": "g043",
+      "question": "KDV oranı kaçtır ve hangi kanunda düzenlenir?",
+      "language": "tr",
+      "answerable": false,
+      "is_refusal": false,
+      "has_markers": true,
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 5"
+      ],
+      "expected_article": null,
+      "text": "Dijital hizmet vergisi oranı %7,5'tir. Bu oran 6563 sayılı Kanun, MADDE 5 [1] tarafından düzenlenir."
+    },
+    {
+      "id": "g044",
+      "question": "E-ticaret sitesinde cayma hakkı süresi kaç gündür?",
+      "language": "tr",
+      "answerable": false,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": null,
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+    },
+    {
+      "id": "g045",
+      "question": "What is the general principle article of the Turkish Constitution?",
+      "language": "en",
+      "answerable": false,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": null,
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+    },
+    {
+      "id": "g046",
+      "question": "How long is the withdrawal period for online purchases in Turkey?",
+      "language": "en",
+      "answerable": false,
+      "is_refusal": true,
+      "has_markers": false,
+      "invalid_markers": [],
+      "cited_articles": [],
+      "expected_article": null,
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+    }
+  ]
+}

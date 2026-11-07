@@ -32,6 +32,7 @@ class ChatAnswer:
     text: str
     sources: list[CitedSource] = field(default_factory=list)
     invalid_markers: list[int] = field(default_factory=list)
+    has_markers: bool = False
     is_refusal: bool = False
     standalone_query: str = ""
     retrieved_count: int = 0
@@ -84,6 +85,7 @@ class MevzuatChatService:
             text=validated.text,
             sources=validated.sources,
             invalid_markers=validated.invalid_markers,
+            has_markers=validated.has_markers,
             is_refusal=answer_text.strip() in (REFUSAL_EN, REFUSAL_TR),
             standalone_query=standalone_query,
             retrieved_count=len(retrieved),

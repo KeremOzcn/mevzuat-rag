@@ -23,13 +23,10 @@ DEFAULT_MAX_CHARS = 1600
 # sensitive on purpose: mevzuat.gov.tr consolidated texts always use uppercase
 # headings, and lowercase "madde" appears in running text only as references
 # that never carry the "number + dash" shape matched here.
-_ARTICLE_HEAD = re.compile(r"(?:(?<=\s)|^)((?:GEÇİCİ|EK)\s+)?MADDE\s+(\d+)\s*[–—-]")
+_ARTICLE_HEAD = re.compile(r"(?:(?<=\s)|^)((?:GEÇİCİ|EK)\s+)?MADDE\s+(\d+)(/[A-ZÇĞİÖŞÜ]+)?\s*[–—-]")
 
 # Fıkra markers open every numbered paragraph of an article.
 _FIKRA_BOUNDARY = re.compile(r"(?=\(\d+\))")
-
-# Fallback split point when a single fıkra still exceeds the size budget.
-_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?;:])\s")
 
 
 @dataclass(frozen=True)
@@ -72,8 +69,8 @@ def split_articles(text: str) -> tuple[str, list[Article]]:
     articles: list[Article] = []
     for match, next_match in zip(matches, [*matches[1:], None], strict=False):
         end = next_match.start() if next_match else len(text)
-        prefix = match.group(1) or ""
-        label = f"{prefix}MADDE {match.group(2)}"
+        prefix = (match.group(1) or "").strip()
+        label = f"{prefix + ' ' if prefix else ''}MADDE {match.group(2)}{match.group(3) or ''}"
         articles.append(
             Article(label=label, number=int(match.group(2)), text=text[match.start() : end].strip())
         )
@@ -86,34 +83,11 @@ def paragraph_units(text: str) -> list[str]:
 
 
 def _pack_units(units: list[str], max_chars: int) -> list[str]:
-    """Greedy-pack units into parts within max_chars.
-
-    A single unit longer than the budget is first divided at sentence
-    boundaries; anything still longer is kept as one oversized part rather
-    than cut mid-sentence.
-    """
-
-    def _split_long(unit: str) -> list[str]:
-        if len(unit) <= max_chars:
-            return [unit.strip()]
-        pieces: list[str] = []
-        current: list[str] = []
-        size = 0
-        for sentence in _SENTENCE_BOUNDARY.split(unit):
-            if current and size + len(sentence) + 1 > max_chars:
-                pieces.append(" ".join(current).strip())
-                current, size = [], 0
-            current.append(sentence)
-            size += len(sentence) + 1
-        if current:
-            pieces.append(" ".join(current).strip())
-        return pieces
-
-    expanded = [piece for unit in units for piece in _split_long(unit)]
+    """Greedy-pack whole fıkra units; a single unit may exceed the budget."""
     parts: list[str] = []
     current: list[str] = []
     size = 0
-    for unit in expanded:
+    for unit in units:
         if current and size + len(unit) + 1 > max_chars:
             parts.append(" ".join(current).strip())
             current, size = [], 0
@@ -131,6 +105,8 @@ def chunk_document(
     max_chars: int = DEFAULT_MAX_CHARS,
 ) -> list[Chunk]:
     """Turn normalized statute text into citation-ready chunks."""
+    if max_chars < 1:
+        raise ValueError("max_chars must be positive")
     preamble, articles = split_articles(text)
     chunks: list[Chunk] = []
 
@@ -152,7 +128,12 @@ def chunk_document(
         )
 
     for article in articles:
-        parts = _pack_units(paragraph_units(article.text), max_chars)
+        units = paragraph_units(article.text)
+        # Keep the heading and amendment annotations with the first fıkra,
+        # even when that indivisible context exceeds the soft size budget.
+        if len(units) > 1 and not units[0].startswith("("):
+            units[:2] = [" ".join(units[:2])]
+        parts = _pack_units(units, max_chars)
         slug = _slugify(article.label)
         for index, part in enumerate(parts, start=1):
             chunks.append(

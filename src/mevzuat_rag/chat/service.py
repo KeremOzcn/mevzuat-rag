@@ -8,12 +8,13 @@ citation validator before it reaches the caller.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .citations import CitedSource, ValidatedAnswer, validate
 from .clients import ChatClient
-from .generator import REFUSAL_EN, REFUSAL_TR, generate_answer
+from .generator import REFUSAL_EN, REFUSAL_TR, detect_language, generate_answer
 from .retriever import ChunkRetriever
+from .verification import verify_answer
 
 MAX_HISTORY_TURNS = 6
 
@@ -37,6 +38,10 @@ class ChatAnswer:
     standalone_query: str = ""
     retrieved_count: int = 0
     model: str = ""
+    language: str = ""
+    refusal_reason: str = ""
+    verification_status: str = ""
+    validation_errors: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -62,8 +67,29 @@ class MevzuatChatService:
         """Start a fresh conversation."""
         self._history = []
 
-    def ask(self, question: str) -> ChatAnswer:
+    def new_session(self, history: list[tuple[str, str]] | None = None) -> MevzuatChatService:
+        """Share stateless resources while copying only this conversation's turns."""
+        session = MevzuatChatService(
+            self._client, self._retriever, max_history_turns=self._max_history
+        )
+        session._history = [
+            _Turn(question=q, answer_text=a) for q, a in (history or [])[-self._max_history :]
+        ]
+        return session
+
+    def ask(self, question: str, *, language: str | None = None) -> ChatAnswer:
+        selected_language = language or detect_language(question)
+        if selected_language not in ("tr", "en"):
+            raise ValueError("language must be 'tr' or 'en'")
+        refusal = REFUSAL_TR if selected_language == "tr" else REFUSAL_EN
         standalone_query = self._rewrite_if_followup(question)
+        contextual_question = question
+        if standalone_query != question:
+            contextual_question += (
+                f"\nResolved reference query: {standalone_query}\n"
+                "The reference query may be imperfect. Preserve the original question's "
+                "intent, including requests for exceptions, limits or changes."
+            )
         retrieved = self._retriever.retrieve(standalone_query)
         if standalone_query != question:
             # A rewritten query can drift away from the user's wording and
@@ -76,20 +102,72 @@ class MevzuatChatService:
                 if chunk.id not in {r.id for r in retrieved}
             ]
             retrieved = retrieved + extras
-        answer_text = generate_answer(self._client, question, retrieved)
-        validated: ValidatedAnswer = validate(answer_text, retrieved)
+        accepted: ValidatedAnswer | None = None
+        answer_text = refusal
+        refusal_reason = "no_context"
+        verification_status = "not_required"
+        errors: list[str] = []
+        feedback = ""
+        if retrieved:
+            for attempt in range(2):
+                draft = generate_answer(
+                    self._client,
+                    contextual_question,
+                    retrieved,
+                    language=selected_language,
+                    feedback=feedback,
+                ).strip()
+                if draft in (REFUSAL_EN, REFUSAL_TR):
+                    refusal_reason = "model_refusal"
+                    verification_status = "not_required"
+                    if attempt == 0:
+                        feedback = (
+                            "Re-check the numbered sources once for a direct answer, including "
+                            "equivalent wording for the requested concept. Do not substitute a "
+                            "different law, tax or actor. If still unsupported, refuse again"
+                        )
+                        continue
+                    break
+                candidate = validate(draft, retrieved)
+                if candidate.contract_errors:
+                    errors = candidate.contract_errors
+                    refusal_reason = "citation_contract"
+                else:
+                    review = verify_answer(
+                        self._client, contextual_question, draft, retrieved, selected_language
+                    )
+                    errors = review.errors
+                    refusal_reason = "grounding"
+                    if review.accepted:
+                        accepted = replace(
+                            candidate,
+                            sources=[
+                                replace(source, quote=review.evidence[source.marker])
+                                for source in candidate.sources
+                            ],
+                        )
+                        answer_text = draft
+                        refusal_reason = ""
+                        verification_status = "accepted"
+                        break
+                verification_status = "rejected"
+                feedback = ", ".join(errors)
         self._history.append(_Turn(question=question, answer_text=answer_text))
         if len(self._history) > self._max_history:
             self._history = self._history[-self._max_history :]
         return ChatAnswer(
-            text=validated.text,
-            sources=validated.sources,
-            invalid_markers=validated.invalid_markers,
-            has_markers=validated.has_markers,
-            is_refusal=answer_text.strip() in (REFUSAL_EN, REFUSAL_TR),
+            text=answer_text,
+            sources=accepted.sources if accepted else [],
+            invalid_markers=accepted.invalid_markers if accepted else [],
+            has_markers=accepted.has_markers if accepted else False,
+            is_refusal=accepted is None,
             standalone_query=standalone_query,
             retrieved_count=len(retrieved),
             model=self._client.model_name(),
+            language=selected_language,
+            refusal_reason=refusal_reason,
+            verification_status=verification_status,
+            validation_errors=errors,
         )
 
     def _rewrite_if_followup(self, question: str) -> str:

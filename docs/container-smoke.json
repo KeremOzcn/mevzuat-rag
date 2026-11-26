@@ -1,0 +1,54 @@
+{
+  "container_url": "http://127.0.0.1:7863",
+  "seconds": 38.9,
+  "cleared_input": true,
+  "messages": [
+    {
+      "role": "user",
+      "metadata": null,
+      "content": [
+        {
+          "text": "Ticari elektronik iletinin içeriği nasıl olmalıdır?",
+          "type": "text"
+        }
+      ],
+      "options": null
+    },
+    {
+      "role": "assistant",
+      "metadata": null,
+      "content": [
+        {
+          "text": "Ticari elektronik iletinin içeriği, alıcıdan alınan onaya uygun olmalıdır. Ayrıca, haberleşmenin türüne bağlı olarak iletişim bilgileri ve ilgili bilgiler de yer alabilir. [1]",
+          "type": "text"
+        }
+      ],
+      "options": null
+    }
+  ],
+  "source_cards": 1,
+  "official_link": true,
+  "verified_at": "2026-11-08T10:29:00+00:00",
+  "platform": "linux/arm64",
+  "image_tag": "mevzuat-rag:capstone-20261108",
+  "image_id": "sha256:c18ec1bafde82c9c1262a037f759e5120efa066eb41d516a2267acab32af0d2b",
+  "docker_version": "29.9.2",
+  "available_memory_bytes": 8318844928,
+  "available_cpus": 15,
+  "startup_seconds": 70.0,
+  "gradio_version": "6.31.0",
+  "index_chunks": 313,
+  "models": [
+    "bge-m3",
+    "qwen2.5:7b"
+  ],
+  "cached_model_weights_read_only": true,
+  "cached_official_pdfs": true,
+  "isolated_writable_index": true,
+  "cold_downloads_tested": false,
+  "public_deployment": false,
+  "qa_container_stopped": true,
+  "python_sources_match_checkout": true,
+  "python_source_files": 25,
+  "python_source_snapshot_sha256": "23171bf16f8231202ebd24b45c608104fce58ccc289de7e4b37ad72ca7e7e6c1"
+}

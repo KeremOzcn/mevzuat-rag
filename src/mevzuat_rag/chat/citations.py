@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 MARKER_PATTERN = re.compile(r"\[(\d+)\]")
 QUOTE_CHARS = 280
@@ -26,6 +26,7 @@ class CitedSource:
     article_label: str | None
     quote: str
     url: str
+    mevzuat_no: str = ""
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,7 @@ class ValidatedAnswer:
     cited_chunk_ids: list[str]
     invalid_markers: list[int]
     has_markers: bool
+    contract_errors: list[str] = field(default_factory=list)
 
 
 def parse_markers(text: str) -> list[int]:
@@ -67,14 +69,23 @@ def validate(text: str, retrieved: Sequence) -> ValidatedAnswer:
                     article_label=chunk.article_label,
                     quote=chunk.text[:QUOTE_CHARS].strip(),
                     url=chunk.source_url,
+                    mevzuat_no=chunk.mevzuat_no,
                 )
             )
         else:
             invalid.append(marker)
+    errors: list[str] = []
+    if not markers:
+        errors.append("missing_citations")
+    if invalid:
+        errors.append("unresolved_citations")
+    if any(not MARKER_PATTERN.fullmatch(value) for value in re.findall(r"\[[^\]\n]*\]", text)):
+        errors.append("malformed_citations")
     return ValidatedAnswer(
         text=text,
         sources=sources,
         cited_chunk_ids=[source.chunk_id for source in sources],
         invalid_markers=invalid,
         has_markers=bool(markers),
+        contract_errors=errors,
     )

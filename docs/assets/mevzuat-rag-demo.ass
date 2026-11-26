@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 1056
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,25,&H00FFFFFF,&H00FFFFFF,&H0015392C,&H0015392C,0,0,0,0,100,100,0,0,1,0,0,2,30,30,21,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.23,Default,,0,0,0,,Mevzuat-RAG | Five Turkish statutes | Local bilingual research demo\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:03.23,0:00:14.29,Default,,0,0,0,,Turkish question | Retrieve passages, generate and check evidence\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:14.29,0:00:19.82,Default,,0,0,0,,Inspect the article marker, original passage and official-source link\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:19.82,0:00:27.35,Default,,0,0,0,,Follow-up | Continue the same browser conversation\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:27.35,0:00:34.51,Default,,0,0,0,,A narrow follow-up tied to the previous definition\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:34.51,0:00:43.05,Default,,0,0,0,,English question | Original Turkish evidence and English explanation\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:43.05,0:00:50.15,Default,,0,0,0,,The English explanation preserves the original statutory definition\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:50.15,0:00:56.68,Default,,0,0,0,,Corpus boundary | Ask about a general VAT rate\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:00:56.68,0:01:02.22,Default,,0,0,0,,The application declines | The selected corpus does not establish this answer\NReal local inference | Captions added | Answers unchanged
+Dialogue: 0,0:01:02.22,0:01:04.58,Default,,0,0,0,,Reset | Return to an empty conversation and source panel\NReal local inference | Captions added | Answers unchanged

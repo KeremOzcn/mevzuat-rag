@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-08",
+  "status": "training_completed_saved_adapter_reloaded",
+  "hardware": {
+    "chip": "Apple M5 Pro",
+    "unified_memory_bytes": 25769803776,
+    "architecture": "arm64",
+    "macOS": "26.6.2",
+    "python": "3.12.14"
+  },
+  "git_head": "e5759ebd32e317e9a09dd512021475c17099c957",
+  "git_policy": "Existing dirty work preserved; no stage, commit or push",
+  "model": {
+    "repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "license": "Apache-2.0 per model cards",
+    "weight_bytes": 868628559,
+    "weight_sha256": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717",
+    "quantization": {
+      "bits": 4,
+      "group_size": 64
+    },
+    "origin_limit": "Card metadata and prose differ on base-vs-Instruct origin; see stack research"
+  },
+  "dataset_manifest": {
+    "schema_version": 1,
+    "golden_sha256": "6aec01ab99052838440e21fea8e68e0b1d9071c5ce439965e534b470d2a10eb3",
+    "seed_sha256": "4ad52779bd91159c4a2f4651f05bc0ce0c78b536129c0cece00bf0a30909fd6b",
+    "splits": {
+      "train": {
+        "count": 24,
+        "sha256": "38819950b6243b5f74c041ea927062a180197e6acb74bb5ec63d451abc9f1031",
+        "groups": [
+          "right-of-way"
+        ],
+        "messages_sha256": "ad4ae3fba9e3f4b02c21f5dac4ba8c033eacf32f1994c32fdfa9664e02ad3e78"
+      },
+      "valid": {
+        "count": 8,
+        "sha256": "586a7d26b256eea584a5f4f03daa4cafdcede03f776f557bfe5bcb3239bc5e59",
+        "groups": [
+          "radio-and-domain-administration"
+        ],
+        "messages_sha256": "41ace7a95d3af3b07ec9d3aeb7c020ed6b832889ad7a6e49b2da0f8e970daaa1"
+      },
+      "test": {
+        "count": 18,
+        "sha256": "75c8eb37e95b523055cba1ec3cc8288732332d7ea9810ceaf037fd68b9bba0ca",
+        "groups": [
+          "consumer-numbering-continuity"
+        ]
+      }
+    },
+    "test_policy": "Frozen before pilot; not loaded by training or used for selection"
+  },
+  "pilot": {
+    "status": "completed",
+    "elapsed_seconds": 23.636561917002837,
+    "mlx_peak_memory_bytes": 2845758980,
+    "process_peak_rss_bytes": 1196949504,
+    "initial_swap_mib": 11470.44,
+    "final_swap_mib": 11470.44,
+    "max_sequence_tokens": 1314,
+    "min_sequence_tokens": 887,
+    "configuration": {
+      "model": "data/experiments/lora/model",
+      "train": true,
+      "fine_tune_type": "lora",
+      "optimizer": "adam",
+      "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+      },
+      "data": "data/experiments/lora/dataset",
+      "seed": 17,
+      "num_layers": 8,
+      "batch_size": 1,
+      "iters": 8,
+      "val_batches": -1,
+      "learning_rate": 5e-05,
+      "steps_per_report": 1,
+      "steps_per_eval": 8,
+      "resume_adapter_file": null,
+      "adapter_path": "data/experiments/lora/pilot",
+      "save_every": 8,
+      "test": false,
+      "test_batches": 500,
+      "max_seq_length": 3072,
+      "config": null,
+      "grad_checkpoint": true,
+      "grad_accumulation_steps": 1,
+      "clear_cache_threshold": 0,
+      "lr_schedule": null,
+      "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 16.0
+      },
+      "mask_prompt": true,
+      "report_to": null,
+      "project_name": null,
+      "trust_remote_code": false
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.22.2",
+      "numpy": "2.5.4",
+      "huggingface-hub": "2.4.0"
+    },
+    "completion_tokens": 321,
+    "reported_completion_tokens_per_second_median": 47.80426802930283,
+    "per_step_train_loss_first": 1.9264243841171265,
+    "per_step_train_loss_last": 3.070953369140625,
+    "throughput_scope": "Unmasked supervised target tokens, not total prompt tokens; includes slow initial step in median"
+  },
+  "full": {
+    "status": "completed",
+    "elapsed_seconds": 62.26566874999844,
+    "mlx_peak_memory_bytes": 2856621866,
+    "process_peak_rss_bytes": 1220165632,
+    "initial_swap_mib": 11470.44,
+    "final_swap_mib": 11470.44,
+    "max_sequence_tokens": 1314,
+    "min_sequence_tokens": 887,
+    "configuration": {
+      "model": "data/experiments/lora/model",
+      "train": true,
+      "fine_tune_type": "lora",
+      "optimizer": "adam",
+      "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+      },
+      "data": "data/experiments/lora/dataset",
+      "seed": 17,
+      "num_layers": 8,
+      "batch_size": 1,
+      "iters": 72,
+      "val_batches": -1,
+      "learning_rate": 5e-05,
+      "steps_per_report": 1,
+      "steps_per_eval": 24,
+      "resume_adapter_file": null,
+      "adapter_path": "data/experiments/lora/full",
+      "save_every": 24,
+      "test": false,
+      "test_batches": 500,
+      "max_seq_length": 3072,
+      "config": null,
+      "grad_checkpoint": true,
+      "grad_accumulation_steps": 1,
+      "clear_cache_threshold": 0,
+      "lr_schedule": null,
+      "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 16.0
+      },
+      "mask_prompt": true,
+      "report_to": null,
+      "project_name": null,
+      "trust_remote_code": false
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.22.2",
+      "numpy": "2.5.4",
+      "huggingface-hub": "2.4.0"
+    },
+    "completion_tokens": 3282,
+    "reported_completion_tokens_per_second_median": 60.70970453087534,
+    "per_step_train_loss_first": 1.9264243841171265,
+    "per_step_train_loss_last": 0.05277840420603752,
+    "throughput_scope": "Unmasked supervised target tokens, not total prompt tokens; includes slow initial step in median"
+  },
+  "exact_saved_checkpoint_validation": {
+    "method": "exact saved weights, prompt-masked validation only; all batches",
+    "checkpoints": [
+      {
+        "checkpoint": "0000024_adapters.safetensors",
+        "val_loss": 1.3871114253997803,
+        "completed_updates": 24,
+        "validation_examples": 8
+      },
+      {
+        "checkpoint": "0000048_adapters.safetensors",
+        "val_loss": 1.6402758359909058,
+        "completed_updates": 48,
+        "validation_examples": 8
+      },
+      {
+        "checkpoint": "0000072_adapters.safetensors",
+        "val_loss": 1.7277328968048096,
+        "completed_updates": 72,
+        "validation_examples": 8
+      }
+    ],
+    "elapsed_seconds": 5.215660875001049,
+    "mlx_peak_memory_bytes": 2474743280
+  },
+  "selection": {
+    "criterion": "minimum validation loss among full-run saved checkpoints; test not used",
+    "checkpoint": "data/experiments/lora/full/0000024_adapters.safetensors",
+    "validation_loss": 1.3871114253997803,
+    "adapter_sha256": "86e0d1a438db88bd596a5bee1faf1db18d2bb7d6d418c76b8284d64c0523afd7"
+  },
+  "adapter_bytes": 10563230,
+  "adapter_inference_proof": "pilot-reload.json plus exact validation reload of each saved checkpoint; final HTTP comparison recorded separately",
+  "dependency_lock_sha256": "ce84da2057a0f54677701016b2612d70b2bb3a95990051b27dff6ed597c27e2d",
+  "review_status": {
+    "human": null,
+    "independent_legal_validation": null,
+    "source_agent_review": "dataset-source-review.md"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model": "data/experiments/lora-v2/model",
+  "data": "data/experiments/lora-v2/dataset",
+  "adapter_path": "data/experiments/lora-v2/pilot-4096",
+  "train": true,
+  "fine_tune_type": "lora",
+  "num_layers": 8,
+  "batch_size": 1,
+  "iters": 8,
+  "val_batches": -1,
+  "learning_rate": 5e-05,
+  "steps_per_report": 1,
+  "steps_per_eval": 8,
+  "save_every": 8,
+  "max_seq_length": 4096,
+  "grad_checkpoint": true,
+  "mask_prompt": true,
+  "seed": 17,
+  "lora_parameters": {
+    "rank": 8,
+    "dropout": 0.0,
+    "scale": 16.0
+  }
+}

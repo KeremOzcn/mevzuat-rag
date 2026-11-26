@@ -1,0 +1,19 @@
+The best part of my AI Engineering coursework has been turning the labs into work I can revisit, rerun and inspect.
+
+I’ve organized my IBM AI Engineering study materials and published seven executed Kaggle case studies across computer vision, translation, LoRA instruction tuning, DPO, fraud detection and reinforcement learning.
+
+Two results I found especially useful:
+• German-to-English translation: 11.09 BLEU with a GRU vs 20.61 with a Transformer, on the same 1,000-pair test set.
+• Fraud detection: 58 labeled fraud cases among 100 ranked alerts, with 42 false alerts, on a chronological holdout.
+
+Alongside these studies, I’ve been developing Mevzuat RAG, a separate local research prototype for Turkish legislation. It supports Turkish and English questions, displays article-level evidence and official source links, and uses a source-review step before releasing an answer.
+
+The harder lesson was evaluation: finding the expected article doesn’t guarantee a useful answer. The saved RAG benchmark still contains false refusals, and its fine-tuning experiments did not establish an overall quality gain. Those limitations stay documented.
+
+The carousel brings together the application, measured comparisons, adapter reload checks and results that still need work.
+
+Public notebooks, their evidence and the Mevzuat RAG source are in the first comment. Mevzuat is shown as a local research demo, not legal advice.
+
+Course, dataset and model sources are credited in the notebooks; preparation included AI assistance.
+
+#AIEngineering #MachineLearning #RAG #PyTorch #GenerativeAI

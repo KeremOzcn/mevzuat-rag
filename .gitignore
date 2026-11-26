@@ -15,3 +15,27 @@ data/
 .DS_Store
 .idea/
 .vscode/
+
+# Build and browser QA artifacts
+dist/
+.playwright-mcp/
+
+# Private research labels and case-level annotations (not part of source release)
+/docs/experiments/semantic-review-adapter.json
+/docs/experiments/semantic-review-base-bounded-stopped.json
+/docs/experiments/semantic-review-base-memory-pressure.json
+/docs/experiments/semantic-review-base.json
+/docs/experiments/v2-semantic-review-adapter.json
+/docs/experiments/v2-semantic-review-base.json
+/docs/experiments/v3-contrast-checkpoint-review.json
+/docs/experiments/v3-initial-checkpoint-review.json
+/docs/experiments/v3-lr5e5-checkpoint-review.json
+/docs/experiments/v3-qwen3-validation-review.json
+/docs/experiments/v3-validation-source-review.json
+/experiments/lora-v2/seeds.json
+/experiments/lora-v3/final-seeds.json
+/experiments/lora/seeds.json
+
+# Local environment variants
+.env.*
+!.env.example

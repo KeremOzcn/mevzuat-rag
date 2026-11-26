@@ -1,0 +1,26 @@
+{
+  "model": "data/experiments/lora-v3/model",
+  "data": "data/experiments/lora-v3/dataset-contrasts",
+  "adapter_path": "data/experiments/lora-v3/full-contrasts",
+  "train": true,
+  "fine_tune_type": "lora",
+  "num_layers": 4,
+  "batch_size": 1,
+  "iters": 56,
+  "val_batches": -1,
+  "learning_rate": 5e-05,
+  "steps_per_report": 1,
+  "steps_per_eval": 7,
+  "save_every": 7,
+  "max_seq_length": 4096,
+  "grad_checkpoint": true,
+  "mask_prompt": true,
+  "seed": 17,
+  "lora_parameters": {
+    "rank": 4,
+    "scale": 8.0,
+    "dropout": 0.0
+  },
+  "memory_limit_gib": 8,
+  "wired_limit_gib": 4
+}

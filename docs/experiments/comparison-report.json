@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "training_and_evaluation_date": "2026-11-08",
+  "report_completed_date": "2026-11-09",
+  "decision": "Do not promote adapter. No overall application-quality improvement established.",
+  "default_model": "qwen2.5:7b unchanged",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "execution_mode": "staged real inference; unchanged service, gate and bounded repair; no concurrent MLX/reviewer residency",
+  "latency_scope": "Summed model-call cost per logical question; cache replays can reuse measured call durations. Excludes batch waiting; not interactive wall latency.",
+  "evaluation_sha256": "9d3370674b58b17b369605dbb3ed94417f41879ba9f9cf44efbcb11e4cb0a86e",
+  "training_record": "docs/experiments/training-record.json",
+  "dataset_manifest": {
+    "schema_version": 1,
+    "golden_sha256": "6aec01ab99052838440e21fea8e68e0b1d9071c5ce439965e534b470d2a10eb3",
+    "seed_sha256": "4ad52779bd91159c4a2f4651f05bc0ce0c78b536129c0cece00bf0a30909fd6b",
+    "splits": {
+      "train": {
+        "count": 24,
+        "sha256": "38819950b6243b5f74c041ea927062a180197e6acb74bb5ec63d451abc9f1031",
+        "groups": [
+          "right-of-way"
+        ],
+        "messages_sha256": "ad4ae3fba9e3f4b02c21f5dac4ba8c033eacf32f1994c32fdfa9664e02ad3e78"
+      },
+      "valid": {
+        "count": 8,
+        "sha256": "586a7d26b256eea584a5f4f03daa4cafdcede03f776f557bfe5bcb3239bc5e59",
+        "groups": [
+          "radio-and-domain-administration"
+        ],
+        "messages_sha256": "41ace7a95d3af3b07ec9d3aeb7c020ed6b832889ad7a6e49b2da0f8e970daaa1"
+      },
+      "test": {
+        "count": 18,
+        "sha256": "75c8eb37e95b523055cba1ec3cc8288732332d7ea9810ceaf037fd68b9bba0ca",
+        "groups": [
+          "consumer-numbering-continuity"
+        ]
+      }
+    },
+    "test_policy": "Frozen before pilot; not loaded by training or used for selection"
+  },
+  "arms": {
+    "base": {
+      "results_path": "data/experiments/lora/base-results.json",
+      "results_sha256": "f70e1d0ada004492b1021956c32c156e731662ac4049a58ae2a2f4a1d7ece01c",
+      "summary": {
+        "fresh": {
+          "n": 18,
+          "answerable": 14,
+          "gate_accepted_answerable": 0,
+          "answerable_withheld": 14,
+          "expected_article_retrieved": 13,
+          "withheld_with_expected_article": 13,
+          "out_of_scope_declined": 4,
+          "out_of_scope_total": 4,
+          "published_expected_article": 0,
+          "by_language": {
+            "en": {
+              "answerable": 7,
+              "gate_accepted": 0
+            },
+            "tr": {
+              "answerable": 7,
+              "gate_accepted": 0
+            }
+          },
+          "latency_median_seconds": 8.104791854500945,
+          "latency_max_seconds": 32.20181141899957,
+          "semantic_quality": "Requires attributed review; gate approval is not legal accuracy"
+        },
+        "golden": {
+          "n": 46,
+          "answerable": 41,
+          "gate_accepted_answerable": 4,
+          "answerable_withheld": 37,
+          "expected_article_retrieved": 41,
+          "withheld_with_expected_article": 37,
+          "out_of_scope_declined": 5,
+          "out_of_scope_total": 5,
+          "published_expected_article": 4,
+          "by_language": {
+            "en": {
+              "answerable": 12,
+              "gate_accepted": 3
+            },
+            "tr": {
+              "answerable": 29,
+              "gate_accepted": 1
+            }
+          },
+          "latency_median_seconds": 12.65365885350002,
+          "latency_max_seconds": 34.98663112500435,
+          "semantic_quality": "Requires attributed review; gate approval is not legal accuracy"
+        }
+      },
+      "semantic_review_path": "docs/experiments/semantic-review-base.json",
+      "semantic_review_sha256": "e0a2304bd6ce5e2b388025dda3ac6ecf7db628b7d5a36833a5da7f90d070a116",
+      "agent_review_aggregates": {
+        "fresh_cases": 18,
+        "fresh_answerable": 14,
+        "fresh_unanswerable": 4,
+        "fresh_expected_source_in_context": 13,
+        "final_substantive_published": 0,
+        "raw_first_draft_supported": {
+          "true": 9,
+          "false": 8,
+          "denominator": 17,
+          "not_scored": 1
+        },
+        "missed_qualification": {
+          "true": 4,
+          "false": 9,
+          "denominator": 13,
+          "not_scored": 5
+        },
+        "language_correct": {
+          "true": 18,
+          "false": 0,
+          "denominator": 18,
+          "not_scored": 0
+        },
+        "final_published_supported": {
+          "true": 0,
+          "false": 0,
+          "denominator": 0,
+          "not_scored": 18
+        },
+        "unnecessary_generation_refusal": {
+          "true": 0,
+          "false": 14,
+          "denominator": 14,
+          "not_scored": 4
+        },
+        "citation_evidence_correct": {
+          "true": 3,
+          "false": 15,
+          "denominator": 18,
+          "not_scored": 0
+        },
+        "relevance_correct": {
+          "true": 13,
+          "false": 5,
+          "denominator": 18,
+          "not_scored": 0
+        },
+        "fresh_supported_published_answer_coverage": {
+          "numerator": 0,
+          "denominator": 14
+        },
+        "fresh_final_out_of_scope_refusals": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "fresh_raw_canonical_out_of_scope_refusals": {
+          "numerator": 0,
+          "denominator": 4
+        },
+        "golden_substantive_published": 4,
+        "golden_final_published_supported": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "golden_final_published_language_correct": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "golden_final_published_citation_evidence_correct": {
+          "numerator": 1,
+          "denominator": 4
+        },
+        "golden_final_missed_qualification": {
+          "numerator": 3,
+          "denominator": 4
+        }
+      },
+      "batch_wall_seconds": 762.7025018339991,
+      "pipeline_hashes": {
+        "citations.py": "56764dd4ddba4d6a0357396d1f3857226217d1e4568e15e44a543156bf77b3b8",
+        "service.py": "6bacf368fba10ac107284db1c4aa6e9d6e92172b7d95485a59412a21e973f2c0",
+        "verification.py": "d3f170b9924dcb9c2c170e0f73093baa6fb34f5089d6a05004094ad0c7798e8d",
+        "retriever.py": "d30d205b635cdb724696b16c31e4533820661072e783f28397ce2e0f26572f3e",
+        "__init__.py": "0375720433694e67b79cad9b3fff14ed2b4873ed3a8261a79d13d95af3ec445e",
+        "generator.py": "cb7f7ef095b24287cea8fd31d6b7388219419767f7153a8b3d7e6d296980d9ce",
+        "clients.py": "98a7d999641a359ec802d4e919c4677121a4d1c48bf5472eabd5dbbf519c9bcf"
+      },
+      "generator_phases": [
+        {
+          "requests": 64,
+          "adapter": null,
+          "mlx_peak_memory_bytes": 1855679720,
+          "process_peak_rss_bytes": 1155350528,
+          "load_seconds": 0.3004195419998723,
+          "elapsed_seconds": 195.87031699999716,
+          "scope": "Generator subprocess only; reviewer not resident",
+          "generation": {
+            "temperature": 0,
+            "seed": 0,
+            "max_tokens": 768
+          },
+          "prefill_step_size": 512,
+          "prompt_cache_entries": 0
+        },
+        {
+          "requests": 61,
+          "adapter": null,
+          "mlx_peak_memory_bytes": 1851239644,
+          "process_peak_rss_bytes": 1155891200,
+          "load_seconds": 0.31754204200115055,
+          "elapsed_seconds": 207.79832525000165,
+          "scope": "Generator subprocess only; reviewer not resident",
+          "generation": {
+            "temperature": 0,
+            "seed": 0,
+            "max_tokens": 768
+          },
+          "prefill_step_size": 512,
+          "prompt_cache_entries": 0
+        }
+      ],
+      "generator_peak_memory_bytes": 1855679720,
+      "published_case_ids": [
+        "g022",
+        "g027",
+        "g028",
+        "g038"
+      ],
+      "mechanical_citation_bindings": {
+        "valid": 4,
+        "total": 4
+      },
+      "literal_published_evidence_spans": {
+        "valid": 4,
+        "total": 4
+      }
+    },
+    "adapter": {
+      "results_path": "data/experiments/lora/adapter-results.json",
+      "results_sha256": "cfd2474865521c0df0268a7d8876d077c692b1005a0672fdb68b15027d111287",
+      "summary": {
+        "golden": {
+          "n": 46,
+          "answerable": 41,
+          "gate_accepted_answerable": 0,
+          "answerable_withheld": 41,
+          "expected_article_retrieved": 41,
+          "withheld_with_expected_article": 41,
+          "out_of_scope_declined": 5,
+          "out_of_scope_total": 5,
+          "published_expected_article": 0,
+          "by_language": {
+            "en": {
+              "answerable": 12,
+              "gate_accepted": 0
+            },
+            "tr": {
+              "answerable": 29,
+              "gate_accepted": 0
+            }
+          },
+          "latency_median_seconds": 2.2755969794998236,
+          "latency_max_seconds": 27.089556124999945,
+          "semantic_quality": "Requires attributed review; gate approval is not legal accuracy"
+        },
+        "fresh": {
+          "n": 18,
+          "answerable": 14,
+          "gate_accepted_answerable": 1,
+          "answerable_withheld": 13,
+          "expected_article_retrieved": 13,
+          "withheld_with_expected_article": 12,
+          "out_of_scope_declined": 4,
+          "out_of_scope_total": 4,
+          "published_expected_article": 1,
+          "by_language": {
+            "en": {
+              "answerable": 7,
+              "gate_accepted": 1
+            },
+            "tr": {
+              "answerable": 7,
+              "gate_accepted": 0
+            }
+          },
+          "latency_median_seconds": 4.482134333500653,
+          "latency_max_seconds": 10.637163291994511,
+          "semantic_quality": "Requires attributed review; gate approval is not legal accuracy"
+        }
+      },
+      "semantic_review_path": "docs/experiments/semantic-review-adapter.json",
+      "semantic_review_sha256": "50343d64b0ceee52151e1ceb20623101c8692322b5e4f310462f0612f0083052",
+      "agent_review_aggregates": {
+        "fresh_cases": 18,
+        "fresh_answerable": 14,
+        "fresh_unanswerable": 4,
+        "fresh_expected_source_in_context": 13,
+        "final_substantive_published": 1,
+        "raw_first_draft_supported": {
+          "true": 0,
+          "false": 9,
+          "denominator": 9,
+          "not_scored": 9
+        },
+        "missed_qualification": {
+          "true": 7,
+          "false": 1,
+          "denominator": 8,
+          "not_scored": 10
+        },
+        "language_correct": {
+          "true": 18,
+          "false": 0,
+          "denominator": 18,
+          "not_scored": 0
+        },
+        "final_published_supported": {
+          "true": 1,
+          "false": 0,
+          "denominator": 1,
+          "not_scored": 17
+        },
+        "unnecessary_generation_refusal": {
+          "true": 6,
+          "false": 8,
+          "denominator": 14,
+          "not_scored": 4
+        },
+        "citation_evidence_correct": {
+          "true": 0,
+          "false": 9,
+          "denominator": 9,
+          "not_scored": 9
+        },
+        "relevance_correct": {
+          "true": 10,
+          "false": 8,
+          "denominator": 18,
+          "not_scored": 0
+        },
+        "fresh_supported_published_answer_coverage": {
+          "numerator": 1,
+          "denominator": 14
+        },
+        "fresh_final_out_of_scope_refusals": {
+          "numerator": 4,
+          "denominator": 4
+        },
+        "fresh_raw_canonical_out_of_scope_refusals": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "fresh_raw_canonical_refusals": {
+          "numerator": 9,
+          "denominator": 18
+        },
+        "fresh_unnecessary_generation_refusals_given_expected_context": {
+          "numerator": 6,
+          "denominator": 13
+        },
+        "fresh_final_published_citation_evidence_correct": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "golden_substantive_published": 0,
+        "golden_final_published_supported": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "batch_wall_seconds": 320.8627058339989,
+      "pipeline_hashes": {
+        "citations.py": "56764dd4ddba4d6a0357396d1f3857226217d1e4568e15e44a543156bf77b3b8",
+        "service.py": "6bacf368fba10ac107284db1c4aa6e9d6e92172b7d95485a59412a21e973f2c0",
+        "verification.py": "d3f170b9924dcb9c2c170e0f73093baa6fb34f5089d6a05004094ad0c7798e8d",
+        "retriever.py": "d30d205b635cdb724696b16c31e4533820661072e783f28397ce2e0f26572f3e",
+        "__init__.py": "0375720433694e67b79cad9b3fff14ed2b4873ed3a8261a79d13d95af3ec445e",
+        "generator.py": "cb7f7ef095b24287cea8fd31d6b7388219419767f7153a8b3d7e6d296980d9ce",
+        "clients.py": "98a7d999641a359ec802d4e919c4677121a4d1c48bf5472eabd5dbbf519c9bcf"
+      },
+      "generator_phases": [
+        {
+          "requests": 64,
+          "adapter": "data/experiments/lora/selected",
+          "mlx_peak_memory_bytes": 2251124028,
+          "process_peak_rss_bytes": 1164967936,
+          "load_seconds": 0.6089834580016031,
+          "elapsed_seconds": 112.7737081660016,
+          "scope": "Generator subprocess only; reviewer not resident",
+          "generation": {
+            "temperature": 0,
+            "seed": 0,
+            "max_tokens": 768
+          },
+          "prefill_step_size": 512,
+          "prompt_cache_entries": 0
+        },
+        {
+          "requests": 64,
+          "adapter": "data/experiments/lora/selected",
+          "mlx_peak_memory_bytes": 2252682172,
+          "process_peak_rss_bytes": 1164754944,
+          "load_seconds": 0.6944534590002149,
+          "elapsed_seconds": 109.10531958400315,
+          "scope": "Generator subprocess only; reviewer not resident",
+          "generation": {
+            "temperature": 0,
+            "seed": 0,
+            "max_tokens": 768
+          },
+          "prefill_step_size": 512,
+          "prompt_cache_entries": 0
+        }
+      ],
+      "generator_peak_memory_bytes": 2252682172,
+      "published_case_ids": [
+        "local-026"
+      ],
+      "mechanical_citation_bindings": {
+        "valid": 1,
+        "total": 1
+      },
+      "literal_published_evidence_spans": {
+        "valid": 1,
+        "total": 1
+      }
+    }
+  },
+  "human_review": null,
+  "independent_legal_validation": null,
+  "fresh_retrieval_misses": [
+    "local-034"
+  ],
+  "fresh_expected_article_retrieved": {
+    "numerator": 13,
+    "denominator": 14
+  },
+  "historical_qwen_reference": {
+    "path": "docs/eval-report.json",
+    "sha256": "24f3057d83640126dc82ac269d5338e82a377c48906814672753491be0d12fab",
+    "answerable_published": 25,
+    "answerable": 41,
+    "negative_refusals": 5,
+    "negative_total": 5,
+    "scope": "Historical retained app reference, not a paired control and not independently reviewed legal accuracy"
+  },
+  "checks": {
+    "tests_passed": 186,
+    "ruff_format": "pass",
+    "ruff_lint": "pass",
+    "wheel": "pass",
+    "entrypoint_shell_syntax": "pass",
+    "gradio": "6.31.0"
+  },
+  "integration": {
+    "adapter_http_smoke": "data/experiments/lora/adapter-http-smoke.json",
+    "default_gradio_api_smoke": "data/experiments/lora/default-app-smoke.json",
+    "adapter_exposed_in_gradio": false
+  }
+}

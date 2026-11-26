@@ -1,52 +1,146 @@
-# Deployment
+# Deployment and local demo
 
-Deployment status and options for `mevzuat-rag`. The generation and embedding
-stack is **local-first** ([ADR-0004](docs/adr/0004-local-first-generation-via-ollama.md)),
-which shapes what "deployed" can mean: the app needs an Ollama server with
-`bge-m3` and `qwen2.5:7b` wherever it runs.
+The supported demo uses a local Ollama server for `bge-m3` embeddings and
+`qwen2.5:7b` generation. It needs no hosted inference API key. Python dependency
+versions come from `uv.lock`; PDF sources and Ollama model tags can change
+upstream, so retain the prepared data and model volumes for a repeatable demo.
 
-## Option A — Docker anywhere (works today)
+No public deployment has been created or verified. On 8 November 2026 the image
+built and ran successfully on Linux arm64 through Docker Desktop. The smoke
+test used existing model weights mounted read-only, cached official PDFs, and
+an isolated data directory with a newly built 313-chunk index. It reached
+healthy HTTP status and returned a real answer through the Gradio API with a
+citation card. See [the evidence](docs/container-smoke.json). Cold downloads,
+amd64 execution, GPU passthrough and public hosting remain separate checks.
 
-The repo ships a `Dockerfile` that bundles the Ollama runtime, pre-pulls both
-models at build time, bakes the chunk store in, and builds the vector index
-on first boot:
+## Run locally
+
+Install Python 3.12, [uv](https://docs.astral.sh/uv/getting-started/installation/),
+and [Ollama](https://docs.ollama.com/quickstart). Start Ollama in a separate
+terminal if the desktop application is not already serving it:
 
 ```bash
-docker build -t mevzuat-rag .
-docker run -p 7860:7860 mevzuat-rag
+ollama serve
 ```
 
-Notes:
-- The image is large (~7 GB) because the models live inside it; that is the
-  price of a self-contained, zero-API deployment.
-- First boot embeds 351 chunks (~1 minute on CPU); the index is then reused
-  from the container filesystem. Mount a volume at `/app/data/index` to
-  persist it across restarts.
+From the repository root, prepare the models, download the official PDFs, and
+build the index:
 
-## Option B — Hugging Face Spaces (needs a free HF account)
+```bash
+uv sync --locked
+ollama pull bge-m3
+ollama pull qwen2.5:7b
+uv run --frozen python -m mevzuat_rag.ingest all
+uv run --frozen python -m mevzuat_rag.indexing
+uv run --frozen python -m mevzuat_rag.app
+```
 
-A Docker Space runs the same image:
+Open <http://127.0.0.1:7860>. Ingestion and indexing create the ignored `data/`
+directory; a fresh clone does not contain it. Cached PDFs are reused by later
+ingestion runs. A downloaded statute is a snapshot, not an automatic live-law
+update. Check the official source when presenting an answer as current law.
 
-1. Create a Space (SDK: **Docker**, hardware: **CPU basic**, 16 GB RAM — fits
-   both models).
-2. Push this repo as the Space repo (or set it as a Git remote).
-3. Space startup pulls the baked models and serves on port 7860 (Gradio's
-   default; Spaces expect the app on 7860 — already the default here).
+## Build and run with Docker
 
-Caveats (documented in ADR-0004): free CPU Spaces are slow for LLM inference
-(qwen2.5:7b on 2 vCPU ≈ 2–4 tok/s); acceptable for a demo, not for load. If
-interaction speed matters, switch the chat model to a hosted provider — the
-`ChatClient` protocol makes that a configuration change, not a rewrite.
+The image retains the complete official Ollama runtime, including its runners
+and shared libraries. Ollama and uv image manifests are pinned by digest and
+provide Linux amd64 and arm64 variants. Python packages are installed with
+`uv sync --frozen --no-dev --no-editable`, including the project's license and
+source files. All inputs to `COPY` are tracked source files; local `data/`,
+environment files, and the host virtual environment are excluded.
 
-## Option C — local demo only
+```bash
+docker build --pull -t mevzuat-rag .
+docker volume create mevzuat-models
+docker volume create mevzuat-data
+docker run --rm --name mevzuat-rag \
+  -p 127.0.0.1:7860:7860 \
+  --mount type=volume,src=mevzuat-models,dst=/models \
+  --mount type=volume,src=mevzuat-data,dst=/app/data \
+  mevzuat-rag
+```
 
-The app already runs anywhere Ollama does: `uv sync`, `ollama pull bge-m3
-qwen2.5:7b`, `uv run python -m mevzuat_rag.app`. This is the supported path
-today and what the development numbers were measured on (M5 Pro, 24 GB).
+The app binds to `0.0.0.0:7860` inside the container. This command exposes it
+only on the host's loopback address, at <http://127.0.0.1:7860>. Ollama listens
+on the container's loopback interface and does not need a published port.
 
-## What deployment must preserve
+Startup performs these steps, stopping with a nonzero exit status on failure:
 
-- The citation contract: the source panel and the eval harness both depend on
-  marker → chunk binding; any deployment change must keep
-  `mevzuat_rag.chat.citations` as the single validation point.
-- The corpus is public law text, so no data privacy constraints apply.
+1. Start Ollama and wait for its API to respond.
+2. Download either model if absent from `/models`.
+3. Run an embedding request and a one-token generation request to check that
+   both models can execute. Generation uses the app's 16,384-token context size.
+4. Download the official statute PDFs when not cached, then extract and chunk
+   them from `/app/corpus/manifest.json` into `/app/data`.
+5. Synchronize the Chroma index and start Gradio on port 7860.
+
+Image construction needs network access for image registries, Ubuntu packages,
+and locked Python packages. First startup also needs the Ollama model registry
+and `mevzuat.gov.tr`; several GB of model downloads and CPU embedding work can
+take substantial time. The image includes no model weights, prepared chunks,
+or vector index. In the recorded arm64 smoke test, Docker had approximately
+8 GB of memory and 15 CPUs available. With cached model weights and PDFs,
+startup including index construction took 70 seconds; one sampled question
+took 38.9 seconds. These are narrow local observations, not cold-start,
+throughput or hosting-capacity guarantees. Provide sufficient RAM and disk
+for the models, inference context and index. No particular free hosting tier
+is asserted to fit them; GPU passthrough is not verified.
+
+The container runs as UID 1000. Named volumes preserve `/models` and all
+prepared data under `/app/data` across container replacement. If using bind
+mounts instead, make those directories writable by UID 1000. After preparation,
+requests use local inference and the stored index; later restarts still run
+cached ingestion and incremental index synchronization. The health check
+allows a 30-minute startup period and then checks the HTTP application. The
+entrypoint supervises Ollama and Gradio; `tini` forwards shutdown signals and
+reaps child processes.
+
+Inspect startup and readiness from another terminal:
+
+```bash
+docker logs -f mevzuat-rag
+docker inspect --format '{{.State.Health.Status}}' mevzuat-rag
+curl --fail http://127.0.0.1:7860/
+```
+
+Finally, ask a question and open its citation links to verify the complete
+generation path. An HTTP health response alone does not check answer quality.
+Use `docker stop mevzuat-rag` to stop the demo; the named volumes remain.
+
+`MEVZUAT_CHAT_MODEL` and `MEVZUAT_EMBED_MODEL` can be overridden with `docker run
+-e ...`; the entrypoint prepares those models. Use a separate data volume when
+changing embedding models, because an index cannot mix embedding identities.
+`MEVZUAT_DATA_DIR` and `OLLAMA_MODELS` can change the data and weight paths;
+adjust the corresponding mounts. The bundled entrypoint always uses its local
+Ollama server. For an external server, use the local Python launch path with
+`MEVZUAT_OLLAMA_URL` set to that server's URL instead.
+
+## Optional Hugging Face Docker Space recipe (unverified)
+
+This is a hosting recipe, not an existing deployment. First complete the local
+Docker build, startup, and real-answer checks above on the target architecture.
+Then, if choosing to publish, create a Docker Space and use this YAML metadata
+at the top of the Space's README:
+
+```yaml
+---
+title: Mevzuat RAG
+sdk: docker
+app_port: 7860
+---
+```
+
+Include the source tree, manifest, `LICENSE`, lockfile, Dockerfile, and startup
+script in that Space. The image runs as UID 1000 and the app already binds to
+the expected interface and port. Configure writable persistent storage for
+both data and models and set the path variables to match the mounted paths.
+Without persistence, each replacement can repeat multi-GB downloads and
+indexing. Verify available memory, disk, outbound access to the PDF/model
+servers, and the platform's startup timeout before selecting hardware; this
+project has not established that a free CPU tier can serve the models.
+
+The platform's [Docker Space documentation](https://huggingface.co/docs/hub/spaces-sdks-docker)
+describes port metadata, UID 1000 permissions, and runtime storage. Follow its
+current storage instructions; do not assume `/data` exists during image build.
+After launch, verify logs, a real answer, citation links, and persistence after
+a restart before calling the Space ready.

@@ -13,11 +13,16 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
+          version: "0.12.5"
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
       - name: Lint
         run: |
-          uv run ruff check .
-          uv run ruff format --check .
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
       - name: Test
-        run: uv run pytest
+        run: uv run --frozen pytest
+      - name: Build wheel and check container startup syntax
+        run: |
+          uv build --wheel
+          sh -n scripts/container-entrypoint.sh

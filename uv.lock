@@ -1361,7 +1361,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "chromadb", specifier = ">=1" },
-    { name = "gradio", specifier = ">=5" },
+    { name = "gradio", specifier = "==6.31.0" },
     { name = "pypdf", specifier = ">=5" },
     { name = "requests", specifier = ">=2.32" },
 ]

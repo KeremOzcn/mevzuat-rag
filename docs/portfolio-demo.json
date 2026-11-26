@@ -1,0 +1,105 @@
+{
+  "recorded_at_utc": "2026-11-12T09:49:37.924620+00:00",
+  "status": "completed_curated_browser_demonstration",
+  "model": "qwen2.5:7b",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "recorded_workflow_seconds": 63.78175754199037,
+  "captioned_video_seconds": 63.84,
+  "captioned_video_codec": "H.264 / MP4 / yuv420p / silent",
+  "captioned_video_pixels": [
+    1440,
+    1056
+  ],
+  "edits": "Editorial captions added in a 96px area below the original 1440x960 viewport. No timing cuts, changed answers or substituted evidence.",
+  "raw_proof_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+  "raw_proof_local_path": "data/showcase-20261112/run-3/proof.json",
+  "source_review_file": "docs/portfolio-source-review.json",
+  "source_review_sha256": "277b73bf3416a81351338129462489d1e448732247bd01a439a48712a7881bd8",
+  "reset_verified": true,
+  "console_errors": [],
+  "page_errors": [],
+  "cases": [
+    {
+      "id": "turkish",
+      "question": "KVKK'da açık rıza nasıl tanımlanır?",
+      "answer": "KVKK'da açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder. [1]",
+      "answer_sha256": "934229312120a7ae7f178cc1d10c7c155d97cdfb97758b71db13b5d92655bc30",
+      "sources": [
+        {
+          "marker": "[1]",
+          "article": "MADDE 3",
+          "statute": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "“MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,”",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "inference_wait_seconds": 9.84765941700607
+    },
+    {
+      "id": "follow-up",
+      "question": "Bu tanımdaki rızanın özgür iradeyle verilmesi gerekir mi?",
+      "answer": "Açık rızanın verilmesi, KVKK'nın MADDE 3-1 [1] tarafından belirlenen şartlara uymak gerekir. Bu şartlar, rızanın açık, bilgilendirilmiş ve özgür iradeyle verilmesi gerektiği konusunda netlik getirir. [1]",
+      "answer_sha256": "af6240e72eee4d9efdd993c9cbcb911c67a8104c388eb0673881341ea40870b3",
+      "sources": [
+        {
+          "marker": "[1]",
+          "article": "MADDE 3",
+          "statute": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "“MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,”",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "inference_wait_seconds": 6.324874625002849
+    },
+    {
+      "id": "english",
+      "question": "What is 'açık rıza' under Article 3 of Law No. 6698? Quote the Turkish definition and explain it in English.",
+      "answer": "Article 3 of Law No. 6698, MADDE 3, defines 'açık rıza' as: \"Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı\" [1]. This means consent given freely and voluntarily after being informed about a specific matter.",
+      "answer_sha256": "e2e2a74a16da5e966733544207a77410762f6a559d46c774d4fc0b13f93d217d",
+      "sources": [
+        {
+          "marker": "[1]",
+          "article": "MADDE 3",
+          "statute": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "“Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı”",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "inference_wait_seconds": 7.3293761250097305
+    },
+    {
+      "id": "boundary",
+      "question": "What is the general VAT rate in Turkey?",
+      "answer": "The corpus does not contain enough information to answer this question.",
+      "answer_sha256": "bda51ef1f858aac5575560171518e9bdd52f5b0956c476681f63cea067d9c082",
+      "sources": [],
+      "inference_wait_seconds": 5.321661207999568
+    }
+  ],
+  "assets_sha256": {
+    "docs/assets/portfolio-turkish.png": "3116f56aed4a173cf9c3dbdd72eaa6247fb309d56c67e60d5fbd05f462f06468",
+    "docs/assets/portfolio-english.png": "f567f5ce67fbcf10badfc501844e317a50027aa41f3be47745882377b9a4fb55",
+    "docs/assets/mevzuat-rag-demo.mp4": "fa2b17b0225de66c582d2d3f561f1d376cfe530c7043e2c7acb03f4dd168ccd4",
+    "docs/assets/mevzuat-rag-demo.ass": "cc3972513f406765c1a1be16a56f3586944d01f218fb20b77a514ac9f9ed5009"
+  },
+  "app_source_sha256": "a854902506d67e938a1eddf800af965c7d16a04460b748a0e004e591f4b5bcde",
+  "chat_pipeline_hashes": {
+    "citations.py": "56764dd4ddba4d6a0357396d1f3857226217d1e4568e15e44a543156bf77b3b8",
+    "service.py": "6bacf368fba10ac107284db1c4aa6e9d6e92172b7d95485a59412a21e973f2c0",
+    "verification.py": "d3f170b9924dcb9c2c170e0f73093baa6fb34f5089d6a05004094ad0c7798e8d",
+    "retriever.py": "d30d205b635cdb724696b16c31e4533820661072e783f28397ce2e0f26572f3e",
+    "__init__.py": "0375720433694e67b79cad9b3fff14ed2b4873ed3a8261a79d13d95af3ec445e",
+    "generator.py": "cb7f7ef095b24287cea8fd31d6b7388219419767f7153a8b3d7e6d296980d9ce",
+    "clients.py": "98a7d999641a359ec802d4e919c4677121a4d1c48bf5472eabd5dbbf519c9bcf"
+  },
+  "human_legal_validation": null,
+  "general_accuracy_claim": false,
+  "known_limits": "Curated definitions and a narrow follow-up; reviewed style/citation caveats. Broader preflight failures and false reviewer decisions are retained in source review.",
+  "recorder_at_capture_sha256": "d8594c0b6b38a422a7e22e1598f9be86bc4d1f4c1d9a7c199adae3a0784e55eb",
+  "archived_recorder_local_path": "data/showcase-20261112/run-3/recorder-source.py",
+  "current_recorder_sha256": "cc6e9fba6b44a880c5ba6450927cc2c43a27d3b4261490a38df598c8f2b15638",
+  "recorder_changes_after_capture": "Stronger canonical-refusal assertion and failure/cleanup handling; all captured boundary text already satisfies the stronger check."
+}

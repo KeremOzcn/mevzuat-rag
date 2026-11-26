@@ -1,0 +1,16 @@
+{
+  "validation_records": "data/experiments/lora-v2/valid-records.jsonl",
+  "validation_records_sha256": "0aabfc3dda1d0c907b07b4b0fd323ab31b6b662f795b43ede81e1157196883d9",
+  "allowed_task_hashes": [
+    "c536a05ae18054c8fa21ccdbf1ce0b7a4e8a63c3b014a7202c2564774a82ff5f"
+  ],
+  "validation_ids": [
+    "v2-021",
+    "v2-022",
+    "v2-023",
+    "v2-024",
+    "v2-025",
+    "v2-026",
+    "v2-043"
+  ]
+}

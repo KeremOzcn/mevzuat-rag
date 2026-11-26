@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-11-11T17:16:28.553332+00:00",
+  "pytest": {
+    "passed": 225,
+    "command": "uv run pytest -q",
+    "elapsed_reported_seconds": 9.9
+  },
+  "ruff_check": "passed: src tests experiments scripts",
+  "ruff_format": "passed: 76 files",
+  "lock": "uv lock --check passed",
+  "build": "uv build passed: wheel and source distribution",
+  "shell_syntax": "bash -n passed for all 1 scripts/*.sh",
+  "review": "python-reviewer: no remaining material findings after corrections",
+  "isolation": "actual isolated MLX imports and import-blocking failure tests passed",
+  "application_ui_sha256": "a2d2ac0270061ca6f4c20b7dc993038e80f80dabbd4b28da6022a8deb5e9b1cd",
+  "chat_pipeline_hashes": {
+    "citations.py": "56764dd4ddba4d6a0357396d1f3857226217d1e4568e15e44a543156bf77b3b8",
+    "service.py": "6bacf368fba10ac107284db1c4aa6e9d6e92172b7d95485a59412a21e973f2c0",
+    "verification.py": "d3f170b9924dcb9c2c170e0f73093baa6fb34f5089d6a05004094ad0c7798e8d",
+    "retriever.py": "d30d205b635cdb724696b16c31e4533820661072e783f28397ce2e0f26572f3e",
+    "__init__.py": "0375720433694e67b79cad9b3fff14ed2b4873ed3a8261a79d13d95af3ec445e",
+    "generator.py": "cb7f7ef095b24287cea8fd31d6b7388219419767f7153a8b3d7e6d296980d9ce",
+    "clients.py": "98a7d999641a359ec802d4e919c4677121a4d1c48bf5472eabd5dbbf519c9bcf"
+  },
+  "new_ui_or_container_acceptance_claim": false
+}

@@ -1,0 +1,27 @@
+Public notebooks, with executed results, split manifests and source attribution:
+
+1. German-English translation: GRU vs Transformer
+https://www.kaggle.com/code/kerem0zcan/german-english-translation-gru-vs-transformer
+
+2. Fraud detection under a 100-alert review budget
+https://www.kaggle.com/code/kerem0zcan/fraud-detection-under-a-100-alert-review-budget
+
+3. Satellite CNN vs Transformer across source scenes
+https://www.kaggle.com/code/kerem0zcan/satellite-cnn-vs-transformer-across-source-scenes
+
+4. LoRA instruction tuning and verified reload
+https://www.kaggle.com/code/kerem0zcan/lora-instruction-tuning-and-verified-reload
+
+5. SFT vs DPO with a frozen reference and reload proof
+https://www.kaggle.com/code/kerem0zcan/sft-vs-dpo-with-frozen-reference-and-reload-proof
+
+6. CartPole DQN target networks across three seeds
+https://www.kaggle.com/code/kerem0zcan/cartpole-dqn-target-networks-across-three-seeds
+
+7. Aircraft damage and caption reliability
+https://www.kaggle.com/code/kerem0zcan/aircraft-damage-and-caption-reliability
+
+Mevzuat RAG - application source, dated evaluation and local demo:
+https://github.com/KeremOzcn/mevzuat-rag
+
+A separate research prototype that runs locally, not a hosted service or legal advice.

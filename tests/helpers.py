@@ -63,6 +63,9 @@ class FakeEmbedder:
     def model_name(self) -> str:
         return "fake-embed"
 
+    def embed_model_name(self) -> str:
+        return "fake-embed"
+
 
 class FakeRetriever:
     """Returns scripted chunks per query (or the default list) and records queries."""

@@ -1,21 +1,1131 @@
 {
-  "generated_at": "2026-11-07T13:07:08+00:00",
+  "generated_at": "2026-11-08T09:45:57+00:00",
   "chat_model": "qwen2.5:7b",
   "embed_model": "bge-m3",
+  "provenance": {
+    "schema_version": 1,
+    "package_version": "0.1.0",
+    "corpus": {
+      "sha256": "1dba896d0e3d15c5329d8c56f8f5e4814d918a44767a35669486a2a321b8a1e6",
+      "files": [
+        {
+          "path": "chunks/5651.jsonl",
+          "sha256": "23901a7f51db907dc13a00a27e87ab144b075a65ed4300c3dd92e24b567f9665",
+          "size_bytes": 115708
+        },
+        {
+          "path": "chunks/5809.jsonl",
+          "sha256": "cded49480c40e2cfb1d36b1dc1244cc514bff6b6999958f08cb83087e8ca54a8",
+          "size_bytes": 198303
+        },
+        {
+          "path": "chunks/6563.jsonl",
+          "sha256": "b607970b10f6efbe05b235fa3c1fa7e912a5f715bb6c1126ce6c2f7ac996137f",
+          "size_bytes": 71185
+        },
+        {
+          "path": "chunks/6698.jsonl",
+          "sha256": "99e713379e1123bd0809f2085ae3938c22bddd6a6d48b11f7738ce09cd15e815",
+          "size_bytes": 70873
+        },
+        {
+          "path": "chunks/7194.jsonl",
+          "sha256": "2014a00e813c6ccbb077090cb9b5c21015a432916c404c45fccab4fb6b839de2",
+          "size_bytes": 27841
+        }
+      ]
+    },
+    "source_package": {
+      "sha256": "ee80597a7759aeff86415c3f32a1b5724d24a6865a146af8fd18a222c94f3ea5",
+      "files": [
+        {
+          "path": "__init__.py",
+          "sha256": "0ef4ec26e4f76921a14f36830bae398e6cbbf9942647e07d2adcd284ad78c565",
+          "size_bytes": 90
+        },
+        {
+          "path": "app.py",
+          "sha256": "fe96887977a01db5236ce3a45f384c178065a60559763b8801bb1bba45bdaca8",
+          "size_bytes": 26960
+        },
+        {
+          "path": "chat/__init__.py",
+          "sha256": "0375720433694e67b79cad9b3fff14ed2b4873ed3a8261a79d13d95af3ec445e",
+          "size_bytes": 71
+        },
+        {
+          "path": "chat/citations.py",
+          "sha256": "56764dd4ddba4d6a0357396d1f3857226217d1e4568e15e44a543156bf77b3b8",
+          "size_bytes": 2776
+        },
+        {
+          "path": "chat/clients.py",
+          "sha256": "c7e8a0537500decae3b155c545bc7bfa5aa3b827814bc956840512c43431c8e2",
+          "size_bytes": 4712
+        },
+        {
+          "path": "chat/generator.py",
+          "sha256": "cb7f7ef095b24287cea8fd31d6b7388219419767f7153a8b3d7e6d296980d9ce",
+          "size_bytes": 5889
+        },
+        {
+          "path": "chat/retriever.py",
+          "sha256": "d30d205b635cdb724696b16c31e4533820661072e783f28397ce2e0f26572f3e",
+          "size_bytes": 2341
+        },
+        {
+          "path": "chat/service.py",
+          "sha256": "6bacf368fba10ac107284db1c4aa6e9d6e92172b7d95485a59412a21e973f2c0",
+          "size_bytes": 7570
+        },
+        {
+          "path": "chat/verification.py",
+          "sha256": "d3f170b9924dcb9c2c170e0f73093baa6fb34f5089d6a05004094ad0c7798e8d",
+          "size_bytes": 6920
+        },
+        {
+          "path": "eval/__init__.py",
+          "sha256": "5aebe978c5dcc9876e1d474f64c4bb6797de70b5ccc8013d6f2c209408cff966",
+          "size_bytes": 76
+        },
+        {
+          "path": "eval/__main__.py",
+          "sha256": "153005fe29dc47f5810c9470932d9007b7e04f0396a6a173647324b2a42654a0",
+          "size_bytes": 150
+        },
+        {
+          "path": "eval/golden.py",
+          "sha256": "cca18dd55106ba56e8f663a94fbb670ee587fa8bd35cf45b4da1bf00185f1ea1",
+          "size_bytes": 1184
+        },
+        {
+          "path": "eval/metrics.py",
+          "sha256": "e2ee4bf67f54db58a26895ed4f2343643e13f16763e5389b231a38f5bbb34894",
+          "size_bytes": 7216
+        },
+        {
+          "path": "eval/run_eval.py",
+          "sha256": "07862c7eed13205256af7514d0f63bd8634ad2da63bec4f555734d44cfca8141",
+          "size_bytes": 12252
+        },
+        {
+          "path": "indexing/__init__.py",
+          "sha256": "0e8cbc8eab38b4e1e1ecfd41ede8120c8c956383d70a1d3854a3e1c0dfb3ae81",
+          "size_bytes": 52
+        },
+        {
+          "path": "indexing/__main__.py",
+          "sha256": "6137edb8d9992a018481b7ab1c7e0801c577e4afb6ba08508d7af8fb5b1511cb",
+          "size_bytes": 144
+        },
+        {
+          "path": "indexing/build.py",
+          "sha256": "44fb2d4f3a684331fb5fe772eb207160943607b2ce242b9db65cc66748d6390b",
+          "size_bytes": 11033
+        },
+        {
+          "path": "ingest/__init__.py",
+          "sha256": "5d52df6899817d53d8da15c06d954f092f6c286b562dcae7b17d17e3e0bb3146",
+          "size_bytes": 80
+        },
+        {
+          "path": "ingest/__main__.py",
+          "sha256": "a54cdedd884cccbad8c0d2d399c03c0cea2e11c024efeea83da7977f4e7f8ded",
+          "size_bytes": 1502
+        },
+        {
+          "path": "ingest/chunk.py",
+          "sha256": "ddb956cc0020caee96adca1305e582424397a94f1ebae2423fc5c519f4f12583",
+          "size_bytes": 5335
+        },
+        {
+          "path": "ingest/download.py",
+          "sha256": "15d672016628cd1e9dbabf14b96f7218f26b586ca70e76c52546cee0223a33c5",
+          "size_bytes": 2503
+        },
+        {
+          "path": "ingest/extract.py",
+          "sha256": "c6922cfcee0bcc5cc93b5c1c80f80b84a4742b2409fb5ca8a385284ee3563e94",
+          "size_bytes": 524
+        },
+        {
+          "path": "ingest/manifest.py",
+          "sha256": "679dc3cfc83e9e1ef47e28adabefc70ca6cc94e6aaac5c2bbb38e13bef0cad97",
+          "size_bytes": 1255
+        },
+        {
+          "path": "ingest/normalize.py",
+          "sha256": "7c55ff3f9ab67c286af08ca4ce78cb64234d2936de5cfc3b60b2bb0267da49dd",
+          "size_bytes": 2847
+        },
+        {
+          "path": "ingest/pipeline.py",
+          "sha256": "f514d9faf76d28b168f1d43a086ce7e531acf9d030b8a9237d54dfc7bc1b4afa",
+          "size_bytes": 2808
+        }
+      ]
+    },
+    "prompts": {
+      "answer_system": {
+        "sha256": "a7baf451f17673ade02ff59ef7ee5b69c54a8186c7dfc267bc46e1f2a9c8663a"
+      },
+      "rewrite_system": {
+        "sha256": "620bc8f72d5baf02ee7381ea3ed0f80101e023da682eee2dc9766a5f2cdf5d36"
+      },
+      "verification_system": {
+        "sha256": "62d8fc6f9776abb055851c40f5cfcdea551bf73dff8e9608b14b98e8db6ed922"
+      }
+    },
+    "configuration": {
+      "sha256": "b8d65fb16766e2f5e392b2b2b601e45c8570770dc6846317b71248a389f61766",
+      "values": {
+        "chat_options": {
+          "temperature": 0,
+          "num_ctx": 16384,
+          "num_predict": 768
+        },
+        "retrieval_modes": [
+          "dense-k6",
+          "dense-k10",
+          "lexical-rescue-k6"
+        ],
+        "default_top_k": 6,
+        "max_history_turns": 6,
+        "chunk_default_max_chars": 1600
+      }
+    }
+  },
   "golden_set": {
+    "source": "golden_set.json",
+    "sha256": "6aec01ab99052838440e21fea8e68e0b1d9071c5ce439965e534b470d2a10eb3",
+    "evaluated_questions_sha256": "2e85db7c8a8fb15dfd16e3c8ce56155b1e9f49e81220b864e25fc50cfcc862fb",
     "total": 46,
-    "answerable": 40,
-    "unanswerable": 6
+    "answerable": 41,
+    "unanswerable": 5,
+    "by_language": {
+      "en": {
+        "total": 14,
+        "answerable": 12,
+        "unanswerable": 2
+      },
+      "tr": {
+        "total": 32,
+        "answerable": 29,
+        "unanswerable": 3
+      }
+    }
+  },
+  "retrieval": {
+    "dense-k6": {
+      "n": 41,
+      "hit@1": 0.9512,
+      "hit@3": 0.9756,
+      "hit@5": 1.0,
+      "mrr@10": 0.9642,
+      "per_question": {
+        "g001": [
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 7",
+          "6563:MADDE 11",
+          "6563:MADDE 4"
+        ],
+        "g002": [
+          "6563:MADDE 8",
+          "6563:MADDE 7",
+          "6563:MADDE 11",
+          "6563:MADDE 9",
+          "6563:MADDE 6"
+        ],
+        "g003": [
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 2",
+          "6563:MADDE 11"
+        ],
+        "g004": [
+          "6563:MADDE 5",
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "6563:MADDE 4",
+          "6563:MADDE 2"
+        ],
+        "g005": [
+          "6563:MADDE 12",
+          "5809:MADDE 63",
+          "6563:MADDE 11",
+          "6563:MADDE 12",
+          "6563:MADDE 12"
+        ],
+        "g006": [
+          "5809:MADDE 61",
+          "5809:MADDE 60/A",
+          "6563:MADDE 12",
+          "6563:MADDE 16",
+          "5809:MADDE 60"
+        ],
+        "g007": [
+          "6563:MADDE 11",
+          "6563:MADDE 11",
+          "5809:MADDE 5",
+          "6563:MADDE 2",
+          "6563:MADDE 1"
+        ],
+        "g008": [
+          "6563:MADDE 9",
+          "6563:MADDE 12",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 2",
+          "6563:EK MADDE 1"
+        ],
+        "g009": [
+          "6563:MADDE 16",
+          "7194:MADDE 53",
+          "6563:None",
+          "5651:MADDE 14",
+          "6563:MADDE 15"
+        ],
+        "g010": [
+          "6563:MADDE 11",
+          "6563:MADDE 2",
+          "6563:MADDE 11",
+          "5809:MADDE 59",
+          "6563:MADDE 1"
+        ],
+        "g011": [
+          "6563:MADDE 8",
+          "6563:MADDE 11",
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "5809:MADDE 50"
+        ],
+        "g012": [
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 8",
+          "6563:MADDE 11",
+          "6563:MADDE 2"
+        ],
+        "g013": [
+          "6563:MADDE 9",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 2",
+          "5651:MADDE 6",
+          "5651:MADDE 5"
+        ],
+        "g014": [
+          "6698:MADDE 4",
+          "6698:MADDE 3",
+          "6698:MADDE 1",
+          "5809:MADDE 51",
+          "6698:MADDE 11"
+        ],
+        "g015": [
+          "6698:MADDE 5",
+          "6698:MADDE 3",
+          "6698:MADDE 6",
+          "6698:MADDE 8",
+          "6698:MADDE 4"
+        ],
+        "g016": [
+          "6698:MADDE 6",
+          "6698:MADDE 6",
+          "6698:MADDE 6",
+          "6698:MADDE 3",
+          "6698:MADDE 5"
+        ],
+        "g017": [
+          "6698:MADDE 10",
+          "6698:MADDE 12",
+          "6698:MADDE 16",
+          "6698:MADDE 15",
+          "6698:MADDE 11"
+        ],
+        "g018": [
+          "6698:MADDE 11",
+          "6698:MADDE 12",
+          "6698:MADDE 10",
+          "6698:MADDE 13",
+          "6698:MADDE 16"
+        ],
+        "g019": [
+          "6698:MADDE 12",
+          "6698:MADDE 11",
+          "6698:MADDE 10",
+          "6698:MADDE 16",
+          "6698:MADDE 9"
+        ],
+        "g020": [
+          "6698:MADDE 3",
+          "6698:MADDE 5",
+          "5809:MADDE 18",
+          "5809:MADDE 50",
+          "5651:MADDE 9/A"
+        ],
+        "g021": [
+          "6698:MADDE 13",
+          "6698:MADDE 11",
+          "6698:MADDE 12",
+          "6698:MADDE 15",
+          "6698:MADDE 16"
+        ],
+        "g022": [
+          "6698:MADDE 5",
+          "6698:MADDE 8",
+          "6698:MADDE 3",
+          "6698:MADDE 6",
+          "6698:MADDE 11"
+        ],
+        "g023": [
+          "6698:MADDE 11",
+          "6698:MADDE 13",
+          "6698:MADDE 12",
+          "6698:MADDE 22",
+          "6698:MADDE 10"
+        ],
+        "g024": [
+          "6698:MADDE 12",
+          "6698:MADDE 22",
+          "6698:MADDE 11",
+          "6698:MADDE 16",
+          "5809:MADDE 51"
+        ],
+        "g025": [
+          "5651:MADDE 5",
+          "5651:MADDE 4",
+          "5651:MADDE 3",
+          "5651:MADDE 6",
+          "5651:MADDE 1"
+        ],
+        "g026": [
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8/A",
+          "5651:MADDE 8",
+          "5651:MADDE 8"
+        ],
+        "g027": [
+          "5651:MADDE 5",
+          "5651:MADDE 4",
+          "5651:MADDE 6",
+          "5651:EK MADDE 4",
+          "5651:MADDE 3"
+        ],
+        "g028": [
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8"
+        ],
+        "g029": [
+          "5809:MADDE 55",
+          "5809:MADDE 56",
+          "5809:MADDE 58",
+          "5809:MADDE 50",
+          "5809:MADDE 57"
+        ],
+        "g030": [
+          "5809:MADDE 57",
+          "5809:MADDE 55",
+          "5809:GEÇİCİ MADDE 5",
+          "5809:MADDE 51",
+          "5809:MADDE 3"
+        ],
+        "g031": [
+          "5809:GEÇİCİ MADDE 5",
+          "5809:GEÇİCİ MADDE 8",
+          "5809:MADDE 50",
+          "5809:MADDE 50",
+          "5809:MADDE 57"
+        ],
+        "g032": [
+          "5809:MADDE 55",
+          "5809:MADDE 56",
+          "5809:MADDE 50",
+          "5809:MADDE 57",
+          "5809:MADDE 50"
+        ],
+        "g033": [
+          "5809:MADDE 57",
+          "5809:MADDE 55",
+          "5809:MADDE 57",
+          "5809:GEÇİCİ MADDE 6",
+          "5809:MADDE 58"
+        ],
+        "g034": [
+          "7194:MADDE 1",
+          "7194:MADDE 5",
+          "7194:MADDE 6",
+          "7194:MADDE 3",
+          "7194:MADDE 7"
+        ],
+        "g035": [
+          "7194:MADDE 3",
+          "7194:MADDE 6",
+          "7194:MADDE 1",
+          "7194:MADDE 5",
+          "7194:MADDE 7"
+        ],
+        "g036": [
+          "7194:MADDE 4",
+          "7194:MADDE 5",
+          "7194:MADDE 1",
+          "7194:MADDE 3",
+          "7194:MADDE 4"
+        ],
+        "g037": [
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 6",
+          "7194:MADDE 3",
+          "7194:MADDE 7"
+        ],
+        "g038": [
+          "7194:MADDE 6",
+          "7194:MADDE 5",
+          "7194:MADDE 3",
+          "7194:MADDE 4",
+          "7194:MADDE 7"
+        ],
+        "g039": [
+          "7194:MADDE 3",
+          "7194:MADDE 6",
+          "7194:MADDE 5",
+          "7194:MADDE 1",
+          "7194:MADDE 7"
+        ],
+        "g040": [
+          "7194:MADDE 4",
+          "7194:MADDE 3",
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 6"
+        ],
+        "g041": [
+          "6563:EK MADDE 2",
+          "6563:MADDE 9",
+          "5651:MADDE 5",
+          "5809:MADDE 57",
+          "6563:EK MADDE 2"
+        ]
+      },
+      "seconds": 0.7
+    },
+    "dense-k10": {
+      "n": 41,
+      "hit@1": 0.9512,
+      "hit@3": 0.9756,
+      "hit@5": 1.0,
+      "mrr@10": 0.9642,
+      "per_question": {
+        "g001": [
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 7",
+          "6563:MADDE 11",
+          "6563:MADDE 4"
+        ],
+        "g002": [
+          "6563:MADDE 8",
+          "6563:MADDE 7",
+          "6563:MADDE 11",
+          "6563:MADDE 9",
+          "6563:MADDE 6"
+        ],
+        "g003": [
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 2",
+          "6563:MADDE 11"
+        ],
+        "g004": [
+          "6563:MADDE 5",
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "6563:MADDE 4",
+          "6563:MADDE 2"
+        ],
+        "g005": [
+          "6563:MADDE 12",
+          "5809:MADDE 63",
+          "6563:MADDE 11",
+          "6563:MADDE 12",
+          "6563:MADDE 12"
+        ],
+        "g006": [
+          "5809:MADDE 61",
+          "5809:MADDE 60/A",
+          "6563:MADDE 12",
+          "6563:MADDE 16",
+          "5809:MADDE 60"
+        ],
+        "g007": [
+          "6563:MADDE 11",
+          "6563:MADDE 11",
+          "5809:MADDE 5",
+          "6563:MADDE 2",
+          "6563:MADDE 1"
+        ],
+        "g008": [
+          "6563:MADDE 9",
+          "6563:MADDE 12",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 2",
+          "6563:EK MADDE 1"
+        ],
+        "g009": [
+          "6563:MADDE 16",
+          "7194:MADDE 53",
+          "6563:None",
+          "5651:MADDE 14",
+          "6563:MADDE 15"
+        ],
+        "g010": [
+          "6563:MADDE 11",
+          "6563:MADDE 2",
+          "6563:MADDE 11",
+          "5809:MADDE 59",
+          "6563:MADDE 1"
+        ],
+        "g011": [
+          "6563:MADDE 8",
+          "6563:MADDE 11",
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "5809:MADDE 50"
+        ],
+        "g012": [
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 8",
+          "6563:MADDE 11",
+          "6563:MADDE 2"
+        ],
+        "g013": [
+          "6563:MADDE 9",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 2",
+          "5651:MADDE 6",
+          "5651:MADDE 5"
+        ],
+        "g014": [
+          "6698:MADDE 4",
+          "6698:MADDE 3",
+          "6698:MADDE 1",
+          "5809:MADDE 51",
+          "6698:MADDE 11"
+        ],
+        "g015": [
+          "6698:MADDE 5",
+          "6698:MADDE 3",
+          "6698:MADDE 6",
+          "6698:MADDE 8",
+          "6698:MADDE 4"
+        ],
+        "g016": [
+          "6698:MADDE 6",
+          "6698:MADDE 6",
+          "6698:MADDE 6",
+          "6698:MADDE 3",
+          "6698:MADDE 5"
+        ],
+        "g017": [
+          "6698:MADDE 10",
+          "6698:MADDE 12",
+          "6698:MADDE 16",
+          "6698:MADDE 15",
+          "6698:MADDE 11"
+        ],
+        "g018": [
+          "6698:MADDE 11",
+          "6698:MADDE 12",
+          "6698:MADDE 10",
+          "6698:MADDE 13",
+          "6698:MADDE 16"
+        ],
+        "g019": [
+          "6698:MADDE 12",
+          "6698:MADDE 11",
+          "6698:MADDE 10",
+          "6698:MADDE 16",
+          "6698:MADDE 9"
+        ],
+        "g020": [
+          "6698:MADDE 3",
+          "6698:MADDE 5",
+          "5809:MADDE 18",
+          "5809:MADDE 50",
+          "5651:MADDE 9/A"
+        ],
+        "g021": [
+          "6698:MADDE 13",
+          "6698:MADDE 11",
+          "6698:MADDE 12",
+          "6698:MADDE 15",
+          "6698:MADDE 16"
+        ],
+        "g022": [
+          "6698:MADDE 5",
+          "6698:MADDE 8",
+          "6698:MADDE 3",
+          "6698:MADDE 6",
+          "6698:MADDE 11"
+        ],
+        "g023": [
+          "6698:MADDE 11",
+          "6698:MADDE 13",
+          "6698:MADDE 12",
+          "6698:MADDE 22",
+          "6698:MADDE 10"
+        ],
+        "g024": [
+          "6698:MADDE 12",
+          "6698:MADDE 22",
+          "6698:MADDE 11",
+          "6698:MADDE 16",
+          "5809:MADDE 51"
+        ],
+        "g025": [
+          "5651:MADDE 5",
+          "5651:MADDE 4",
+          "5651:MADDE 3",
+          "5651:MADDE 6",
+          "5651:MADDE 1"
+        ],
+        "g026": [
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8/A",
+          "5651:MADDE 8",
+          "5651:MADDE 8"
+        ],
+        "g027": [
+          "5651:MADDE 5",
+          "5651:MADDE 4",
+          "5651:MADDE 6",
+          "5651:EK MADDE 4",
+          "5651:MADDE 3"
+        ],
+        "g028": [
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8"
+        ],
+        "g029": [
+          "5809:MADDE 55",
+          "5809:MADDE 56",
+          "5809:MADDE 58",
+          "5809:MADDE 50",
+          "5809:MADDE 57"
+        ],
+        "g030": [
+          "5809:MADDE 57",
+          "5809:MADDE 55",
+          "5809:GEÇİCİ MADDE 5",
+          "5809:MADDE 51",
+          "5809:MADDE 3"
+        ],
+        "g031": [
+          "5809:GEÇİCİ MADDE 5",
+          "5809:GEÇİCİ MADDE 8",
+          "5809:MADDE 50",
+          "5809:MADDE 50",
+          "5809:MADDE 57"
+        ],
+        "g032": [
+          "5809:MADDE 55",
+          "5809:MADDE 56",
+          "5809:MADDE 50",
+          "5809:MADDE 57",
+          "5809:MADDE 50"
+        ],
+        "g033": [
+          "5809:MADDE 57",
+          "5809:MADDE 55",
+          "5809:MADDE 57",
+          "5809:GEÇİCİ MADDE 6",
+          "5809:MADDE 58"
+        ],
+        "g034": [
+          "7194:MADDE 1",
+          "7194:MADDE 5",
+          "7194:MADDE 6",
+          "7194:MADDE 3",
+          "7194:MADDE 7"
+        ],
+        "g035": [
+          "7194:MADDE 3",
+          "7194:MADDE 6",
+          "7194:MADDE 1",
+          "7194:MADDE 5",
+          "7194:MADDE 7"
+        ],
+        "g036": [
+          "7194:MADDE 4",
+          "7194:MADDE 5",
+          "7194:MADDE 1",
+          "7194:MADDE 3",
+          "7194:MADDE 4"
+        ],
+        "g037": [
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 6",
+          "7194:MADDE 3",
+          "7194:MADDE 7"
+        ],
+        "g038": [
+          "7194:MADDE 6",
+          "7194:MADDE 5",
+          "7194:MADDE 3",
+          "7194:MADDE 4",
+          "7194:MADDE 7"
+        ],
+        "g039": [
+          "7194:MADDE 3",
+          "7194:MADDE 6",
+          "7194:MADDE 5",
+          "7194:MADDE 1",
+          "7194:MADDE 7"
+        ],
+        "g040": [
+          "7194:MADDE 4",
+          "7194:MADDE 3",
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 6"
+        ],
+        "g041": [
+          "6563:EK MADDE 2",
+          "6563:MADDE 9",
+          "5651:MADDE 5",
+          "5809:MADDE 57",
+          "6563:EK MADDE 2"
+        ]
+      },
+      "seconds": 0.6
+    },
+    "lexical-rescue-k6": {
+      "n": 41,
+      "hit@1": 0.7561,
+      "hit@3": 0.9512,
+      "hit@5": 0.9756,
+      "mrr@10": 0.8504,
+      "per_question": {
+        "g001": [
+          "6563:MADDE 8",
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 11",
+          "6563:GEÇİCİ MADDE 1"
+        ],
+        "g002": [
+          "6563:MADDE 8",
+          "6563:MADDE 7",
+          "6563:MADDE 11",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 1"
+        ],
+        "g003": [
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 2",
+          "6563:MADDE 11"
+        ],
+        "g004": [
+          "6563:MADDE 5",
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "6563:MADDE 8",
+          "6563:MADDE 4"
+        ],
+        "g005": [
+          "6563:MADDE 12",
+          "6563:MADDE 11",
+          "6563:MADDE 6",
+          "6563:MADDE 2",
+          "5809:MADDE 63"
+        ],
+        "g006": [
+          "5809:MADDE 61",
+          "6563:MADDE 12",
+          "6563:MADDE 16",
+          "5651:MADDE 7",
+          "5809:MADDE 60/A"
+        ],
+        "g007": [
+          "6563:MADDE 11",
+          "6563:MADDE 11",
+          "6563:MADDE 11",
+          "5809:MADDE 5",
+          "6563:EK MADDE 4"
+        ],
+        "g008": [
+          "6563:MADDE 9",
+          "6563:MADDE 12",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 2",
+          "5651:MADDE 5"
+        ],
+        "g009": [
+          "6563:MADDE 16",
+          "7194:MADDE 53",
+          "6563:None",
+          "5651:MADDE 14",
+          "6563:MADDE 15"
+        ],
+        "g010": [
+          "6563:MADDE 11",
+          "5809:MADDE 59",
+          "6563:MADDE 9",
+          "6563:MADDE 2",
+          "6563:MADDE 11"
+        ],
+        "g011": [
+          "6563:MADDE 8",
+          "6563:MADDE 11",
+          "6563:MADDE 7",
+          "6563:MADDE 6",
+          "5809:MADDE 50"
+        ],
+        "g012": [
+          "6563:MADDE 6",
+          "6563:MADDE 5",
+          "6563:MADDE 8",
+          "6563:MADDE 11",
+          "6563:MADDE 2"
+        ],
+        "g013": [
+          "6563:MADDE 9",
+          "6563:EK MADDE 1",
+          "6563:EK MADDE 2",
+          "5651:MADDE 6",
+          "5651:MADDE 5"
+        ],
+        "g014": [
+          "6698:MADDE 4",
+          "5809:MADDE 51",
+          "6698:MADDE 28",
+          "6698:MADDE 3",
+          "6698:MADDE 1"
+        ],
+        "g015": [
+          "6698:MADDE 5",
+          "6698:MADDE 3",
+          "6698:MADDE 8",
+          "6698:MADDE 4",
+          "5809:MADDE 51"
+        ],
+        "g016": [
+          "6698:MADDE 16",
+          "6698:MADDE 6",
+          "6698:MADDE 6",
+          "6698:MADDE 6",
+          "6698:MADDE 3"
+        ],
+        "g017": [
+          "6698:MADDE 10",
+          "6698:MADDE 16",
+          "6698:MADDE 9",
+          "5651:EK MADDE 4",
+          "6698:MADDE 18"
+        ],
+        "g018": [
+          "6698:MADDE 10",
+          "6698:MADDE 9",
+          "6698:MADDE 11",
+          "6698:MADDE 14",
+          "6698:MADDE 9"
+        ],
+        "g019": [
+          "6698:MADDE 18",
+          "6698:MADDE 9",
+          "6698:MADDE 12",
+          "6698:MADDE 11",
+          "6698:MADDE 10"
+        ],
+        "g020": [
+          "6698:MADDE 9",
+          "6698:MADDE 3",
+          "6698:MADDE 5",
+          "6698:MADDE 6",
+          "5809:MADDE 3"
+        ],
+        "g021": [
+          "6698:MADDE 13",
+          "6698:MADDE 9",
+          "6698:MADDE 11",
+          "6698:MADDE 12",
+          "6698:MADDE 15"
+        ],
+        "g022": [
+          "6698:MADDE 5",
+          "6698:MADDE 8",
+          "6698:MADDE 3",
+          "6698:MADDE 6",
+          "6698:MADDE 11"
+        ],
+        "g023": [
+          "6698:MADDE 11",
+          "6698:MADDE 13",
+          "6698:MADDE 12",
+          "6698:MADDE 22",
+          "6698:MADDE 10"
+        ],
+        "g024": [
+          "6698:MADDE 12",
+          "6698:MADDE 22",
+          "6698:MADDE 11",
+          "6698:MADDE 16",
+          "5809:MADDE 51"
+        ],
+        "g025": [
+          "5651:MADDE 5",
+          "5651:MADDE 6",
+          "5651:MADDE 4",
+          "5651:EK MADDE 4",
+          "5651:EK MADDE 4"
+        ],
+        "g026": [
+          "5651:MADDE 8/A",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8"
+        ],
+        "g027": [
+          "5651:MADDE 5",
+          "5651:MADDE 4",
+          "5651:MADDE 6",
+          "5651:EK MADDE 4",
+          "5651:MADDE 3"
+        ],
+        "g028": [
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8",
+          "5651:MADDE 8"
+        ],
+        "g029": [
+          "5809:MADDE 55",
+          "5809:MADDE 56",
+          "5809:MADDE 57",
+          "5809:MADDE 3",
+          "5809:MADDE 37"
+        ],
+        "g030": [
+          "5809:MADDE 57",
+          "5809:MADDE 3",
+          "5809:MADDE 50",
+          "5809:MADDE 55",
+          "5809:GEÇİCİ MADDE 5"
+        ],
+        "g031": [
+          "5809:GEÇİCİ MADDE 5",
+          "5809:MADDE 69",
+          "5809:GEÇİCİ MADDE 8",
+          "5809:MADDE 46",
+          "5809:MADDE 57"
+        ],
+        "g032": [
+          "5809:MADDE 55",
+          "5809:MADDE 56",
+          "5809:MADDE 50",
+          "5809:MADDE 57",
+          "5809:MADDE 50"
+        ],
+        "g033": [
+          "5809:MADDE 57",
+          "5809:MADDE 55",
+          "5809:MADDE 57",
+          "5809:GEÇİCİ MADDE 6",
+          "5809:MADDE 58"
+        ],
+        "g034": [
+          "7194:MADDE 5",
+          "7194:MADDE 3",
+          "7194:MADDE 7",
+          "7194:None",
+          "7194:MADDE 4"
+        ],
+        "g035": [
+          "7194:MADDE 3",
+          "7194:MADDE 6",
+          "7194:None",
+          "7194:MADDE 4",
+          "7194:MADDE 6"
+        ],
+        "g036": [
+          "7194:MADDE 4",
+          "7194:MADDE 4",
+          "7194:MADDE 5",
+          "7194:MADDE 1",
+          "7194:MADDE 3"
+        ],
+        "g037": [
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 6",
+          "7194:MADDE 4",
+          "7194:MADDE 6"
+        ],
+        "g038": [
+          "7194:MADDE 6",
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 7",
+          "7194:MADDE 3"
+        ],
+        "g039": [
+          "7194:MADDE 3",
+          "7194:MADDE 6",
+          "7194:MADDE 5",
+          "7194:MADDE 1",
+          "7194:MADDE 7"
+        ],
+        "g040": [
+          "7194:MADDE 4",
+          "7194:MADDE 3",
+          "7194:MADDE 5",
+          "7194:MADDE 4",
+          "7194:MADDE 6"
+        ],
+        "g041": [
+          "5651:MADDE 5",
+          "6563:EK MADDE 2",
+          "6563:EK MADDE 2",
+          "6563:EK MADDE 2",
+          "5651:MADDE 6"
+        ]
+      },
+      "seconds": 0.6
+    }
   },
   "answers": {
     "n": 46,
-    "n_answerable": 40,
-    "n_unanswerable": 6,
-    "refusal_correctness": 0.9348,
-    "citation_validity": 0.973,
-    "cited_article_match": 0.85,
-    "n_with_markers": 37,
-    "seconds": 214.9
+    "n_answerable": 41,
+    "n_unanswerable": 5,
+    "refusal_correctness": 0.6522,
+    "citation_validity": 1.0,
+    "cited_article_match": 0.6098,
+    "n_citation_required": 25,
+    "n_citation_valid": 25,
+    "n_missing_markers": 0,
+    "n_with_markers": 25,
+    "canonical_refusal_language_match": 1.0,
+    "n_canonical_refusals": 21,
+    "manual_language_correctness": null,
+    "manual_faithfulness": null,
+    "n_language_reviewed": 0,
+    "n_faithfulness_reviewed": 0,
+    "seconds": 371.4
   },
   "answers_detail": [
     {
@@ -27,12 +1137,32 @@
       "has_markers": true,
       "invalid_markers": [],
       "cited_articles": [
-        "MADDE 5",
-        "MADDE 6",
-        "MADDE 7"
+        "MADDE 6"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-6:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 6",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "MADDE 6 – (1) Ticari elektronik iletiler, alıcılara ancak önceden onayları alınmak kaydıyla gönderilebilir.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 6",
-      "text": "Ticari elektronik ileti göndermek için aşağıdaki koşullar gereklidir:\n\n- Alıcının önceden verilen onayla ileti gönderilebilir. Bu onay, yazılı veya elektronik iletişim araçları üzerinden alınabilir. [1]\n\n- Esnaf ve tacirlere önceden onay alınmaksızın ticari elektronik iletiler gönderilebilir. [1]\n\n- İleti gönderildikten sonra alıcıdan gelen onay veya reddi iletilen içeriğe uygun olmalıdır. [3]\n\n- İletide alıcının iletişim bilgileri ve haberleşmenin türüne göre gerekli bilgiler yer almalıdır. [2] [3]"
+      "text": "Ticari elektronik ileti göndermek için alıcının önceden verdiği onay gereklidir. Bu onay, yazılı veya elektronik iletişim araçları üzerinden alınıp, temin edilen mal veya hizmetlere ilişkin değişiklik, kullanım ve bakıma yönelik ticari elektronik iletiler için ek onay alma gerekmez. Ancak, esnaf ve tacirlere önceden onay alınmaksızın ticari elektronik iletiler gönderilebilir. [1]",
+      "latency_seconds": 7.81,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g002",
@@ -43,10 +1173,32 @@
       "has_markers": true,
       "invalid_markers": [],
       "cited_articles": [
-        "MADDE 7"
+        "MADDE 8"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-8:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 8",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "Talebin ulaşmasını müteakip hizmet sağl ayıcı üç iş günü içinde alıcıya elektronik ileti göndermeyi durdurur.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 8",
-      "text": "Alıcı, ticari elektronik ileti almayı reddettiğinde, hizmet sağlayıcı ret bildiriminin elektronik iletişim araçlarıyla kolay ve ücretsiz olarak iletilmesini ve gönderdiği iletide buna ilişkin gerekli bilgileri sunması yükümlüdür. [2]"
+      "text": "Alıcı, ticari elektronik ileti almayı reddettiğinde, hizmet sağlayıcı üç iş günü içinde alıcıya elektronik ileti göndermeyi durdurması gerekir. [1]",
+      "latency_seconds": 2.8,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g003",
@@ -59,8 +1211,30 @@
       "cited_articles": [
         "MADDE 7"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-7:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 7",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "MADDE 7 – (1) Ticari elektronik iletinin içeriği, alıcıdan alınan onaya uygun olmalıdır.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 7",
-      "text": "Ticari elektronik iletinin içeriği, alıcıdan alınan onaya uygun olmalıdır. Ayrıca, haberleşmenin türüne bağlı olarak, iletinin konu su, amacı ve başkası adına yapılması hâlinde kimin adına yapıldığına ilişkin bilgilere de yer verilir. [1]"
+      "text": "Ticari elektronik iletinin içeriği, alıcıdan alınan onaya uygun olmalıdır. Ayrıca, haberleşmenin türüne bağlı olarak iletişim bilgileri ve ilgili bilgiler de yer alabilir. [1]",
+      "latency_seconds": 2.92,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g004",
@@ -73,8 +1247,30 @@
       "cited_articles": [
         "MADDE 5"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-5:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 5",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "MADDE 5 – (1) Ticari iletişimde: a) Ticari iletişimin ve bu iletişimin adına yapıldığı gerçek ya da tüzel kişinin açıkça belirlenebilir olmasını sağlayan bilgiler sunulmalıdır. b) İndirim ve hediye gibi promosyonlar ile promosyon amaçlı yarışma veya oyunların bu niteliği açıkça b",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 5",
-      "text": "Ticari iletişimde, ve bu iletişimin adına yapıldığı gerçek ya da tüzel kişinin açıkça belirlenebilir olmasını sağlayan bilgiler sunulmalıdır. Ayrıca, indirim ve hediye gibi promosyonlar ile promosyon amaçlı yarışma veya oyunların bu niteliği de açıkça belirlenebilmeli, bunlara katılımın ve bunlardan faydalanmanın şartlarına kolayca ulaşılabilmeli ve bu şartlar açık ve şüpheye yer bırakmayacak şekilde anlaşılır olmalıdır. [1]"
+      "text": "Ticari iletişimde, alıcıdan açıkça belirlenebilir olacak şekilde ticari iletişimin adına yapıldığı gerçek ya da tüzel kişinin bilgileri sunulmalıdır. Ayrıca, indirim ve hediye gibi promosyonlar ile promosyon amaçlı yarışma veya oyunların bu niteliği açıkça belirlenebilmeli ve katılımın ve faydalanmanın şartları kolayca ulaşılabilmeli ve anlaşılır olmalıdır. [1]",
+      "latency_seconds": 4.93,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g005",
@@ -87,22 +1283,59 @@
       "cited_articles": [
         "MADDE 12"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-12:2",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 12",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "(2) Bir defada birden fazla kimseye 6 ncımaddenin birinci fıkrasına aykırı olarak ileti gönderilmesi hâlinde, birinci fıkranın (a) bendinde öngörülen idari para cezası on katına kadar artırılarak uygulanır.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 12",
-      "text": "[1] Bir defada birden fazla kişiye onaysız ticari elektronik ileti gönderilmesi hâlinde, idari para cezası on katına kadar artırılarak uygulanır."
+      "text": "Bir defada birden fazla kişiye onaysız ticari elektronik ileti gönderilmesi hâlinde, idari para cezası on katına kadar artırılarak uygulanır. [1]",
+      "latency_seconds": 3.48,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g006",
       "question": "İdari para cezalarını verme yetkisi kime aittir?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 12"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6563",
       "expected_article": "MADDE 12",
-      "text": "Bakanlığa aittir. Bu yetki, merkezde Bakanlığın ilgili genel müdürlüğüne, taşrada ise Bakanlığın il müdürlüklerine devredilebilir. [1]"
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 4.91,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g007",
@@ -115,20 +1348,67 @@
       "cited_articles": [
         "MADDE 11"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-11:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 11",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "Bakanlık, bu Kanunun uygulanmasını ve elektronik ticaretin gelişimini sağlamaya, etkin ve adil rekabet ortamını korumaya, hizmet sağlayıcı ve aracı hizmet sağlayıcının faaliyetlerine yönelik düzenleme yapmaya ve aracılık sözleşmesinde yer verilmesi zorunlu unsurları belirlemeye y",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        },
+        {
+          "marker": 2,
+          "chunk_id": "6563:madde-11:3",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 11",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "Bakanlık, ticari elektronik ileti onaylarının alınmasına ve reddetme hakkının kullanılmasına imkân tanıyan bir elektronik sistem kurmaya veya kurdurmaya yetkilidir. Bu Kanun çerçevesinde alınan onaylar Bakanlıkça belirlenen süre içinde sisteme aktarılır. Sisteme aktarılmayan onay",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 11",
-      "text": "Bakanlığın elektronik ticaretle ilgili görevleri şunlardır:\n\n- Bu Kanunun uygulanmasını ve elektronik ticaretin gelişimini sağlamaya,\n- Etkin ve adil rekabet ortamını korumaya,\n- Hizmet sağlayıcı ve aracı hizmet sağlayıcının faaliyetlerine yönelik düzenleme yapmaya ve\n- Aracılık sözleşmesinde yer verilmesi zorunlu unsurları belirlemeye yetkili olma. [1]"
+      "text": "Bakanlık, elektronik ticaretin gelişimini ve adil rekabet ortamını korumaya, hizmet sağlayıcı ve aracı hizmet sağlayıcının faaliyetlerine yönelik düzenleme yapmaya ve aracılık sözleşmesinde yer verilmesi zorunlu unsurları belirlemeye yetkilidir. Ayrıca, ticari elektronik ileti onayları ve reddetme işlemlerini düzenlemek ve bu işlemler için bir sistem kurmak da görevlerinden biridir. [1] [2]",
+      "latency_seconds": 6.91,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g008",
-      "question": "Aracı hizmet sağlayıcı, hizmet sağlayıcının içeriğini kontrol etmekle yükümlü müdür?",
+      "question": "Elektronik ticaret aracı hizmet sağlayıcı, satıcının içeriğinin hukuka aykırı olduğundan haberdar olunca ne yapmalıdır?",
       "language": "tr",
       "answerable": true,
       "is_refusal": true,
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6563",
       "expected_article": "MADDE 9",
-      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 8.63,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g009",
@@ -141,23 +1421,59 @@
       "cited_articles": [
         "MADDE 15"
       ],
+      "cited_sources": [
+        {
+          "marker": 5,
+          "chunk_id": "6563:madde-15:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 15",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "MADDE 15 – (1) Bu Kanun 1/5/2015 tarihinde yürürlüğe girer.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 15",
-      "text": "6563 sayılı Kanun, MADDE 15’te belirtilen 1/5/2015 tarihinde yürürlüğe girmiştir. [6]"
+      "text": "6563 sayılı Kanun, MADDE 15'ine göre 1/5/2015 tarihinde yürürlüğe girer. [5]",
+      "latency_seconds": 6.25,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g010",
       "question": "Elektronik ticaretle ilgili denetim nasıl yapılır?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 11",
-        "MADDE 59"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6563",
       "expected_article": "MADDE 11",
-      "text": "Elektronik ticaretle ilgili denetim, 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun, MADDE 11 [1] ve 5809 sayılı Elektronik Haberleşme Kanunu, MADDE 59 [5] hükümlerine göre yapılır. \n\nBakanlık, denetim yapmaya ve denetim sonuçlarını açıklamaya yetkilidir. Ayrıca, özel uzmanlık veya teknik bilgi gerektiren durumlarda bilirkişi görevlendirme usul ve esasları da belirleyebilir. [1]\n\nKurum, ihbar veya şikayet üzerine veya kendisine intikal eden bilgiye dayanarak, elektronik haberleşme sektöründe yer alan gerçek ve tüzel kişileri denetleyebilir. Bu denetimlerde gerekli gördüğü hallerde, mahallinde de inceleme yapabilir ve/ora yaptırabilir. [5]"
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 5.41,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g011",
@@ -166,41 +1482,88 @@
       "answerable": true,
       "is_refusal": false,
       "has_markers": true,
-      "invalid_markers": [
-        8,
-        7
+      "invalid_markers": [],
+      "cited_articles": [
+        "MADDE 8"
       ],
-      "cited_articles": [],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6563:madde-8:1",
+          "mevzuat_no": "6563",
+          "article_label": "MADDE 8",
+          "law_title": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun",
+          "quote": "Alıcılar diledikleri zaman, hiçbir gerekçe belirtmeksizin ticari elektronik iletileri almayı reddedebilir.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6563",
       "expected_article": "MADDE 8",
-      "text": "Evet, alıcılar ticari elektronik iletileri almayı reddetme hakkı vardır. Bu hakkı kullanmak için hiçbir gerekçe belirtmek zorunlu değildir. [8] [7]"
+      "text": "Yes, recipients have the right to refuse commercial electronic messages. According to Article 8 of the Law on the Regulation of E-Commerce (Law No. 6563, MADDE 8), recipients can refuse commercial electronic messages at any time without providing a reason. [1]",
+      "latency_seconds": 5.34,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g012",
       "question": "Under what conditions may commercial electronic messages be sent to recipients?",
       "language": "en",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 6"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6563",
       "expected_article": "MADDE 6",
-      "text": "Ticari elektronik iletiler, alıcılara önceden onayları alınmak kaydıyla gönderilebilir. Bu onay, yazılı olarak veya her türlü elektronik iletişim araçlarıyla alınabilir. Alıcı ile iletişime geçilmesi amacıyla alıcının iletişim bilgilerini vermesi hâlinde, temin edilen mal veya hizmetlere ilişkin değişiklik, kullanım ve bakıma yönelik ticari elektronik iletiler için ayrıca onay alınmaz. [1]"
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 8.7,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g013",
-      "question": "Is the intermediary service provider obliged to monitor the content and services provided by the service provider?",
+      "question": "What must an e-commerce intermediary do when it becomes aware that seller-provided content is unlawful?",
       "language": "en",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 5"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6563",
       "expected_article": "MADDE 9",
-      "text": "[2] Yer sağlayıcı, yer sağladığı içeriği kontrol etmek veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir. [2]"
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 11.64,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g014",
@@ -213,8 +1576,30 @@
       "cited_articles": [
         "MADDE 4"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-4:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 4",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "Kişisel verilerin işlenmesinde aşağıdaki ilkelere uyulması zorunludur: a) Hukuka ve dürüstlük kurallarına uygun olma. b) Doğru ve gerektiğinde güncel olma. c) Belirli, açık ve meşru amaçlar için işlenme. ç) İşlendikleri amaçla bağlantılı, sınırlı ve ölçülü olma. d) İlgili mevzuat",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 4",
-      "text": "Kişisel verilerin işlenmesinin genel ilkeleri, 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 4 sayesinde belirtilmiştir:\n\nMADDE 4- (1) Kişisel veriler, ancak bu Kanunda ve diğer kanunlarda öngörülen usul ve esaslara uygun olarak işlenebilir. (2) Kişisel verilerin işlenmesinde aşağıdaki ilkelere uyulması zorunludur: a) Hukuka ve dürüstlük kurallarına uygun olma. b) Doğru ve gerektiğinde güncel olma. c) Belirli, açık ve meşru amaçlar için işlenme. ç) İşlendikleri amaçla bağlantılı, sınırlı ve ölçülü olma. d) İlgili mevzuatta öngörülen veya işlendikleri amaç için gerekli olan süre kadar muhafaza edilme. [1]"
+      "text": "Kişisel verilerin işlenmesinde a) hukuka ve dürüstlük kurallarına uygun olma, b) doğru ve gerektiğinde güncel olma, c) belirli, açık ve meşru amaçlar için işlenme, ç) işlendikleri amaçla bağlantılı, sınırlı ve ölçülü olma, d) işlendikleri amaç için gerekli olan süre kadar muhafaza edilme ilkelerine uyulması zorunludur. [1]",
+      "latency_seconds": 7.93,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g015",
@@ -227,8 +1612,30 @@
       "cited_articles": [
         "MADDE 5"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-5:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 5",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "MADDE 5- (1) Kişisel veriler ilgili kişinin açık rızası olmaksızın işlenemez.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 5",
-      "text": "Açık rıza olmaksızın kişisel veriler işlenemez. Ancak, Kanun 6698, MADDE 5-1 numaralı maddede belirtilen şartlardan birinin varlığı hâlinde, ilgili kişinin açık rızası aranmaksızın kişisel verilerinin işlenmesi mümkündür. [1]"
+      "text": "Açık rıza olmaksızın kişisel veriler işlenemez. Ancak, kanunlarda açıkça öngörülen durumlarda veya fiili imkânsızlık nedeniyle rızasını açıklayamayacak durumda bulunan veya rızasına hukuki geçerlilik tanınmayan kişinin hayatının veya beden bütünlüğünün korunması için zorunlu olabilir. [1]",
+      "latency_seconds": 6.53,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g016",
@@ -241,36 +1648,84 @@
       "cited_articles": [
         "MADDE 6"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-6:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 6",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "MADDE 6- (1) Kişilerin ırkı, etnik kökeni, siyasi düşüncesi, felsefi inancı, dini, mezhebi veya diğer inançları, kılık ve kıyafeti, dernek, vakıf ya da sendika üyeliği, sağlığı, cinsel hayatı, ceza mahkûmiyeti ve güvenlik tedbirleriyle ilgili verileri ile biyometrik ve genetik ver",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 6",
-      "text": "[1] \n\nMADDE 6- (1) Kişilerin ırkı, etnik kökeni, siyasi düşüncesi, felsefi inancı, dini, mezhebi veya diğer inançları, kılık ve kıyafeti, dernek, vakıf ya da sendika üyeliği, sağlığı, cinsel hayatı, ceza mahkûmiyeti ve güvenlik tedbirleriyle ilgili verileri ile biyometrik ve genetik verileri özel nitelikli kişisel veridir."
+      "text": "Özel nitelikli kişisel veriler, ırkı, etnik kökeni, siyasi düşüncesi, felsefi inancı, dini, mezhebi veya diğer inançları, kılık ve kıyafeti, dernek, vakıf ya da sendika üyeliği, sağlığı, cinsel hayatı, ceza mahkûmiyeti ve güvenlik tedbirleriyle ilgili verileri ile biyometrik ve genetik verileri kapsar. [1]",
+      "latency_seconds": 7.84,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g017",
       "question": "Veri toplanması sırasında veri sorumlusunun bilgilendirme yükümlülüğü nelerdir?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 10"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6698",
       "expected_article": "MADDE 10",
-      "text": "Veri toplanması sırasında veri sorumlusunun bilgilendirme yükümlülüğü, 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 10 [1] tarafından belirtilmiştir. Bu madde, veri sorumlusu veya yetkilendirdiği kişi, ilgili kişilere aşağıdaki bilgileri vermekle yükümlü olduğunu belirtmektedir:\n\na) Veri sorumlusunun ve varsa temsilcisinin kimliği,\nb) İşlenen kişisel verilerin hangi amaçla işleneceği,\nc) İşlenen kişisel verilerin kimlere ve hangi amaçla aktarılabileceği,\nd) Kişisel veri toplamanın yöntemi ve hukuki sebebi,\ne) 11. maddede sayılan diğer hakları."
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 13.68,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "unmatched_evidence",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g018",
       "question": "İlgili kişinin veri sorumlusuna başvurarak hangi hakları vardır?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 11"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "6698",
       "expected_article": "MADDE 11",
-      "text": "Herkes, veri sorumlusuna başvurarak kendisiyle ilgili; a) Kişisel veri işlenip işlenmediğini öğrenme, b) Kişisel verileri işlenmişse buna ilişkin bilgi talep etme, c) Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, ç) Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme, d) Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme, e) 7 nci maddede öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme, f) (d) ve (e) bentleri uyarınca yapılan işlemlerin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme, g) İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme, ğ) Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme haklarına sahiptir. [1]"
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 13.57,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "unmatched_evidence",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g019",
@@ -278,11 +1733,35 @@
       "language": "tr",
       "answerable": true,
       "is_refusal": false,
-      "has_markers": false,
+      "has_markers": true,
       "invalid_markers": [],
-      "cited_articles": [],
+      "cited_articles": [
+        "MADDE 12"
+      ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-12:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 12",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "Veri sorumlusu; a) Kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, b) Kişisel verilere hukuka aykırı olarak erişilmesini önlemek, c) Kişisel verilerin muhafazasını sağlamak, amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbir",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 12",
-      "text": "Veri sorumlusu, kişisel verilerin güvenliğini sağlamak için aşağıdaki yükümlülükleri yerine getirmek zorundadır:\n\n- Uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbirleri almak [1, 12.1].\n- Kişisel verilerin kendi adına başka bir gerçek veya tüzel kişi tarafından işlenmesi hâlinde, birinci fıkrada belirtilen tedbirlerin alınması hususunda bu kişilerle birlikte müştereken sorumlu olmak [1, 12.2].\n- Kendi kurumunda veya kuruluşunda, bu Kanun hükümlerinin uygulanmasını sağlamak amacıyla gerekli denetimleri yapmak veya yaptırmak [1, 12.3].\n- Öğrendikleri kişisel verileri bu Kanun hükümlerine aykırı olarak başkasına açıklayamaz ve işleme amacı dışında kullanamazlar. Bu yükümlülük görevden ayrılmalarından sonra da devam eder [1, 12.4].\n- İşlenen kişisel verilerin kanuni olmayan yollarla başkaları tarafından elde edilmesi hâlinde, veri sorumlusu bu durumu en kısa sürede ilgilisine ve Kurula bildirir. Kurul, gerekmesi hâlinde bu durumu, kendi internet sitesinde ya da uygun göreceği başka bir yöntemle ilan edebilir [1, 12.5]."
+      "text": "Veri sorumlusu, kişisel verilerin hukuka aykırı işlenmesini önlemek, hukuka aykırı erişilmesini önlemek ve muhafazasını sağlamak amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli tedbirleri almak zorundadır. [1] Veri sorumlusu, kişisel verilerin kendi adına işlenmesi durumunda, diğer kişilerle birlikte sorumludur. [1] Ayrıca, kendi kurumunda gerekli denetimleri yapmak veya yaptırımlara uymak zorundadır. [1] Veri sorumluları ile veri işleyen kişiler, verileri kanunlara aykırı şekilde kullanamazlar. [1] [1]",
+      "latency_seconds": 9.76,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g020",
@@ -295,8 +1774,30 @@
       "cited_articles": [
         "MADDE 3"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-3:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 3",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 3",
-      "text": "[1] Açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder."
+      "text": "KVKK'da açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder. [1]",
+      "latency_seconds": 9.69,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g021",
@@ -309,8 +1810,30 @@
       "cited_articles": [
         "MADDE 13"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-13:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 13",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "MADDE 13- (1) İlgili kişi, bu Kanunun uygulanmasıyla ilgili taleplerini yazılı olarak veya Kurulun belirleyeceği diğer yöntemlerle veri sorumlusuna iletir.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 13",
-      "text": "İlgili kişi, bu Kanunun uygulanmasıyla ilgili taleplerini yazılı olarak veya Kurulun belirleyeceği diğer yöntemlerle veri sorumlusuna iletir. [1]"
+      "text": "İlgili kişi, veri sorumlusuna taleplerini yazılı olarak veya Kurulun belirleyeceği diğer yöntemlerle iletir. [1]",
+      "latency_seconds": 5.69,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g022",
@@ -323,8 +1846,30 @@
       "cited_articles": [
         "MADDE 5"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-5:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 5",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "MADDE 5- (1) Kişisel veriler ilgili kişinin açık rızası olmaksızın işlenemez. (2) Aşağıdaki şartlardan birinin varlığı hâlinde, ilgili kişinin açık rızası aranmaksızın kişisel verilerinin işlenmesi mümkündür: a) Kanunlarda açıkça öngörülmesi. b) Fiili imkânsızlık nedeniyle rızası",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 5",
-      "text": "Evet, bazı koşullarda kişisel verilerin açık rızası olmadan işlenmesi mümkündür. Bu koşullar, 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 5 incisinde belirtilmiştir:\n\na) Kanunlarda açıkça öngörülmesi.\n\nb) Fiili imkânsızlık nedeniyle rızasını açıklayamayacak durumda bulunan veya rızasına hukuki geçerlilik tanınmayan kişinin, kendisinin ya da bir başkasının hayatı veya beden bütünlüğünün korunması için zorunlu olması.\n\nc) Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması kaydıyla, sözleşmenin taraflarına ait kişisel verilerin işlenmesinin gerekli olması.\n\nç) Veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması.\n\nd) İlgili kişinin kendisi tarafından alenileştirilmiş olması.\n\ne) Bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması.\n\nf) İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması. [1]"
+      "text": "Personal data can be processed without the explicit consent of the data subject under certain conditions as outlined in Article 5 of the Personal Data Protection Law (Law 6698). Specifically, data can be processed without consent if it is explicitly provided for by law [1], or if processing is necessary to protect the life or physical integrity of the data subject or another person [1]. Additionally, data can be processed without consent if it is necessary for the performance of a contract, for the purposes of a legal obligation, or for the legitimate interests of the data controller [1]. [1] 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 5",
+      "latency_seconds": 8.17,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g023",
@@ -337,8 +1882,30 @@
       "cited_articles": [
         "MADDE 11"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-11:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 11",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "MADDE 11- (1) Herkes, veri sorumlusuna başvurarak kendisiyle ilgili; a) Kişisel veri işlenip işlenmediğini öğrenme, b) Kişisel verileri işlenmişse buna ilişkin bilgi talep etme, c) Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, ç)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 11",
-      "text": "Herkes, veri sorumlusuna başvurarak kendisiyle ilgili; a) Kişisel veri işlenip işlenmediğini öğrenme, b) Kişisel verileri işlenmişse buna ilişkin bilgi talep etme, c) Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, ç) Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme, d) Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme, e) 7 nci maddede öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme, f) (d) ve (e) bentleri uyarınca yapılan işlemlerin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme, g) İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme, ğ) Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme haklarına sahiptir. [1]"
+      "text": "A data subject has the right to inquire about whether their personal data is processed, request information related to the processing, learn the purpose of processing and whether it is used in accordance with that purpose, identify third parties to whom their data is transferred, request correction or deletion of inaccurate data, and request the data controller to delete or destroy their data under certain conditions, as stated in Article 11 [1] of the Personal Data Protection Law.",
+      "latency_seconds": 11.64,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g024",
@@ -351,8 +1918,30 @@
       "cited_articles": [
         "MADDE 12"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "6698:madde-12:1",
+          "mevzuat_no": "6698",
+          "article_label": "MADDE 12",
+          "law_title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+          "quote": "Veri sorumlusu; a) Kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, b) Kişisel verilere hukuka aykırı olarak erişilmesini önlemek, c) Kişisel verilerin muhafazasını sağlamak, amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbir",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "6698",
       "expected_article": "MADDE 12",
-      "text": "[1] Veri sorumlusu, a) Kişisel verilerin hukuka aykırı olarak işlenmesini önlemek, b) Kişisel verilere hukuka aykırı olarak erişilmesini önlemek, c) Kişisel verilerin muhafazasını sağlamak, amacıyla uygun güvenlik düzeyini temin etmeye yönelik gerekli her türlü teknik ve idari tedbirleri almak zorundadır. [1] Veri sorumlusu, kendi kurum veya kuruluşunda, bu Kanun hükümlerinin uygulanmasını sağlamak amacıyla gerekli denetimleri yapmak veya yaptırmak zorundadır. [1] Veri sorumluları ile veri işleyen kişiler, öğrendikleri kişisel verileri bu Kanun hükümlerine aykırı olarak başkasına açıklayamaz ve işleme amacı dışında kullanamazlar. Bu yükümlülük görevden ayrılmalarından sonra da devam eder. [1] İşlenen kişisel verilerin kanuni olmayan yollarla başkaları tarafından elde edilmesi hâlinde, veri sorumlusu bu durumu en kısa sürede ilgilisine ve Kurula bildirir."
+      "text": "The data controller is obligated to ensure an appropriate security level to prevent misuse and unauthorized access to personal data, and to maintain the confidentiality of such data. They must also conduct necessary inspections to ensure the application of this law within their organization. [1]",
+      "latency_seconds": 6.22,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g025",
@@ -365,22 +1954,57 @@
       "cited_articles": [
         "MADDE 5"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "5651:madde-5:1",
+          "mevzuat_no": "5651",
+          "article_label": "MADDE 5",
+          "law_title": "5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun",
+          "quote": "MADDE 5- (1) Yer sağlayıcı, yer sağladığı içeriği kontrol etmek veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5651&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "5651",
       "expected_article": "MADDE 5",
-      "text": "[1] Yer sağlayıcı, barındırdığı içeriği kontrol etmekle yükümlü değildir."
+      "text": "Yer sağlayıcı, barındırdığı içeriği kontrol etmekle yükümlü değildir. [1]",
+      "latency_seconds": 5.84,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g026",
       "question": "İnternette içerik çıkarma veya erişim engelleme kararı hangi durumlarda verilir?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 8"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "5651",
       "expected_article": "MADDE 8",
-      "text": "İnternette içerik çıkarma veya erişim engelleme kararı, içeriği belirtilen suçları oluşturduğu yorumda yeterli şüphe sebebi bulunan yayınlarla ilgili olarak verilebilir. Bu kararı, Başkan tarafından verilebilir ve genellikle dört saat içinde yerine getirilmeye çalışılır. [1] [2]"
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 15.05,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "unmatched_evidence",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g027",
@@ -393,105 +2017,230 @@
       "cited_articles": [
         "MADDE 5"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "5651:madde-5:1",
+          "mevzuat_no": "5651",
+          "article_label": "MADDE 5",
+          "law_title": "5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun",
+          "quote": "Yer sağlayıcı, yer sağladığı içeriği kontrol etmek veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5651&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "5651",
       "expected_article": "MADDE 5",
-      "text": "[1] Yer sağlayıcı, yer sağladığı içeriği kontrol etmek veya hukuka aykırı bir faaliyetin söz konusu olup olmadığını araştırmakla yükümlü değildir."
+      "text": "No, according to the legislation, a hosting provider is not required to investigate whether hosted content is unlawful. [1]",
+      "latency_seconds": 4.7,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g028",
       "question": "Which publications are subject to content removal or access blocking decisions?",
       "language": "en",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 8"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "5651",
       "expected_article": "MADDE 8",
-      "text": "İnternet ortamında yapılan ve içeriği aşağıdaki suçları oluşturduğu hususunda yeterli şüphe sebebi bulunan yayınlarla ilgili olarak içeriğin çıkarılmasına ve/veya erişimin engellenmesine karar verilir:\n\na) 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununda yer alan; 1) İntihara yönlendirme (madde 84), 2) Çocukların cinsel istismarı (madde 103, birinci fıkra), 3) Uyuşturucu veya uyarıcı madde kullanılmasını kolaylaştırma (madde 190), 4) Sağlık için tehlikeli madde temini (madde 194), 5) Müstehcenlik (madde 226),\n\n[1]"
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 7.99,
+      "refusal_reason": "citation_contract",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "malformed_citations"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g029",
-      "question": "Kurum izni olmadan abone kimlik ve iletişim bilgileri paylaşılabilir mi?",
+      "question": "Kurum izni olmadan abone veya cihaz kimlik bilgileri yeniden oluşturulabilir, kopyalanabilir veya dağıtılabilir mi?",
       "language": "tr",
       "answerable": true,
       "is_refusal": false,
       "has_markers": true,
       "invalid_markers": [],
       "cited_articles": [
-        "MADDE 55",
-        "MADDE 56"
+        "MADDE 55"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "5809:madde-55:1",
+          "mevzuat_no": "5809",
+          "article_label": "MADDE 55",
+          "law_title": "5809 sayılı Elektronik Haberleşme Kanunu",
+          "quote": "MADDE 55 – (1) Kurum tarafından izin verilmedikçe, abone kimlik ve iletişim bilgilerini taşıyan özel bilgiler veya cihazın teşhisine yarayan elektronik kimlik bilgileri yeniden oluşturulamaz, değiştirilemez, kopyalanarak çoğaltılamaz veya herhangi bir amaçla dağıtılamaz.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5809&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "5809",
       "expected_article": "MADDE 55",
-      "text": "Kurum izni olmadan abone kimlik ve iletişim bilgileri paylaşılamaz. [2] [1]"
+      "text": "Kurum izni olmadan abone veya cihaz kimlik bilgileri yeniden oluşturulamaz, kopyalanamaz veya dağıtılamaz. [1]",
+      "latency_seconds": 5.8,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g030",
       "question": "Elektronik kimlik bilgisi değiştirildiği tespit edilen hatlarda işletmecilerin yükümlülüğü nedir?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 57"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "5809",
       "expected_article": "MADDE 57",
-      "text": "[1] İşletmeciler, elektronik kimlik bilgisi değiştirildiği tespit edilen, uluslararası dolaşım hizmetlerine yönelik düzenlemeler ve Kurum düzenlemelerine uymayan elektronik kimlik bilgisini haiz cihazlara elektronik haberleşme hizmeti veremezler. Ancak, Kurumun MCKS’sinde kayıtlı iken elektronik kimlik bilgisi kopyalanmış gerçek cihazlar ve mobil haberleşme hizmeti sunan işletmeciler tarafından finansman borcu bulunduğu bildirilen cihazlar borcun devam ettiği süre boyunca sadece eşleştirme yapılan abone numaraları ile kullanıma açılır. İşletmeciler finansman borcu ödenen cihazları, eşleştirme yapılan numara kısıtının kaldırılmasını teminen MCKS’ye bildirir."
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 16.39,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g031",
       "question": "GSM mobil telefon abonelik kayıtları için hangi bilgiler alınır?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "GEÇİCİ MADDE 5"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "5809",
       "expected_article": "GEÇİCİ MADDE 5",
-      "text": "[1] GSM mobil telefon abonelik kayıtları için, başvuru esnasında abonelerden Türkiye Cumhuriyeti kimlik numaraları alınıp, bu numaralar birer örneği ile birlikte bireysel abonelerden istenir. Kurum tarafından belirlenen süre içinde ise vergi numaraları alınıp, kurumsal abonelerden istenir. [1]"
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 5.54,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g032",
-      "question": "May subscriber identity and contact information be transferred without the Authority's permission?",
+      "question": "May subscriber or device identity information be recreated, copied or distributed without the Authority's permission?",
       "language": "en",
       "answerable": true,
       "is_refusal": true,
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "5809",
       "expected_article": "MADDE 55",
-      "text": "The corpus does not contain enough information to answer this question."
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 9.97,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g033",
       "question": "What must operators do when an electronic identity change is detected on a device?",
       "language": "en",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 57"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "5809",
       "expected_article": "MADDE 57",
-      "text": "[1] İşletmeciler, elektronik kimlik bilgisi değiştirildiği tespit edilen, uluslararası dolaşım hizmetlerine yönelik düzenlemeler ve Kurum düzenlemelerine uymayan elektronik kimlik bilgisini haiz cihazlara elektronik haberleşme hizmeti veremezler. Ancak, Kurumun MCKS’sinde kayıtlı iken elektronik kimlik bilgisi kopyalanmış gerçek cihazlar ve mobil haberleşme hizmeti sunan işletmeciler tarafından finansman borcu bulunduğu bildirilen cihazlar borcun devam ettiği süre boyunca sadece eşleştirme yapılan abone numaraları ile kullanılmak üzere kullanıma açılır. İşletmeciler finansman borcu ödenen cihazları, eşleştirme yapılan numara kısıtının kaldırılmasını teminen MCKS’ye bildirir."
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 12.18,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g034",
       "question": "Dijital hizmet vergisinin konusu nedir, hangi hizmetler kapsamdadır?",
       "language": "tr",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 1"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "7194",
       "expected_article": "MADDE 1",
-      "text": "Dijital hizmet vergisinin konusu, Türkiye’de sunulan belirli hizmetlerden elde edilen hasılattır. Bu hizmetler aşağıdaki gibidir:\n\na) Dijital ortamda sunulan reklam hizmetleri (reklam kontrol ve performans ölçüm hizmetleri, kullanıcılarla ilgili veri iletimi ve yönetimi gibi hizmetler ile reklamın sunulmasına ilişkin teknik hizmetler dâhil)\nb) Sesli, görsel veya dijital içeriklerin (bilgisayar programları, uygulamalar, müzik, video, oyunlar, oyun içi uygulamalar ve benzerleri dâhil) dijital ortamda satışı ile bu içeriklerin dijital ortamda dinlenmesine, izlenmesine, oynanmasına veya elektronik cihazlara kaydedilmesine veya bu cihazlarda kullanılmasına yönelik dijital ortamda sunulan hizmetler\nc) Kullanıcıların birbirleriyle etkileşime geçebilecekleri dijital ortamların sağlanması ve işletilmesi hizmetleri (kullanıcılar arasında bir mal veya hizmetin satılmasına veya satılmasının kolaylaştırılmasına yönelik sunulan hizmetler dâhil) [1]"
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 13.6,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "unmatched_evidence",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g035",
@@ -504,8 +2253,30 @@
       "cited_articles": [
         "MADDE 3"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "7194:madde-3:1",
+          "mevzuat_no": "7194",
+          "article_label": "MADDE 3",
+          "law_title": "Dijital Hizmet Vergisi ile Bazı Kanunlarda ve 375 sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılması Hakkında Kanun",
+          "quote": "MADDE 3 – (1) Dijital hizmet vergisinin mükellefi, dijital hizmet sağlayıcılarıdır.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7194&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "7194",
       "expected_article": "MADDE 3",
-      "text": "Dijital hizmet vergisinin mükellefi, dijital hizmet sağlayıcılarıdır. [1]"
+      "text": "Dijital hizmet vergisinin mükellefi, dijital hizmet sağlayıcılarıdır. Bunların Türkiye’de bulunan iş yeri veya daimi temsilcileri vasıtasıyla faaliyetlerini gerçekleştirmemesi de dijital hizmet vergisi mükellefiyetine olumsuz etki etmez. [1]",
+      "latency_seconds": 6.57,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g036",
@@ -518,8 +2289,30 @@
       "cited_articles": [
         "MADDE 4"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "7194:madde-4:1",
+          "mevzuat_no": "7194",
+          "article_label": "MADDE 4",
+          "law_title": "Dijital Hizmet Vergisi ile Bazı Kanunlarda ve 375 sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılması Hakkında Kanun",
+          "quote": "Türkiye’de elde edilen hasılatı 20 milyon Türk lirasından veya dünya genelinde elde edilen hasılatı 750 milyon avrodan veya muadili yabancı para karşılığı Türk lirasından az olanlar dijital hizmet vergisinden muaftır.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7194&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "7194",
       "expected_article": "MADDE 4",
-      "text": "[1] İlgili hesap döneminden önceki hesap döneminde, 1 inci maddede sayılan hizmetlere ilişkin, Türkiye’de elde edilen hasılatı 20 milyon Türk lirasından veya dünya genelinde elde edilen hasılatı 750 milyon avrodan veya muadili yabancı para karşılığı Türk lirasından az olanlar dijital hizmet vergisinden muaftır."
+      "text": "Dijital hizmet vergisinden istisna olmak için hasılat eşiği, 1. madde 4’te belirtilen 20 milyon Türk lira veya dünya genelinde 750 milyon avro’dan az olan hasılat ile belirlenir. [1]",
+      "latency_seconds": 7.0,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g037",
@@ -532,8 +2325,30 @@
       "cited_articles": [
         "MADDE 5"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "7194:madde-5:1",
+          "mevzuat_no": "7194",
+          "article_label": "MADDE 5",
+          "law_title": "Dijital Hizmet Vergisi ile Bazı Kanunlarda ve 375 sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılması Hakkında Kanun",
+          "quote": "MADDE 5 – (1) Dijital hizmet vergisinin matrahı, ilgili vergilendirme döneminde verginin konusuna giren hizmetler nedeniyle elde edilen hasılattır.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7194&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "7194",
       "expected_article": "MADDE 5",
-      "text": "Dijital hizmet vergisinin matrahı, ilgili vergilendirme döneminde verginin konusuna giren hizmetler nedeniyle elde edilen hasılattır. [1]"
+      "text": "Dijital hizmet vergisinin matrahı, ilgili vergilendirme döneminde verginin konusuna giren hizmetlere dayanarak belirlenir. Hasılat döviz ile hesaplanırsa, döviz, hasılat elde edildiği tarihte geçerli olan Türkiye Cumhuriyet Merkez Bankası döviz alış kuru üzerinden Türk parasına çevrilir. [1]",
+      "latency_seconds": 6.95,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g038",
@@ -546,22 +2361,57 @@
       "cited_articles": [
         "MADDE 6"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "7194:madde-6:1",
+          "mevzuat_no": "7194",
+          "article_label": "MADDE 6",
+          "law_title": "Dijital Hizmet Vergisi ile Bazı Kanunlarda ve 375 sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılması Hakkında Kanun",
+          "quote": "MADDE 6 – (1) Dijital hizmet vergisinde vergilendirme dönemi, takvim yılının birer aylık dönemleridir. Ancak Hazine ve Maliye Bakanlığı, hizmet türlerine ve mükelleflerin faaliyet hacimlerine göre birer aylık vergilendirme dönemi yerine üçer aylık vergilendirme dönemi tespit etme",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7194&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "7194",
       "expected_article": "MADDE 6",
-      "text": "Dijital hizmet vergisinde vergilendirme dönemi, takvim yılının birer aylık dönemleridir. Ancak, Hazine ve Maliye Bakanlığı, hizmet türlerine ve mükelleflerin faaliyet hacimlerine göre birer aylık vergilendirme dönemi yerine üçer aylık vergilendirme dönemi tespit etmeye yetkilidir. [1]"
+      "text": "Dijital hizmet vergisinde vergilendirme dönemi, takvim yılının birer aylık dönemleridir. Ancak, Hazine ve Maliye Bakanlığı, hizmet türlerine ve mükelleflerin faaliyet hacimlerine göre üçer aylık vergilendirme dönemi tespit etmeye yetkilidir. [1]",
+      "latency_seconds": 8.18,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g039",
       "question": "Who is the taxpayer of the digital services tax?",
       "language": "en",
       "answerable": true,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 3"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": "7194",
       "expected_article": "MADDE 3",
-      "text": "[1] Dijital hizmet vergisinin mükellefi, dijital hizmet sağlayıcılarıdır."
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 6.06,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g040",
@@ -574,20 +2424,59 @@
       "cited_articles": [
         "MADDE 4"
       ],
+      "cited_sources": [
+        {
+          "marker": 1,
+          "chunk_id": "7194:madde-4:1",
+          "mevzuat_no": "7194",
+          "article_label": "MADDE 4",
+          "law_title": "Dijital Hizmet Vergisi ile Bazı Kanunlarda ve 375 sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılması Hakkında Kanun",
+          "quote": "Türkiye’de elde edilen hasılatı 20 milyon Türk lirasından veya dünya genelinde elde edilen hasılatı 750 milyon avrodan veya muadili yabancı para karşılığı Türk lirasından az olanlar dijital hizmet vergisinden muaftır.",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7194&MevzuatTur=1&MevzuatTertip=5"
+        }
+      ],
+      "expected_law": "7194",
       "expected_article": "MADDE 4",
-      "text": "[1] İlgili hesap döneminden önceki hesap döneminde, 1 inci maddede sayılan hizmetlere ilişkin, Türkiye’de elde edilen hasılatı 20 milyon Türk lirasından veya dünya genelinde elde edilen hasılatı 750 milyon avrodan veya muadili yabancı para karşılığı Türk lirasından az olanlar dijital hizmet vergisinden muaftır."
+      "text": "The revenue threshold that exempts digital service providers from the digital service tax is 20 million Turkish liras of income earned in Turkey or 750 million euros worldwide, as stated in Article 4, Paragraph 1 of the Law on Digital Service Tax and Amendments to Some Laws and the Decision on Amendments to Article 375 of the Law [1].",
+      "latency_seconds": 6.08,
+      "refusal_reason": "",
+      "verification_status": "accepted",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g041",
       "question": "Aracı hizmet sağlayıcılar, satıcıların kimlik bilgilerini doğrulamakla yükümlü müdür?",
       "language": "tr",
-      "answerable": false,
+      "answerable": true,
       "is_refusal": true,
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
-      "expected_article": null,
-      "text": "The corpus does not contain enough information to answer this question."
+      "cited_sources": [],
+      "expected_law": "6563",
+      "expected_article": "EK MADDE 2",
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 2.71,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g042",
@@ -598,22 +2487,53 @@
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": null,
       "expected_article": null,
-      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 9.74,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g043",
       "question": "KDV oranı kaçtır ve hangi kanunda düzenlenir?",
       "language": "tr",
       "answerable": false,
-      "is_refusal": false,
-      "has_markers": true,
+      "is_refusal": true,
+      "has_markers": false,
       "invalid_markers": [],
-      "cited_articles": [
-        "MADDE 5"
-      ],
+      "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": null,
       "expected_article": null,
-      "text": "Dijital hizmet vergisi oranı %7,5'tir. Bu oran 6563 sayılı Kanun, MADDE 5 [1] tarafından düzenlenir."
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 7.71,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "citations_correct",
+        "unmatched_question_topic"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g044",
@@ -624,8 +2544,20 @@
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": null,
       "expected_article": null,
-      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "latency_seconds": 4.15,
+      "refusal_reason": "model_refusal",
+      "verification_status": "not_required",
+      "validation_errors": [],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g045",
@@ -636,8 +2568,25 @@
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": null,
       "expected_article": null,
-      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 12.26,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     },
     {
       "id": "g046",
@@ -648,8 +2597,25 @@
       "has_markers": false,
       "invalid_markers": [],
       "cited_articles": [],
+      "cited_sources": [],
+      "expected_law": null,
       "expected_article": null,
-      "text": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor."
+      "text": "The corpus does not contain enough information to answer this question.",
+      "latency_seconds": 16.5,
+      "refusal_reason": "grounding",
+      "verification_status": "rejected",
+      "validation_errors": [
+        "supported",
+        "answers_question",
+        "citations_correct",
+        "incomplete_evidence"
+      ],
+      "manual_review": {
+        "reviewer": null,
+        "language_correct": null,
+        "faithful": null,
+        "notes": ""
+      }
     }
   ]
 }

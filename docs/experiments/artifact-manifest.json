@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "completed_date": "2026-11-09",
+  "decision": "retain default; no overall fine-tuning improvement established",
+  "files": [
+    {
+      "path": "data/experiments/lora/adapter-http-smoke-memory.json",
+      "bytes": 340,
+      "sha256": "7a09110a4858876bbe1b4be9ea814e4630f987e67228bd8d8fd9894801ccd66c"
+    },
+    {
+      "path": "data/experiments/lora/adapter-http-smoke.json",
+      "bytes": 1564,
+      "sha256": "b6a0eb30017365d9a7b4157d1a0c1252aeed8293f001fb4735f575f78249e596"
+    },
+    {
+      "path": "data/experiments/lora/adapter-http-smoke.log",
+      "bytes": 1365,
+      "sha256": "0242c6e55c01f04c3b8aca7d776f58a0041a6489f87d1404a5e0cb762197d0b8"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-1-tasks.json",
+      "bytes": 874787,
+      "sha256": "fd4d55bee4aa01e242d54abceebab6156d911dc04b27a4a982fcdf1424b99686"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-1.jsonl",
+      "bytes": 905109,
+      "sha256": "33e8ad1bd800444fc5a70f4f1cdef2357e596ed02d779537de0514dd71ed9985"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-1.log",
+      "bytes": 1015,
+      "sha256": "ef9371e2576f7c8ed9c2c9533aee3957116274bd8ece8ed5ba437fdd6bf84c4a"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-1.memory.json",
+      "bytes": 426,
+      "sha256": "7333b16acb1c001aacc95b00177fe283cb0670062eb736c3ccc50239434a5f1c"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-2-tasks.json",
+      "bytes": 886288,
+      "sha256": "9f9487904e9672828992c40eb4fe85f3e6ad62b9959672fa45585c45d26534fe"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-2.jsonl",
+      "bytes": 920252,
+      "sha256": "9f69df28c3fa288e77ed2dc6d62eb00d646259f7b08fde70e4a7cec4ca85bb49"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-2.log",
+      "bytes": 1015,
+      "sha256": "ef9371e2576f7c8ed9c2c9533aee3957116274bd8ece8ed5ba437fdd6bf84c4a"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/generation-2.memory.json",
+      "bytes": 427,
+      "sha256": "f0437529a6cf85658fedcb1d438e69387b289924d7aeea2e3e44b93d7b274e70"
+    },
+    {
+      "path": "data/experiments/lora/adapter-phases/review-cache.json",
+      "bytes": 13029,
+      "sha256": "02679b4bf70fc89e1090b75eacde8dde3b2fc345cc806ba4d3697405a417ce6c"
+    },
+    {
+      "path": "data/experiments/lora/adapter-results.json",
+      "bytes": 2109089,
+      "sha256": "cfd2474865521c0df0268a7d8876d077c692b1005a0672fdb68b15027d111287"
+    },
+    {
+      "path": "data/experiments/lora/adapter-staged.log",
+      "bytes": 4228,
+      "sha256": "24735cd3cebd8c5bc6ee7555409d1a707f816eeb51fa3332d03e1b4ef024108b"
+    },
+    {
+      "path": "data/experiments/lora/audit-replay.log",
+      "bytes": 1122,
+      "sha256": "1019028df95ac52473ceb44da1a77236c1a81cfbdaa7ac9d1763039ed48069a8"
+    },
+    {
+      "path": "data/experiments/lora/base-eval-memory-pressure.log",
+      "bytes": 3916,
+      "sha256": "6ac1a03a3b70ab1e268f73f2f5fa0185b79265de1b29bfd097ee954c2acac19c"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-1-tasks.json",
+      "bytes": 874787,
+      "sha256": "fd4d55bee4aa01e242d54abceebab6156d911dc04b27a4a982fcdf1424b99686"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-1.jsonl",
+      "bytes": 975416,
+      "sha256": "93b25618309f48308fe3987174ea4847fadaf78593480bb634fbec183b303918"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-1.log",
+      "bytes": 1015,
+      "sha256": "ef9371e2576f7c8ed9c2c9533aee3957116274bd8ece8ed5ba437fdd6bf84c4a"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-1.memory.json",
+      "bytes": 399,
+      "sha256": "2a1b30676931679fe43ec08ec0a600c6955951382027e40f64a3c7750cfaad0a"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-2-tasks.json",
+      "bytes": 844462,
+      "sha256": "44d1a916d585e455d745f4dff32904e3e7cf0e9cde472d4ff71d10a9afcddb4c"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-2.jsonl",
+      "bytes": 952408,
+      "sha256": "699aa0e72e29d94a6bae5fbe50d01f4720de8dbdfded40d81ec578d7f8149a5c"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-2.log",
+      "bytes": 967,
+      "sha256": "4503c27eeaff90b989f3e505ceac59376db547138439af4b00a8c11ea26e2744"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/generation-2.memory.json",
+      "bytes": 400,
+      "sha256": "8a2be67ad666afcd55d80e578427becb7fae525d8b27bdcf133b76e22f7a9220"
+    },
+    {
+      "path": "data/experiments/lora/base-phases/review-cache.json",
+      "bytes": 37496,
+      "sha256": "92c5180973329d89f5fcc7249fdb8173bbd7b6d091644d44d05dd29bbbbf6741"
+    },
+    {
+      "path": "data/experiments/lora/base-results-bounded-concurrent-stopped.json",
+      "bytes": 2217374,
+      "sha256": "8954bb71dbf86a40e0c82dc7b1f9e56072f96f3f86f91deebcf2bdf061fa1dd3"
+    },
+    {
+      "path": "data/experiments/lora/base-results-memory-pressure.json",
+      "bytes": 1875751,
+      "sha256": "d4d0033007f905919ef56a36efb8d8b15520dca604419c3cf7188040d2fa5bfb"
+    },
+    {
+      "path": "data/experiments/lora/base-results.json",
+      "bytes": 2698666,
+      "sha256": "f70e1d0ada004492b1021956c32c156e731662ac4049a58ae2a2f4a1d7ece01c"
+    },
+    {
+      "path": "data/experiments/lora/base-server-memory-pressure.log",
+      "bytes": 53482,
+      "sha256": "bd93b9c5cbca5c17ec798244573a3064a86153b40cb39858934d6c32d09d56e8"
+    },
+    {
+      "path": "data/experiments/lora/base-staged.log",
+      "bytes": 4141,
+      "sha256": "629e91247c815478aaa537caf4f65f9559e10b565b53f980f073e148092a0d0b"
+    },
+    {
+      "path": "data/experiments/lora/bounded-concurrent-base-eval.log",
+      "bytes": 4463,
+      "sha256": "a6a35a9812b7a9c9dea7328c9cb8856c4a69fe40276c7a68bfda526568468f0f"
+    },
+    {
+      "path": "data/experiments/lora/bounded-concurrent-base-server.log",
+      "bytes": 113887,
+      "sha256": "168f77a5457cf3f4d971e9a660debe9904928a443dc045327e5a778b472ddb7b"
+    },
+    {
+      "path": "data/experiments/lora/bounded-controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/experiments/lora/checkpoint-validation.log",
+      "bytes": 390,
+      "sha256": "fde17a6af58345a7433eff84a4adbc549b00aebf5fc2f64a6dea593d14652325"
+    },
+    {
+      "path": "data/experiments/lora/comparison-controller-v2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/experiments/lora/comparison-controller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/experiments/lora/dataset/manifest.json",
+      "bytes": 1043,
+      "sha256": "abecaf9bc88e59013aed55817cbf7ed79b9a907944c74ba7195bf57dff157795"
+    },
+    {
+      "path": "data/experiments/lora/dataset/test-records.jsonl",
+      "bytes": 67899,
+      "sha256": "75c8eb37e95b523055cba1ec3cc8288732332d7ea9810ceaf037fd68b9bba0ca"
+    },
+    {
+      "path": "data/experiments/lora/dataset/train-records.jsonl",
+      "bytes": 81259,
+      "sha256": "38819950b6243b5f74c041ea927062a180197e6acb74bb5ec63d451abc9f1031"
+    },
+    {
+      "path": "data/experiments/lora/dataset/train.jsonl",
+      "bytes": 111344,
+      "sha256": "ad4ae3fba9e3f4b02c21f5dac4ba8c033eacf32f1994c32fdfa9664e02ad3e78"
+    },
+    {
+      "path": "data/experiments/lora/dataset/valid-records.jsonl",
+      "bytes": 20455,
+      "sha256": "586a7d26b256eea584a5f4f03daa4cafdcede03f776f557bfe5bcb3239bc5e59"
+    },
+    {
+      "path": "data/experiments/lora/dataset/valid.jsonl",
+      "bytes": 31512,
+      "sha256": "41ace7a95d3af3b07ec9d3aeb7c020ed6b832889ad7a6e49b2da0f8e970daaa1"
+    },
+    {
+      "path": "data/experiments/lora/default-app-restored.log",
+      "bytes": 106,
+      "sha256": "937dba3eae5b6f8837de9b29f67cb0b426a36be384728eb7c16e3610d1664c73"
+    },
+    {
+      "path": "data/experiments/lora/default-app-smoke.json",
+      "bytes": 2001,
+      "sha256": "205132ccb9ec13a4a22d527ebf6f026540c9d399492bd992a6bcd9b9acc808cb"
+    },
+    {
+      "path": "data/experiments/lora/evaluation.json",
+      "bytes": 1590842,
+      "sha256": "9d3370674b58b17b369605dbb3ed94417f41879ba9f9cf44efbcb11e4cb0a86e"
+    },
+    {
+      "path": "data/experiments/lora/freeze-eval.log",
+      "bytes": 128,
+      "sha256": "87fd2ab9644d8c27b33b5bbfd2bd2c12e82f8d280d704d114e58e0504aaec9d7"
+    },
+    {
+      "path": "data/experiments/lora/full/0000024_adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "86e0d1a438db88bd596a5bee1faf1db18d2bb7d6d418c76b8284d64c0523afd7"
+    },
+    {
+      "path": "data/experiments/lora/full/0000048_adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "9607e1460147ffa2b9ff011f5171abe941a86a6f4167b9b5a470022879161b7d"
+    },
+    {
+      "path": "data/experiments/lora/full/0000072_adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "6f9e3deb9e837d21758e7df50c440c597756f8a9cdd8beda734fd0df6c0b1fe4"
+    },
+    {
+      "path": "data/experiments/lora/full/adapter_config.json",
+      "bytes": 1001,
+      "sha256": "63b97f389350edd0690a8b76396c0e3badc8a199a62bf12ed38c1dba629a26ef"
+    },
+    {
+      "path": "data/experiments/lora/full/adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "6f9e3deb9e837d21758e7df50c440c597756f8a9cdd8beda734fd0df6c0b1fe4"
+    },
+    {
+      "path": "data/experiments/lora/full/checkpoint-validation.json",
+      "bytes": 678,
+      "sha256": "47137d9aab6e8e40386dd40f97214493d20874b4262a9d404d45bfbd20870e75"
+    },
+    {
+      "path": "data/experiments/lora/full/metrics.jsonl",
+      "bytes": 27806,
+      "sha256": "3120a8bfa3b4a43073741000c42a3e172020f619289f610142da180878c828f9"
+    },
+    {
+      "path": "data/experiments/lora/full/run.json",
+      "bytes": 1426,
+      "sha256": "c17d37d3938663ee8102948a77a1a68cb7b8a26b980d85188bfb48b7dff44fd6"
+    },
+    {
+      "path": "data/experiments/lora/full.log",
+      "bytes": 7444,
+      "sha256": "f1b6db9cf8902986576285718db982c79b30c483b080dad579ec4d4e3a3fbb8f"
+    },
+    {
+      "path": "data/experiments/lora/model/model.safetensors",
+      "bytes": 868628559,
+      "sha256": "0979f33d1bc58afcf696d13f57977644e7b11a6f0eec3e631d8e9463d18c0717"
+    },
+    {
+      "path": "data/experiments/lora/pilot/0000008_adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "43ba90ab18abab7db79af88271080e7b2281211d942463e4488d0fdf5815264f"
+    },
+    {
+      "path": "data/experiments/lora/pilot/adapter_config.json",
+      "bytes": 999,
+      "sha256": "6963f89bd6187a86f73bce81c5f2bc5601bae92f0bf70f667c9486ab9eaa9c4d"
+    },
+    {
+      "path": "data/experiments/lora/pilot/adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "43ba90ab18abab7db79af88271080e7b2281211d942463e4488d0fdf5815264f"
+    },
+    {
+      "path": "data/experiments/lora/pilot/metrics.jsonl",
+      "bytes": 3425,
+      "sha256": "e392e17d51b8ac362470af56e1307bf5a8571cff3ad281c8fa850bf9425e778c"
+    },
+    {
+      "path": "data/experiments/lora/pilot/run.json",
+      "bytes": 1425,
+      "sha256": "c29b2a22ba444a13d0f427fdfd744cf39c4931324e4ae4e1f2806b9d8c5ec306"
+    },
+    {
+      "path": "data/experiments/lora/pilot.log",
+      "bytes": 3742,
+      "sha256": "c07b871742acb0b332acac445cb1b7ca245c29c37d0ba98bb7c0b79e7dc8637d"
+    },
+    {
+      "path": "data/experiments/lora/preparation.log",
+      "bytes": 1044,
+      "sha256": "cad36d7d5796b41431673a21dccaad78bc1a010e0efff85c5d3742736eee6d11"
+    },
+    {
+      "path": "data/experiments/lora/resource-monitor.log",
+      "bytes": 30,
+      "sha256": "879d484229940aeeb7870623e91213095398a563d369096461add9b23fd626e0"
+    },
+    {
+      "path": "data/experiments/lora/resource-samples.jsonl",
+      "bytes": 28218,
+      "sha256": "537dc6ef5262f591d897eba61b52999bec29a3264bb2c76db1287120f2ea3979"
+    },
+    {
+      "path": "data/experiments/lora/selected/adapter_config.json",
+      "bytes": 1001,
+      "sha256": "63b97f389350edd0690a8b76396c0e3badc8a199a62bf12ed38c1dba629a26ef"
+    },
+    {
+      "path": "data/experiments/lora/selected/adapters.safetensors",
+      "bytes": 10563230,
+      "sha256": "86e0d1a438db88bd596a5bee1faf1db18d2bb7d6d418c76b8284d64c0523afd7"
+    },
+    {
+      "path": "data/experiments/lora/selected/selection.json",
+      "bytes": 296,
+      "sha256": "de52a0fb5257c3522ebbf58f785ac3d190271857f754bd591c8ee4784149b1fa"
+    },
+    {
+      "path": "data/experiments/lora/staged-controller.log",
+      "bytes": 1130,
+      "sha256": "4ba087482dd809784deef78b894e8416347ca73d79b817b46b5b3ec8b4a30f05"
+    },
+    {
+      "path": "docs/experiments/comparison-report.json",
+      "bytes": 15417,
+      "sha256": "fce6e2b6152912261bbed146eaec4d3e1cab06a99cd5fc13f7a03f233796417a"
+    },
+    {
+      "path": "docs/experiments/dataset-source-review.md",
+      "bytes": 9777,
+      "sha256": "73f7d49d5fcda2728b903944aec30bf4092fbf15acb459b9a051f94e09d9892b"
+    },
+    {
+      "path": "docs/experiments/dataset.md",
+      "bytes": 5175,
+      "sha256": "4e83262b0e365865bbaf4e3faf95c6308ccc09ab889937fe8cadd8a88ed2a6fc"
+    },
+    {
+      "path": "docs/experiments/failure-audit.md",
+      "bytes": 4030,
+      "sha256": "e9a56e2d6ecd54033085afc1914f1be9e9f40628219dcd8ade3a397c4def0d97"
+    },
+    {
+      "path": "docs/experiments/lora-report.md",
+      "bytes": 10356,
+      "sha256": "a75bf91957f5138f7ba9ce879442a7404b35fefcc957b871df10e3aa4af6ea2b"
+    },
+    {
+      "path": "docs/experiments/mlx-stack-research.md",
+      "bytes": 8082,
+      "sha256": "b95fe9b7ccdbb2e2582c4d060e28488d5bb2aab8724a4b03703562faadcf3236"
+    },
+    {
+      "path": "docs/experiments/semantic-review-adapter.json",
+      "bytes": 23067,
+      "sha256": "50343d64b0ceee52151e1ceb20623101c8692322b5e4f310462f0612f0083052"
+    },
+    {
+      "path": "docs/experiments/semantic-review-base-bounded-stopped.json",
+      "bytes": 20030,
+      "sha256": "f602c8a74d505e115cc87ab579a3bf34c062e4f629cee068cdadfd097e64ff33"
+    },
+    {
+      "path": "docs/experiments/semantic-review-base-memory-pressure.json",
+      "bytes": 19836,
+      "sha256": "266e29448c1f3077c63ee481f3415ad53696b82a50fe0b61bf441fac32bea584"
+    },
+    {
+      "path": "docs/experiments/semantic-review-base.json",
+      "bytes": 30809,
+      "sha256": "e0a2304bd6ce5e2b388025dda3ac6ecf7db628b7d5a36833a5da7f90d070a116"
+    },
+    {
+      "path": "docs/experiments/training-record.json",
+      "bytes": 7250,
+      "sha256": "8dfc15203adfbde4716686b15f73d14086c1f2d2e96e70947722b61b145ebbf5"
+    },
+    {
+      "path": "experiments/lora/README.md",
+      "bytes": 9028,
+      "sha256": "6c0fbd3ad2873d96b8ca7261935a107f5aa71d4b843ea47f34d4a1e5ec0158ee"
+    },
+    {
+      "path": "experiments/lora/full.json",
+      "bytes": 507,
+      "sha256": "059fc75bc4407b6732c1b1d7315d869aa6baf4fe3467fec4a92400bb8cce290b"
+    },
+    {
+      "path": "experiments/lora/pilot.json",
+      "bytes": 505,
+      "sha256": "317454d9733d3dfcab3a0fa3c24cbb4d3c48d560f62768a1f20604fb9701afa0"
+    },
+    {
+      "path": "experiments/lora/requirements-lock.txt",
+      "bytes": 564,
+      "sha256": "ce84da2057a0f54677701016b2612d70b2bb3a95990051b27dff6ed597c27e2d"
+    },
+    {
+      "path": "experiments/lora/seeds.json",
+      "bytes": 20205,
+      "sha256": "4ad52779bd91159c4a2f4651f05bc0ce0c78b536129c0cece00bf0a30909fd6b"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/__init__.py",
+      "bytes": 76,
+      "sha256": "82ee3c817d8b37c42a02efb12c153a68fd89a7cfb2e600e6c14913efe1fa7d82"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/batch_compare.py",
+      "bytes": 8488,
+      "sha256": "da64f2dd9d1be5e4f5d19d605db56b30effb004480f7904c0853c1f49ae11c9e"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/checkpoint_eval.py",
+      "bytes": 2664,
+      "sha256": "395519456b7a35f14219d5d551e4769a95659713266a7773b2aef675579d689a"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/compare.py",
+      "bytes": 6721,
+      "sha256": "2bf72563fab7b9d750159d81db41399160c2b0777c4016ea2a257ee1a5ea8140"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/dataset.py",
+      "bytes": 4030,
+      "sha256": "b5f4402708cf9fe5e7cf06bb1cce51c17feff5fb90ad4fbabf8b5661f1ac9184"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/freeze_eval.py",
+      "bytes": 3721,
+      "sha256": "6b8965a98c577cf652bbb9001a44e3da30479ed4776899041b452bed1a6d9717"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/generate_batch.py",
+      "bytes": 2873,
+      "sha256": "dafc2bcc1ce0044779c5124425babbcc341b050b348db93c3bf2dbddbf311358"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/local_client.py",
+      "bytes": 3107,
+      "sha256": "9b80296cf8ab3e57ed81d1982ea478e75a4052c70133c5bf9bda92fba07eccab"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/prepare.py",
+      "bytes": 7073,
+      "sha256": "0d05d5eb339e2efefa592a4f14df32d3120ea947bf28ea1ef2da3c92ce968205"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/select.py",
+      "bytes": 1986,
+      "sha256": "5e154611c5e29189e96d3a87efa426fd999f6b7db8121600e0a43537069c5776"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/serve.py",
+      "bytes": 2255,
+      "sha256": "9f59d3bd46e7bfaef4df32727ca36312ca0f11e13578abcec098d266bf393710"
+    },
+    {
+      "path": "src/mevzuat_rag/finetune/train.py",
+      "bytes": 3952,
+      "sha256": "dac4e9f956edea0cd8e96c38b8eabf195dcea9eabaccd0f222801042e4afa99d"
+    },
+    {
+      "path": "tests/test_finetune.py",
+      "bytes": 9711,
+      "sha256": "6f07316655986a64f4069c0887cf121f249a6c06903601273241ea3cd6dd0417"
+    }
+  ]
+}

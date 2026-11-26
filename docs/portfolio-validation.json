@@ -1,0 +1,75 @@
+{
+  "checked_at_utc": "2026-11-12T10:03:54.608181+00:00",
+  "pytest": {
+    "passed": 232,
+    "command": "uv run pytest -q"
+  },
+  "ruff_check": "passed",
+  "ruff_format": "passed: 79 Python files",
+  "frozen_lock": "passed",
+  "wheel_and_sdist_build": "passed",
+  "container_shell_syntax": "passed",
+  "python": "3.12.14",
+  "gradio": "6.31.0",
+  "browser_proof_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+  "responsive_checks": [
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844,
+      "bodyBackground": "rgb(245, 246, 242)",
+      "color_scheme": "light",
+      "source_cards": 0
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844,
+      "bodyBackground": "rgb(245, 246, 242)",
+      "color_scheme": "dark",
+      "source_cards": 0
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 960,
+      "bodyBackground": "rgb(245, 246, 242)",
+      "color_scheme": "dark",
+      "source_cards": 0
+    }
+  ],
+  "chat_pipeline_matches_11_november": true,
+  "app_source_sha256": "a854902506d67e938a1eddf800af965c7d16a04460b748a0e004e591f4b5bcde",
+  "ollama_models": [
+    {
+      "name": "bge-m3:latest",
+      "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "size": 1157672605
+    },
+    {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "size": 4683087332
+    }
+  ],
+  "new_full_46_question_evaluation": false,
+  "new_container_execution": false,
+  "source_review": "Attributed agent review in docs/portfolio-source-review.json; not human legal validation",
+  "remote_main_verified": "e5759ebd32e317e9a09dd512021475c17099c957",
+  "repository_visibility": "public",
+  "portfolio_source_committed_or_pushed": false,
+  "linkedin_post_sent": false,
+  "hugging_face_visibility_changed": false,
+  "code_review": "Passed: narrow UI and recorder review; no remaining material findings",
+  "clean_source_candidate": {
+    "tests_passed": 232,
+    "test_elapsed_seconds": 24.12,
+    "fresh_environment": true,
+    "lint": "passed",
+    "format": "passed",
+    "builds": "wheel and source distribution passed",
+    "import_from_candidate_verified": true,
+    "main_documentation_links": "passed",
+    "credential_pattern_filename_hits": []
+  }
+}

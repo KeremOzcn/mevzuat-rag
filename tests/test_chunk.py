@@ -1,5 +1,7 @@
 """Tests for article-aware chunking."""
 
+import pytest
+
 from mevzuat_rag.ingest.chunk import (
     DEFAULT_MAX_CHARS,
     chunk_document,
@@ -97,3 +99,43 @@ def test_long_article_overflows_at_fikra_boundaries():
 def test_default_budget_matches_published_default():
     chunks = chunk_document(META, SAMPLE)
     assert all(len(c.text) <= DEFAULT_MAX_CHARS for c in chunks)
+
+
+@pytest.mark.parametrize(
+    ("label", "number", "slug"),
+    [
+        ("MADDE 6/A", 6, "madde-6-a"),
+        ("MADDE 8/A", 8, "madde-8-a"),
+        ("MADDE 9/A", 9, "madde-9-a"),
+        ("MADDE 60/A", 60, "madde-60-a"),
+        ("EK MADDE 2/A", 2, "ek-madde-2-a"),
+        ("GEÇİCİ MADDE 1/A", 1, "gecici-madde-1-a"),
+    ],
+)
+def test_lettered_article_is_a_distinct_citable_unit(label, number, slug):
+    text = f"MADDE {number} – (1) Önceki hüküm.\n{label}- (1) Eklenen hüküm."
+
+    chunks = chunk_document(META, text)
+
+    assert len(chunks) == 2
+    assert "Eklenen hüküm" not in chunks[0].text
+    assert chunks[1].article_label == label
+    assert chunks[1].article_number == number
+    assert chunks[1].id == f"6563:{slug}:1"
+    assert chunks[1].text == f"{label}- (1) Eklenen hüküm."
+
+
+def test_oversized_fikra_stays_whole_with_its_article_heading():
+    first_fikra = "(1) " + "Birinci hüküm. İkinci hüküm. " * 30
+    second_fikra = "(2) İkinci fıkra."
+    text = f"MADDE 8/A – {first_fikra.strip()} {second_fikra}"
+
+    chunks = chunk_document(META, text, max_chars=100)
+
+    assert [chunk.text for chunk in chunks] == [
+        f"MADDE 8/A – {first_fikra.strip()}",
+        second_fikra,
+    ]
+    assert len(chunks[0].text) > 100
+    assert [chunk.part_index for chunk in chunks] == [1, 2]
+    assert all(chunk.part_count == 2 for chunk in chunks)

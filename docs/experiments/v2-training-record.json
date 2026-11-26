@@ -1,0 +1,344 @@
+{
+  "date": "2026-11-09",
+  "status": "training_selected_and_paired_evaluation_completed_not_promoted",
+  "base_provenance": {
+    "official_base": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "quantization": {
+      "bits": 4,
+      "group_size": 64,
+      "mode": "affine"
+    },
+    "elapsed_seconds": 2.7425889160003862,
+    "mlx_peak_memory_bytes": 2804608008,
+    "swap_before": "vm.swapusage: total = 13312.00M  used = 11766.12M  free = 1545.88M  (encrypted)",
+    "swap_after": "vm.swapusage: total = 13312.00M  used = 12389.88M  free = 922.12M  (encrypted)",
+    "files": {
+      "model.safetensors": "5b6abb3e8bbb783216a1a034fe742de5f25a836f3c642910ce327199c51217e7",
+      "tokenizer_config.json": "ee8f6d44bf2353e6d3686c3adaf70e1ccfe9e6ed6822d0ab2f28cafdd7754792",
+      "config.json": "50a221780f3d0a08544721497bba4dfccaada164791d057143ebf613ced6530c",
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+      "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "model.safetensors.index.json": "19e664257b50911ac12ff231c42e952c210d48d1861f7fa304eb640dd10dccb8"
+    }
+  },
+  "hardware": {
+    "chip": "Apple M5 Pro",
+    "memory_bytes": 25769803776
+  },
+  "dataset_manifest": {
+    "seed_sha256": "6f59b36389883458875fdeedf1a34a95d67d716e42996ebcc65e8540cb97000a",
+    "review_sha256": "7b260a51e2cd75dcce807c3050e3a8e4611b151e5998b5e49257ffd493f3e09b",
+    "splits": {
+      "train": {
+        "count": 24,
+        "sha256": "138d4f5805c9db1ea8b0f84cb222e00376d57cce57f167f9cea7728d07d3cad2",
+        "positive": 22,
+        "groups": [
+          "data-protection-institutions",
+          "internet-provider-responsibility",
+          "right-of-way",
+          "telecom-authorization"
+        ],
+        "source_anchored": 0,
+        "messages_sha256": "67d601ba3e0aee4b5e52e9cf6e18870d22405354e626c2629dcf60d5349949fd"
+      },
+      "valid": {
+        "count": 7,
+        "sha256": "0aabfc3dda1d0c907b07b4b0fd323ab31b6b662f795b43ede81e1157196883d9",
+        "positive": 6,
+        "groups": [
+          "radio-domain-administration"
+        ],
+        "source_anchored": 0,
+        "messages_sha256": "a40c65d8b4f1cbc6510f6f2796bc477d3e1bea9b681b686cfdb88d715cbbcc5f"
+      },
+      "test": {
+        "count": 14,
+        "sha256": "19d2a01ab83d74be28449f3c2acba3fbb26d031b8143bb9852f4066065b35231",
+        "positive": 12,
+        "groups": [
+          "access-agreements",
+          "complaint-registry"
+        ],
+        "source_anchored": 0
+      }
+    },
+    "reserved_final_groups": [
+      [
+        "5809",
+        "MADDE 15"
+      ],
+      [
+        "5809",
+        "MADDE 16"
+      ],
+      [
+        "5809",
+        "MADDE 17"
+      ],
+      [
+        "5809",
+        "MADDE 18"
+      ],
+      [
+        "5809",
+        "MADDE 19"
+      ],
+      [
+        "5809",
+        "MADDE 20"
+      ],
+      [
+        "5809",
+        "MADDE 21"
+      ],
+      [
+        "6698",
+        "MADDE 14"
+      ],
+      [
+        "6698",
+        "MADDE 15"
+      ],
+      [
+        "6698",
+        "MADDE 16"
+      ],
+      [
+        "6698",
+        "MADDE 17"
+      ],
+      [
+        "6698",
+        "MADDE 18"
+      ]
+    ],
+    "reserved_old_fresh_groups": [
+      [
+        "5809",
+        "MADDE 31"
+      ],
+      [
+        "5809",
+        "MADDE 32"
+      ],
+      [
+        "5809",
+        "MADDE 34"
+      ],
+      [
+        "5809",
+        "MADDE 47"
+      ],
+      [
+        "5809",
+        "MADDE 48"
+      ],
+      [
+        "5809",
+        "MADDE 49"
+      ],
+      [
+        "5809",
+        "MADDE 50"
+      ],
+      [
+        "5809",
+        "MADDE 51"
+      ],
+      [
+        "5809",
+        "MADDE 52"
+      ],
+      [
+        "5809",
+        "MADDE 53"
+      ],
+      [
+        "5809",
+        "MADDE 54"
+      ]
+    ],
+    "test_policy": "New final article groups frozen before pilot; never loaded by training; no tuning after final scoring"
+  },
+  "freeze": {
+    "evaluation_sha256": "13107c96f2606f01f6a8de438c621fc0d0dc2936fcbf1812ecca94b831d1ba52",
+    "dataset_manifest_sha256": "87be9f3d2d8655a54adced41428dac2f665f394709a9807705cf9dcb74f588cb",
+    "source_review_sha256": "7b260a51e2cd75dcce807c3050e3a8e4611b151e5998b5e49257ffd493f3e09b",
+    "prior_freeze_sha256": "aa17bbf691bdcd902b1f42c7ec420b96f2384cfddd848c7bf7ec862efb2a9b0e",
+    "correction": "Pre-training source-bound reference fix; inference contexts and prompts unchanged; prior freeze retained"
+  },
+  "selection": {
+    "criterion": "minimum validation loss among full-run saved checkpoints; test not used",
+    "checkpoint": "data/experiments/lora-v2/full/0000016_adapters.safetensors",
+    "validation_loss": 1.4392932653427124,
+    "adapter_sha256": "050854272b260477e6746f73193557330cf8eaabfd1a5faf63e941f970cf3a66"
+  },
+  "exact_checkpoint_validation": {
+    "method": "exact saved weights, prompt-masked validation only; all batches",
+    "checkpoints": [
+      {
+        "checkpoint": "0000016_adapters.safetensors",
+        "val_loss": 1.4392932653427124,
+        "completed_updates": 16,
+        "validation_examples": 7
+      },
+      {
+        "checkpoint": "0000032_adapters.safetensors",
+        "val_loss": 1.5546268224716187,
+        "completed_updates": 32,
+        "validation_examples": 7
+      },
+      {
+        "checkpoint": "0000048_adapters.safetensors",
+        "val_loss": 1.6463356018066406,
+        "completed_updates": 48,
+        "validation_examples": 7
+      }
+    ],
+    "elapsed_seconds": 5.509407208002813,
+    "mlx_peak_memory_bytes": 2354550376
+  },
+  "human_review": null,
+  "legal_validation": null,
+  "pilot_preflight_failure": {
+    "status": "aborted_before_updates",
+    "reason": "Complete sequence length 3655 exceeds 3072; no truncation allowed",
+    "adjustment": "4096 tokens, pilot-4096 fresh path"
+  },
+  "default_model": "qwen2.5:7b unchanged",
+  "dependency_lock_sha256": "ce84da2057a0f54677701016b2612d70b2bb3a95990051b27dff6ed597c27e2d",
+  "pilot-4096": {
+    "status": "completed",
+    "elapsed_seconds": 16.696661583002424,
+    "mlx_peak_memory_bytes": 4018978826,
+    "process_peak_rss_bytes": 1004863488,
+    "initial_swap_mib": 12341.88,
+    "final_swap_mib": 12543.25,
+    "max_sequence_tokens": 3655,
+    "min_sequence_tokens": 1033,
+    "configuration": {
+      "model": "data/experiments/lora-v2/model",
+      "train": true,
+      "fine_tune_type": "lora",
+      "optimizer": "adam",
+      "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+      },
+      "data": "data/experiments/lora-v2/dataset",
+      "seed": 17,
+      "num_layers": 8,
+      "batch_size": 1,
+      "iters": 8,
+      "val_batches": -1,
+      "learning_rate": 5e-05,
+      "steps_per_report": 1,
+      "steps_per_eval": 8,
+      "resume_adapter_file": null,
+      "adapter_path": "data/experiments/lora-v2/pilot-4096",
+      "save_every": 8,
+      "test": false,
+      "test_batches": 500,
+      "max_seq_length": 4096,
+      "config": null,
+      "grad_checkpoint": true,
+      "grad_accumulation_steps": 1,
+      "clear_cache_threshold": 0,
+      "lr_schedule": null,
+      "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 16.0
+      },
+      "mask_prompt": true,
+      "report_to": null,
+      "project_name": null,
+      "trust_remote_code": false
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.22.2",
+      "numpy": "2.5.4",
+      "huggingface-hub": "2.4.0"
+    },
+    "max_sampled_swap_growth_mib": 201.3700000000008,
+    "reported_supervised_target_tokens_per_second_median": 32.61258985017173,
+    "first_sample_loss": 1.1733800172805786,
+    "last_sample_loss": 2.770263433456421,
+    "throughput_scope": "Unmasked supervised target tokens; not total prompt throughput"
+  },
+  "full": {
+    "status": "completed",
+    "elapsed_seconds": 58.242384833996766,
+    "mlx_peak_memory_bytes": 4231481966,
+    "process_peak_rss_bytes": 1273479168,
+    "initial_swap_mib": 12535.25,
+    "final_swap_mib": 12578.44,
+    "max_sequence_tokens": 3655,
+    "min_sequence_tokens": 1033,
+    "configuration": {
+      "model": "data/experiments/lora-v2/model",
+      "train": true,
+      "fine_tune_type": "lora",
+      "optimizer": "adam",
+      "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+      },
+      "data": "data/experiments/lora-v2/dataset",
+      "seed": 17,
+      "num_layers": 8,
+      "batch_size": 1,
+      "iters": 48,
+      "val_batches": -1,
+      "learning_rate": 5e-05,
+      "steps_per_report": 1,
+      "steps_per_eval": 16,
+      "resume_adapter_file": null,
+      "adapter_path": "data/experiments/lora-v2/full",
+      "save_every": 16,
+      "test": false,
+      "test_batches": 500,
+      "max_seq_length": 4096,
+      "config": null,
+      "grad_checkpoint": true,
+      "grad_accumulation_steps": 1,
+      "clear_cache_threshold": 0,
+      "lr_schedule": null,
+      "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 16.0
+      },
+      "mask_prompt": true,
+      "report_to": null,
+      "project_name": null,
+      "trust_remote_code": false
+    },
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.22.2",
+      "numpy": "2.5.4",
+      "huggingface-hub": "2.4.0"
+    },
+    "max_sampled_swap_growth_mib": 51.19000000000051,
+    "reported_supervised_target_tokens_per_second_median": 42.5825331036922,
+    "first_sample_loss": 1.1733800172805786,
+    "last_sample_loss": 0.27283141016960144,
+    "throughput_scope": "Unmasked supervised target tokens; not total prompt throughput"
+  },
+  "evaluation_completed_date": "2026-11-10",
+  "comparison_report": "docs/experiments/v2-comparison-report.json"
+}

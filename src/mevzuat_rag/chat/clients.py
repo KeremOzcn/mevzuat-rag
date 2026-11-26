@@ -8,6 +8,7 @@ configuration change, not a rewrite.
 
 from __future__ import annotations
 
+import math
 import os
 from typing import Protocol
 
@@ -16,7 +17,13 @@ import requests
 OLLAMA_BASE_URL = os.environ.get("MEVZUAT_OLLAMA_URL", "http://localhost:11434")
 CHAT_MODEL = os.environ.get("MEVZUAT_CHAT_MODEL", "qwen2.5:7b")
 EMBED_MODEL = os.environ.get("MEVZUAT_EMBED_MODEL", "bge-m3")
+CHAT_OPTIONS = {"temperature": 0, "num_ctx": 16384, "num_predict": 768}
 _EMBED_BATCH = 32
+ProviderError = requests.RequestException
+
+
+class OllamaProtocolError(ProviderError):
+    """The local provider returned an unusable response instead of model output."""
 
 
 class ChatClient(Protocol):
@@ -33,6 +40,8 @@ class EmbeddingClient(Protocol):
     def embed(self, texts: list[str]) -> list[list[float]]: ...
 
     def model_name(self) -> str: ...
+
+    def embed_model_name(self) -> str: ...
 
 
 class OllamaClient:
@@ -57,6 +66,13 @@ class OllamaClient:
         return self._embed_model
 
     def chat(self, system: str, user: str) -> str:
+        return self._chat(system, user)
+
+    def chat_json(self, system: str, user: str, *, schema: dict | None = None) -> str:
+        """Constrain verification output to JSON at the provider boundary."""
+        return self._chat(system, user, json_format=schema if schema is not None else "json")
+
+    def _chat(self, system: str, user: str, *, json_format: dict | str | None = None) -> str:
         payload = {
             "model": self._chat_model,
             "messages": [
@@ -64,11 +80,19 @@ class OllamaClient:
                 {"role": "user", "content": user},
             ],
             "stream": False,
-            "options": {"temperature": 0.1, "num_ctx": 8192},
+            "options": CHAT_OPTIONS.copy(),
         }
+        if json_format is not None:
+            payload["format"] = json_format
         response = requests.post(f"{self._base_url}/api/chat", json=payload, timeout=self._timeout)
         response.raise_for_status()
-        return response.json()["message"]["content"].strip()
+        try:
+            content = response.json()["message"]["content"]
+            if not isinstance(content, str):
+                raise TypeError("content must be text")
+        except (ValueError, KeyError, TypeError) as exc:
+            raise OllamaProtocolError("Ollama returned an invalid chat response") from exc
+        return content.strip()
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         vectors: list[list[float]] = []
@@ -80,5 +104,24 @@ class OllamaClient:
                 timeout=self._timeout,
             )
             response.raise_for_status()
-            vectors.extend(response.json()["embeddings"])
+            try:
+                embeddings = response.json()["embeddings"]
+                if not isinstance(embeddings, list) or len(embeddings) != len(batch):
+                    raise ValueError("embedding count does not match input")
+                expected_dimension = len(vectors[0]) if vectors else None
+                for vector in embeddings:
+                    if (
+                        not isinstance(vector, list)
+                        or not vector
+                        or any(
+                            type(value) not in (float, int) or not math.isfinite(value)
+                            for value in vector
+                        )
+                        or (expected_dimension is not None and len(vector) != expected_dimension)
+                    ):
+                        raise ValueError("invalid embedding vector")
+                    expected_dimension = len(vector)
+                vectors.extend(embeddings)
+            except (ValueError, KeyError, TypeError) as exc:
+                raise OllamaProtocolError("Ollama returned invalid embeddings") from exc
         return vectors

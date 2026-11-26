@@ -1,4 +1,12 @@
+---
+status: superseded by ADR-0004
+---
+
 # Local multilingual embeddings over API embeddings
+
+Historical proposal: the current implementation uses Ollama for both
+embeddings and generation; see ADR-0004. The comparison with API embeddings
+below was not established by the retained capstone evaluation.
 
 Embeddings run locally with a multilingual model (`BAAI/bge-m3` default,
 via sentence-transformers) instead of a paid API embedding service. The

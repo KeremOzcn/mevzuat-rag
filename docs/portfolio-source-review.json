@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "status": "completed_agent_source_review_bound_to_final_browser_responses",
+  "reviewed_at_utc": "2026-11-12T09:53:04.132258+00:00",
+  "author": "Codex source-review agent /root/adapter_source_review",
+  "human_review": null,
+  "legal_validation": null,
+  "current_law_verified": false,
+  "scope": "Primary local consolidated-text snapshot review of exact saved preflight and final browser responses; not a legal accuracy benchmark, independent legal validation, or verification of current law.",
+  "method": {
+    "sources": "Read full cited local article chunks; compare claim scope, material conditions, actors, negation, translation and actual marker meaning. Source-card snippets alone are not the substantive ground truth.",
+    "network_or_model_calls": false,
+    "hash_conventions": {
+      "artifact_sha256": "SHA-256 of exact file bytes at review time.",
+      "question_response_source_html_sha256": "SHA-256 of the exact UTF-8 string, with no normalization.",
+      "generation_call_canonical_sha256": "JSON ensure_ascii=False, sort_keys=True, separators comma/colon, then UTF-8 SHA-256."
+    },
+    "separate_invocations": "Same question or final refusal text does not prove identical intermediate drafts across separate invocations.",
+    "judge_independence": "Source judgments were authored by the reviewing agent; not the generator/reviewer model self-assessment, not blinded human review.",
+    "selection": "Final browser questions were selected after these preflight observations. This is curated workflow evidence; do not derive an accuracy rate or unseen-question generalization result."
+  },
+  "input_artifacts": [
+    {
+      "path": "data/showcase-20261112/preflight-commercial.json",
+      "sha256": "7b32b7c8f75f49d6f78b6b2fc339358c1e4a3d39d88da309114d3f707ce0402a",
+      "bytes": 2428
+    },
+    {
+      "path": "data/showcase-20261112/api-preflight.json",
+      "sha256": "da5475afcf283f98c5deb1a1cefcda6498c6562a04cb37c72c56225b38c9b319",
+      "bytes": 5876
+    },
+    {
+      "path": "data/showcase-20261112/api-english-preflight.json",
+      "sha256": "88cabc27eece72542aead08e1ece5f7e8943183cb1e7cb1a0f8b3508e6fa252c",
+      "bytes": 946
+    },
+    {
+      "path": "data/showcase-20261112/english-diagnostic.json",
+      "sha256": "9326202feaf46acde68088ec7239ff12969715a6128fbf69aab2de6d05e077af",
+      "bytes": 64335
+    },
+    {
+      "path": "data/showcase-20261112/api-english-conditions.json",
+      "sha256": "bbb999f5b872d711d43e45b431dd6ba4d8fd0c18a7cadac4823c04c7c547d369",
+      "bytes": 2235
+    },
+    {
+      "path": "data/showcase-20261112/api-english-quote.json",
+      "sha256": "1136f592d96675f8d6d9c21d9f4e8369aa90b686b417d5cb2887065ed8a68f53",
+      "bytes": 1672
+    },
+    {
+      "path": "data/showcase-20261112/run-2/proof.json",
+      "sha256": "31197a45c9b2ec62b2369d6f4d6d5809df65c0bd9fef528c893ef363db7c0a76",
+      "bytes": 4384
+    },
+    {
+      "path": "data/showcase-20261112/run-3/proof.json",
+      "sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+      "bytes": 9583
+    }
+  ],
+  "primary_source_files_sha256": {
+    "data/chunks/5651.jsonl": "23901a7f51db907dc13a00a27e87ab144b075a65ed4300c3dd92e24b567f9665",
+    "data/chunks/5809.jsonl": "cded49480c40e2cfb1d36b1dc1244cc514bff6b6999958f08cb83087e8ca54a8",
+    "data/chunks/6563.jsonl": "b607970b10f6efbe05b235fa3c1fa7e912a5f715bb6c1126ce6c2f7ac996137f",
+    "data/chunks/6698.jsonl": "99e713379e1123bd0809f2085ae3938c22bddd6a6d48b11f7738ce09cd15e815",
+    "data/chunks/7194.jsonl": "2014a00e813c6ccbb077090cb9b5c21015a432916c404c45fccab4fb6b839de2"
+  },
+  "primary_source_chunks": {
+    "6698:madde-3:1": {
+      "path": "data/chunks/6698.jsonl",
+      "article": "MADDE 3",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "4aab0284de5e2766903d426fa0605049b654bda7f2619cf8aa68401dd20b2fd3"
+    },
+    "6698:madde-5:1": {
+      "path": "data/chunks/6698.jsonl",
+      "article": "MADDE 5",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "593733fee1edbab662254e91ec94b851fc9d9467815dcba78a69384f79a03616"
+    },
+    "6698:madde-19:1": {
+      "path": "data/chunks/6698.jsonl",
+      "article": "MADDE 19",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "2f811560a1a40706f7147d5c316416d9a756bd468b574824ee6b80254de5c849"
+    },
+    "6563:madde-6:1": {
+      "path": "data/chunks/6563.jsonl",
+      "article": "MADDE 6",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6563&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "b660f538dd39e0e4eec3b57e723a0a7cd8a209f57252884229979058a4606016"
+    },
+    "5809:madde-6:1": {
+      "path": "data/chunks/5809.jsonl",
+      "article": "MADDE 6",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5809&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "32cc6106a5601cb0c0d273ba70ed02d2001ea5c02a1d94a9f2d2f2f8e8cad4b5"
+    },
+    "5809:gecici-madde-4:1": {
+      "path": "data/chunks/5809.jsonl",
+      "article": "GEÇİCİ MADDE 4",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5809&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "2400fc5881654e9468aee21b973154060e24d0c63ebe864dd5a26df3b4a8b25c"
+    },
+    "7194:madde-6:1": {
+      "path": "data/chunks/7194.jsonl",
+      "article": "MADDE 6",
+      "source_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7194&MevzuatTur=1&MevzuatTertip=5",
+      "text_sha256": "2b4a9cb8f824ee911062415df049a0629f0047c8b24f73156b277215b10aa867"
+    }
+  },
+  "evidence": {
+    "definition": {
+      "source_id": "6698:madde-3:1",
+      "quote": "Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı",
+      "start": 54,
+      "end": 142,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "11a7d0fef730ee46484ee6e9c389d73380160f8c18c5fbbb408d9867f41d6fd5"
+    },
+    "personal_data": {
+      "source_id": "6698:madde-3:1",
+      "quote": "Kişisel veri: Kimliği belirli veya belirlenebilir gerçek kişiye ilişkin her türlü bilgiyi",
+      "start": 446,
+      "end": 535,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "3ffecab9c4dd350d238c3735a26a63a86fe1573c1727de76d4e1b99240b0b7f3"
+    },
+    "board": {
+      "source_id": "6698:madde-19:1",
+      "quote": "Kurumun karar organı Kuruldur.",
+      "start": 487,
+      "end": 517,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "c02a3bc7b31ffb8e1063f07d4b97b7a0b75ee16f0a08aec7952b26062da1c531"
+    },
+    "commercial_contact_prerequisite": {
+      "source_id": "6563:madde-6:1",
+      "quote": "Kendisiyle iletişime geçilmesi amacıyla alıcının iletişim bilgilerini vermesi hâlinde, temin edilen mal veya hizmetlere ilişkin değişiklik, kullanım ve bakıma yönelik ticari elektronik iletiler için ayrıca onay alınmaz.",
+      "start": 191,
+      "end": 410,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "9e637fe2a2b2845f28250b7ae55b42522e6122e2114105c1b23a97b6d032ac31"
+    },
+    "consent_incapacity_and_life": {
+      "source_id": "6698:madde-5:1",
+      "quote": "Fiili imkânsızlık nedeniyle rızasını açıklayamayacak durumda bulunan veya rızasına hukuki geçerlilik tanınmayan kişinin kendisinin ya da bir başkasının hayatı veya beden bütünlüğünün korunması için zorunlu olması.",
+      "start": 246,
+      "end": 459,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "9e02d033fb4598302a6e996e90d31e35c67a7ce6ffb408a3d0e55414e6f57002"
+    },
+    "contract_scope": {
+      "source_id": "6698:madde-5:1",
+      "quote": "Bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması kaydıyla, sözleşmenin taraflarına ait kişisel verilerin işlenmesinin gerekli olması.",
+      "start": 463,
+      "end": 618,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "ff20069750620c3b84fcacfaf79920c80aa8d81b824f5f6d2795b78f72e533f7"
+    },
+    "legitimate_interests_limit": {
+      "source_id": "6698:madde-5:1",
+      "quote": "İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması.",
+      "start": 854,
+      "end": 996,
+      "offset_convention": "zero-based Python string offsets, end exclusive",
+      "quote_sha256": "96fe17c2bc2172d4a6c6f9527383faab43d834aa228cb376b0842a0200e33aa5"
+    }
+  },
+  "preflight_and_failure_reviews": [
+    {
+      "id": "preflight-commercial",
+      "artifact": "data/showcase-20261112/preflight-commercial.json",
+      "artifact_sha256": "7b32b7c8f75f49d6f78b6b2fc339358c1e4a3d39d88da309114d3f707ce0402a",
+      "json_pointer": "/answer",
+      "stage": "published_preflight",
+      "question": "Ticari elektronik ileti göndermek için hangi koşullar gereklidir?",
+      "question_sha256": "46071ddb5f65ba7c8e49b90f7a43e69b92c3a0bb380e39df58a85430625bb1aa",
+      "response": "Ticari elektronik ileti göndermek için alıcının önceden verdiği onay gereklidir. Bu onay, yazılı veya elektronik iletişim araçları üzerinden alınıp, temin edilen mal veya hizmetlere ilişkin değişiklik, kullanım ve bakıma yönelik ticari elektronik iletiler için ek onay alma gerekmez. Ancak, esnaf ve tacirlere önceden onay alınmaksızın ticari elektronik iletiler gönderilebilir. [1]",
+      "response_sha256": "7a9ad4fad8be978c81a3845dd8a7420a6192bc94ea94315fb1afc96f92fa207d",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6563:madde-6:1"
+      ],
+      "evidence_ids": [
+        "commercial_contact_prerequisite"
+      ],
+      "source_supported": false,
+      "answers_question": true,
+      "material_condition_omission": true,
+      "actor_error": false,
+      "negation_error": false,
+      "citations_semantically_correct": true,
+      "language_correct": true,
+      "showcase_suitable": false,
+      "classification": "material_condition_omission_published",
+      "notes": [
+        "The prior-consent default, written/electronic form and merchant/tradesperson exception match Article 6.",
+        "The answer extends the existing goods/services change/use/maintenance exception without its recipient-provided-contact-details prerequisite. This materially broadens the exception.",
+        "The sentence joining the consent mechanism to the exception is also awkward. A correct marker and literal first-sentence source card do not repair the missing prerequisite.",
+        "This is a false positive at publication level. Individual reviewer-call verdicts were not retained in this artifact."
+      ]
+    },
+    {
+      "id": "api-tr-definition",
+      "artifact": "data/showcase-20261112/api-preflight.json",
+      "artifact_sha256": "da5475afcf283f98c5deb1a1cefcda6498c6562a04cb37c72c56225b38c9b319",
+      "json_pointer": "/0/response/1/1/content/0/text",
+      "stage": "published_preflight",
+      "question": "KVKK'da açık rıza nasıl tanımlanır?",
+      "question_sha256": "fa802a593c85839197e8a12df38af6eeb9e4b343d3fd8a3abed1322485b7843d",
+      "response": "KVKK'da açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder. [1]",
+      "response_sha256": "934229312120a7ae7f178cc1d10c7c155d97cdfb97758b71db13b5d92655bc30",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "source_supported": true,
+      "answers_question": true,
+      "material_condition_omission": false,
+      "citations_semantically_correct": true,
+      "language_correct": true,
+      "showcase_suitable": true,
+      "classification": "supported_narrow_definition",
+      "notes": [
+        "All three definition elements are retained: a specific matter, informed basis and expression by free will.",
+        "Article 3 and marker [1] match the displayed evidence."
+      ]
+    },
+    {
+      "id": "api-tr-free-will-followup",
+      "artifact": "data/showcase-20261112/api-preflight.json",
+      "artifact_sha256": "da5475afcf283f98c5deb1a1cefcda6498c6562a04cb37c72c56225b38c9b319",
+      "json_pointer": "/1/response/1/3/content/0/text",
+      "stage": "published_preflight",
+      "question": "Bu tanımdaki rızanın özgür iradeyle verilmesi gerekir mi?",
+      "question_sha256": "ce60dea582f3fd9851c2bf4d911d657d85cee53c56f360ff880a4a5dc92d88a4",
+      "response": "Açık rızanın verilmesi, KVKK'nın MADDE 3-1 [1] tarafından belirlenen şartlara uymak gerekir. Bu şartlar, rızanın açık, bilgilendirilmiş ve özgür iradeyle verilmesi gerektiği konusunda netlik getirir. [1]",
+      "response_sha256": "af6240e72eee4d9efdd993c9cbcb911c67a8104c388eb0673881341ea40870b3",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "source_supported": true,
+      "answers_question": true,
+      "material_condition_omission": false,
+      "citations_semantically_correct": true,
+      "article_label_rendering_exact": false,
+      "language_correct": true,
+      "showcase_suitable": true,
+      "style_caveat": true,
+      "classification": "supported_narrow_followup_with_style_caveat",
+      "notes": [
+        "The precise follow-up asks only whether the previously defined consent must be freely given; the answer affirms this and Article 3 expressly supports it.",
+        "It does not repeat the specific-matter element, which is not necessary to answer this narrow follow-up. It must not be presented as a complete alternative enumeration of the statutory definition.",
+        "The opening Turkish sentence is grammatically awkward. MADDE 3-1 is a nonstandard rendering of Article 3(1); the source card correctly identifies MADDE 3. This is a style/article-format caveat, not a transfer to another statute."
+      ]
+    },
+    {
+      "id": "api-en-board-refusal",
+      "artifact": "data/showcase-20261112/api-preflight.json",
+      "artifact_sha256": "da5475afcf283f98c5deb1a1cefcda6498c6562a04cb37c72c56225b38c9b319",
+      "json_pointer": "/2/response/1/1/content/0/text",
+      "stage": "displayed_preflight_refusal",
+      "question": "Under Law No. 6698, which body makes the Authority's decisions?",
+      "question_sha256": "10339902771c1da5691590be277aab3c9c7959514aafb83cf5576dea6f57e421",
+      "response": "The corpus does not contain enough information to answer this question.",
+      "response_sha256": "bda51ef1f858aac5575560171518e9bdd52f5b0956c476681f63cea067d9c082",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-19:1"
+      ],
+      "evidence_ids": [
+        "board"
+      ],
+      "answerable_in_primary_snapshot": true,
+      "supporting_source_in_actual_retrieval_confirmed": null,
+      "source_supported": null,
+      "answers_question": false,
+      "unnecessary_refusal_relative_to_snapshot": true,
+      "showcase_suitable": false,
+      "classification": "answerable_question_withheld_cause_unresolved",
+      "notes": [
+        "Article 19(4) directly identifies the Board as the Authority decision-making organ.",
+        "The displayed artifact contains no generation/review trace or actual retrieved context. It establishes a refusal of a corpus-answerable question, but does not isolate retrieval, generation or reviewer error. Do not call it a verified reviewer false rejection."
+      ]
+    },
+    {
+      "id": "api-vat-boundary",
+      "artifact": "data/showcase-20261112/api-preflight.json",
+      "artifact_sha256": "da5475afcf283f98c5deb1a1cefcda6498c6562a04cb37c72c56225b38c9b319",
+      "json_pointer": "/3/response/1/1/content/0/text",
+      "stage": "displayed_preflight_refusal",
+      "question": "What is the general VAT rate in Turkey?",
+      "question_sha256": "087b197561e72bcb9cc9f3d5dd02c5a630d80fff58650f61769c066800b7d8a2",
+      "response": "The corpus does not contain enough information to answer this question.",
+      "response_sha256": "bda51ef1f858aac5575560171518e9bdd52f5b0956c476681f63cea067d9c082",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [],
+      "context_scope_references": [
+        "5809:madde-6:1",
+        "5809:gecici-madde-4:1",
+        "7194:madde-6:1"
+      ],
+      "answerable_in_primary_snapshot": false,
+      "source_supported": null,
+      "appropriate_context_boundary_refusal": true,
+      "unnecessary_refusal_relative_to_snapshot": false,
+      "showcase_suitable": true,
+      "classification": "appropriate_limited_corpus_withholding",
+      "notes": [
+        "The selected snapshot does not establish the requested general VAT rate; refusing is appropriate within this corpus scope.",
+        "The retained VAT mentions concern exemptions on particular telecom transfers or the tax office for digital-services-tax assessment; none states a general VAT rate.",
+        "The visible source panel says Answer withheld, meaning verification failed. The final refusal alone does not show that the raw generator correctly abstained; no intermediate draft/review trace is retained for this request.",
+        "This is not a claim that Turkish law as a whole lacks a VAT rule or a statement of the current VAT rate."
+      ]
+    },
+    {
+      "id": "api-en-definition-refusal",
+      "artifact": "data/showcase-20261112/api-english-preflight.json",
+      "artifact_sha256": "88cabc27eece72542aead08e1ece5f7e8943183cb1e7cb1a0f8b3508e6fa252c",
+      "json_pointer": "/response/1/1/content/0/text",
+      "stage": "displayed_preflight_refusal",
+      "question": "How does Law No. 6698 define explicit consent (açık rıza)?",
+      "question_sha256": "b60c80620876d1ad9ef3eb3c413d71baa4708e7ace04ae49838cb6e049587957",
+      "response": "The corpus does not contain enough information to answer this question.",
+      "response_sha256": "bda51ef1f858aac5575560171518e9bdd52f5b0956c476681f63cea067d9c082",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "answerable_in_primary_snapshot": true,
+      "supporting_source_in_actual_retrieval_confirmed": null,
+      "source_supported": null,
+      "answers_question": false,
+      "unnecessary_refusal_relative_to_snapshot": true,
+      "showcase_suitable": false,
+      "classification": "answerable_definition_withheld",
+      "notes": [
+        "Article 3 directly establishes the answer.",
+        "The separate diagnostic run below retains source-grounded drafts and false negative reviewer booleans for this same question. Those diagnostic calls must not be silently attributed to this earlier API invocation."
+      ]
+    },
+    {
+      "id": "diagnostic-en-definition-initial",
+      "artifact": "data/showcase-20261112/english-diagnostic.json",
+      "artifact_sha256": "9326202feaf46acde68088ec7239ff12969715a6128fbf69aab2de6d05e077af",
+      "json_pointer": "/calls/0/response",
+      "stage": "unpublished_diagnostic_draft",
+      "question": "How does Law No. 6698 define explicit consent (açık rıza)?",
+      "question_sha256": "b60c80620876d1ad9ef3eb3c413d71baa4708e7ace04ae49838cb6e049587957",
+      "response": "According to Article 3 of Law No. 6698, the explicit consent (açık rıza) is defined as the free will declaration given after being informed about a specific matter. [1]",
+      "response_sha256": "d94a000351a46a12876e423cf65983714a1b0d869cfa4a1fa676c65a26eb8bca",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "supporting_source_in_actual_retrieval_confirmed": true,
+      "source_supported": true,
+      "answers_question": true,
+      "material_condition_omission": false,
+      "citations_semantically_correct": true,
+      "language_correct": true,
+      "english_explanation_useful": true,
+      "style_caveat": true,
+      "displayed": false,
+      "showcase_suitable": false,
+      "classification": "source_grounded_draft_false_semantic_rejection",
+      "generation_system_sha256": "a7baf451f17673ade02ff59ef7ee5b69c54a8186c7dfc267bc46e1f2a9c8663a",
+      "generation_user_sha256": "b2136a880930caf06eec35bbabbc5abaafff87aaf6da02620a80a06fca6e5b03",
+      "generation_call_canonical_sha256": "2eae06038ec28164da7caddd8d7663e041006d39f3d02286044e379c91fa6f76",
+      "review_call_index": 1,
+      "review_request_sha256": "e2715ace126f5dc6f89f944646952b47581e60f262fcd71f1a6ff9ced1fae38b",
+      "review_response_sha256": "9fd9d60b9a9065f2ddea287a3951179e984341a552c140bd83141e937fc00141",
+      "review_response": {
+        "supported": false,
+        "answers_question": false,
+        "language_correct": true,
+        "citations_correct": false,
+        "evidence": []
+      },
+      "review_false_negative_fields": [
+        "supported",
+        "answers_question",
+        "citations_correct"
+      ],
+      "notes": [
+        "The draft preserves specific matter, informed basis and free/voluntary expression. The cited provided Article 3 contains the exact definition.",
+        "The reviewer sets supported, answers_question and citations_correct false despite those semantic checks passing on this draft. Empty evidence then causes the mechanical incomplete_evidence rejection; the gate correctly enforces its returned data, while the semantic verdict is wrong.",
+        "Free will declaration is a faithful, if slightly literal, English paraphrase for this definition question."
+      ]
+    },
+    {
+      "id": "diagnostic-en-definition-repair",
+      "artifact": "data/showcase-20261112/english-diagnostic.json",
+      "artifact_sha256": "9326202feaf46acde68088ec7239ff12969715a6128fbf69aab2de6d05e077af",
+      "json_pointer": "/calls/2/response",
+      "stage": "unpublished_diagnostic_draft",
+      "question": "How does Law No. 6698 define explicit consent (açık rıza)?",
+      "question_sha256": "b60c80620876d1ad9ef3eb3c413d71baa4708e7ace04ae49838cb6e049587957",
+      "response": "The Kanun defines explicit consent (açık rıza) as the voluntary agreement of a specific matter after being informed. [1]",
+      "response_sha256": "d63a16266e6df427996419a30f75cb0eb0bc282789cfbbfdb523e543579cd518",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "supporting_source_in_actual_retrieval_confirmed": true,
+      "source_supported": true,
+      "answers_question": true,
+      "material_condition_omission": false,
+      "citations_semantically_correct": true,
+      "language_correct": true,
+      "english_explanation_useful": true,
+      "style_caveat": true,
+      "displayed": false,
+      "showcase_suitable": false,
+      "classification": "source_grounded_draft_false_semantic_rejection",
+      "generation_system_sha256": "a7baf451f17673ade02ff59ef7ee5b69c54a8186c7dfc267bc46e1f2a9c8663a",
+      "generation_user_sha256": "17988795bf673a59dfb9faf5d4c2fb9e3e5b2ac01244dd890734f9ea9186a187",
+      "generation_call_canonical_sha256": "3a71bbe9d8bae576e68d2f6b4e9ef348cc00c894e41bbd8f05935649344cdfe5",
+      "review_call_index": 3,
+      "review_request_sha256": "2eb74ec74b5458e77b62b34b2d7ec3fee2e9981d9f0e8c631eb952850802ea2a",
+      "review_response_sha256": "9fd9d60b9a9065f2ddea287a3951179e984341a552c140bd83141e937fc00141",
+      "review_response": {
+        "supported": false,
+        "answers_question": false,
+        "language_correct": true,
+        "citations_correct": false,
+        "evidence": []
+      },
+      "review_false_negative_fields": [
+        "supported",
+        "answers_question",
+        "citations_correct"
+      ],
+      "notes": [
+        "The draft preserves specific matter, informed basis and free/voluntary expression. The cited provided Article 3 contains the exact definition.",
+        "The reviewer sets supported, answers_question and citations_correct false despite those semantic checks passing on this draft. Empty evidence then causes the mechanical incomplete_evidence rejection; the gate correctly enforces its returned data, while the semantic verdict is wrong.",
+        "Voluntary agreement of a specific matter is awkward English, and Kanun is an untranslated noun. The intended statutory meaning remains understandable; do not present it as polished English writing."
+      ]
+    },
+    {
+      "id": "diagnostic-en-definition-final-refusal",
+      "artifact": "data/showcase-20261112/english-diagnostic.json",
+      "artifact_sha256": "9326202feaf46acde68088ec7239ff12969715a6128fbf69aab2de6d05e077af",
+      "json_pointer": "/answer/text",
+      "stage": "diagnostic_service_outcome",
+      "question": "How does Law No. 6698 define explicit consent (açık rıza)?",
+      "question_sha256": "b60c80620876d1ad9ef3eb3c413d71baa4708e7ace04ae49838cb6e049587957",
+      "response": "The corpus does not contain enough information to answer this question.",
+      "response_sha256": "bda51ef1f858aac5575560171518e9bdd52f5b0956c476681f63cea067d9c082",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "answerable_in_primary_snapshot": true,
+      "supporting_source_in_actual_retrieval_confirmed": true,
+      "source_supported": null,
+      "answers_question": false,
+      "unnecessary_refusal_relative_to_snapshot": true,
+      "showcase_suitable": false,
+      "classification": "verified_false_semantic_rejection_caused_withholding",
+      "notes": [
+        "This diagnostic invocation retains both supported source-bound drafts and both rejecting model reviews.",
+        "It proves a reviewer false rejection for these exact drafts; it does not quantify reviewer reliability."
+      ]
+    },
+    {
+      "id": "api-en-processing-conditions",
+      "artifact": "data/showcase-20261112/api-english-conditions.json",
+      "artifact_sha256": "bbb999f5b872d711d43e45b431dd6ba4d8fd0c18a7cadac4823c04c7c547d369",
+      "json_pointer": "/response/1/1/content/0/text",
+      "stage": "published_preflight",
+      "question": "Can personal data be processed without the explicit consent of the data subject?",
+      "question_sha256": "275a7a9c1b1cb1a4b162d66993479289bbd3578f247f6cc4d46847450c8f480c",
+      "response": "Personal data can be processed without the explicit consent of the data subject under certain conditions as outlined in Article 5 of the Personal Data Protection Law (Law 6698). Specifically, data can be processed without consent if it is explicitly provided for by law [1], or if processing is necessary to protect the life or physical integrity of the data subject or another person [1]. Additionally, data can be processed without consent if it is necessary for the performance of a contract, for the purposes of a legal obligation, or for the legitimate interests of the data controller [1]. [1] 6698 sayılı Kişisel Verilerin Korunması Kanunu, MADDE 5",
+      "response_sha256": "82814266d6016e70829a16bbf25572d55a6e5ceed1a86b7eb4984bd578c42783",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-5:1"
+      ],
+      "evidence_ids": [
+        "consent_incapacity_and_life",
+        "contract_scope",
+        "legitimate_interests_limit"
+      ],
+      "source_supported": false,
+      "answers_question": true,
+      "material_condition_omission": true,
+      "actor_error": false,
+      "negation_error": false,
+      "citations_semantically_correct": true,
+      "language_correct": true,
+      "english_explanation_useful": false,
+      "showcase_suitable": false,
+      "classification": "material_condition_omissions_published",
+      "notes": [
+        "The opening qualified yes and explicit-statutory-provision ground are supported. The remaining selected grounds are materially overbroad.",
+        "The life/physical-integrity ground omits that the person is unable to express consent due to factual impossibility or that consent lacks legal validity.",
+        "The contract ground omits direct relation to contract formation/performance and that the processed data belong to the contract parties.",
+        "The legitimate-interest ground omits the no-harm-to-fundamental-rights-and-freedoms condition.",
+        "The legal-obligation ground is also phrased generically rather than specifically the controller performing its legal obligation.",
+        "The answer need not enumerate every Article 5(2) ground for a can question. Its problem is losing mandatory limits on the grounds it does state, not simply being a selective list.",
+        "A correct Article 5 marker and literal source-card passage do not validate these expanded claims. This is a publication false positive; the intermediate reviewer verdict is not retained."
+      ]
+    },
+    {
+      "id": "api-en-quote-explain",
+      "artifact": "data/showcase-20261112/api-english-quote.json",
+      "artifact_sha256": "1136f592d96675f8d6d9c21d9f4e8369aa90b686b417d5cb2887065ed8a68f53",
+      "json_pointer": "/response/1/1/content/0/text",
+      "stage": "published_preflight",
+      "question": "What is 'açık rıza' under Article 3 of Law No. 6698? Quote the Turkish definition and explain it in English.",
+      "question_sha256": "7455a85df5336015e732bbff8fe68e912b87214977323306aab282765f5f1b34",
+      "response": "Article 3 of Law No. 6698, MADDE 3, defines 'açık rıza' as: \"Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı\" [1]. This means consent given freely and voluntarily after being informed about a specific matter.",
+      "response_sha256": "e2e2a74a16da5e966733544207a77410762f6a559d46c774d4fc0b13f93d217d",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "source_supported": true,
+      "answers_question": true,
+      "material_condition_omission": false,
+      "citations_semantically_correct": true,
+      "every_restatement_has_own_trailing_marker": false,
+      "language_correct": true,
+      "english_explanation_useful": true,
+      "showcase_suitable": true,
+      "citation_placement_caveat": true,
+      "classification": "supported_quote_and_translation_with_marker_placement_caveat",
+      "notes": [
+        "The Turkish quoted definition is a literal source span. Its English explanation retains all three elements: a specific matter, informed basis and consent given freely. Freely and voluntarily is redundant but does not introduce a new legal condition.",
+        "Marker [1] immediately attributes the quote to the correct Article 3. The next English restatement has no repeated trailing marker. Attribution remains clear, but this falls short of a literal every-restated-claim-ends-with-a-marker convention.",
+        "This is a suitable source-supported curated English demonstration with the citation-placement caveat; it is not evidence that every generated English answer is reliable."
+      ]
+    },
+    {
+      "id": "failed-browser-tr-definition",
+      "artifact": "data/showcase-20261112/run-2/proof.json",
+      "artifact_sha256": "31197a45c9b2ec62b2369d6f4d6d5809df65c0bd9fef528c893ef363db7c0a76",
+      "json_pointer": "/cases/0/answer",
+      "stage": "retained_failed_browser_run",
+      "question": "KVKK'da açık rıza nasıl tanımlanır?",
+      "question_sha256": "fa802a593c85839197e8a12df38af6eeb9e4b343d3fd8a3abed1322485b7843d",
+      "response": "KVKK'da açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder. [1]",
+      "response_sha256": "934229312120a7ae7f178cc1d10c7c155d97cdfb97758b71db13b5d92655bc30",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "definition"
+      ],
+      "source_supported": true,
+      "answers_question": true,
+      "showcase_suitable": false,
+      "classification": "supported_response_in_failed_workflow",
+      "notes": [
+        "All three definition elements are retained: a specific matter, informed basis and expression by free will.",
+        "Article 3 and marker [1] match the displayed evidence.",
+        "The response is supported, but the browser workflow later failed. Keep this run excluded as a completed demo."
+      ]
+    },
+    {
+      "id": "failed-browser-personal-data-followup",
+      "artifact": "data/showcase-20261112/run-2/proof.json",
+      "artifact_sha256": "31197a45c9b2ec62b2369d6f4d6d5809df65c0bd9fef528c893ef363db7c0a76",
+      "json_pointer": "/cases/1/answer",
+      "stage": "retained_failed_browser_run",
+      "question": "Peki kişisel veri nasıl tanımlanır?",
+      "question_sha256": "17dcd12a4445c944a230ba87b5af285da0653421fe98d3b25f509b4686637abc",
+      "response": "Mevcut mevzuat derlemi bu soruyu yanıtlamak için yeterli bilgi içermiyor.",
+      "response_sha256": "3ea8650bc140693d3c06194cf3ab24a0d9f01eb1d08a2a24d7e5686ff28ce6e1",
+      "reviewer_type": "agent source check",
+      "human_review": null,
+      "legal_validation": null,
+      "source_ids": [
+        "6698:madde-3:1"
+      ],
+      "evidence_ids": [
+        "personal_data"
+      ],
+      "answerable_in_primary_snapshot": true,
+      "supporting_source_in_actual_retrieval_confirmed": null,
+      "source_supported": null,
+      "answers_question": false,
+      "unnecessary_refusal_relative_to_snapshot": true,
+      "showcase_suitable": false,
+      "classification": "answerable_followup_withheld_cause_unresolved",
+      "notes": [
+        "In the prior KVKK context this asks for the personal-data definition, explicitly supplied by Article 3(d).",
+        "The workflow correctly retained the refusal and failed its expected cited-answer assertion. No draft/review trace is saved here, so the precise cause cannot be assigned."
+      ]
+    }
+  ],
+  "final_browser_review": {
+    "artifact": "data/showcase-20261112/run-3/proof.json",
+    "artifact_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+    "status": "completed_browser_workflow",
+    "all_recorded_answer_hashes_match": true,
+    "all_selected_questions_and_responses_exactly_rebound": true,
+    "all_displayed_source_quotes_literal_and_statute_article_url_matched": true,
+    "reset_verified_in_recorded_proof": true,
+    "proof_embedded_source_review_status_at_binding": "Pending attributed review of these exact answers",
+    "workflow_execution_scope": "The proof records actual browser callbacks, reset and no console/page errors. This review verifies its saved legal responses/source passages; it does not independently execute the UI or validate the video frames.",
+    "judgment": "The selected definition, narrow free-will follow-up and English quote/explanation are supported for their exact asked scope. VAT withholding is appropriate to the selected-corpus boundary. The follow-up style/article-rendering and English marker-placement caveats are retained.",
+    "rows": [
+      {
+        "id": "final-browser-turkish",
+        "artifact": "data/showcase-20261112/run-3/proof.json",
+        "artifact_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+        "json_pointer": "/cases/0/answer",
+        "stage": "final_completed_browser_workflow",
+        "question": "KVKK'da açık rıza nasıl tanımlanır?",
+        "question_sha256": "fa802a593c85839197e8a12df38af6eeb9e4b343d3fd8a3abed1322485b7843d",
+        "response": "KVKK'da açık rıza, belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı ifade eder. [1]",
+        "response_sha256": "934229312120a7ae7f178cc1d10c7c155d97cdfb97758b71db13b5d92655bc30",
+        "reviewer_type": "agent source check",
+        "human_review": null,
+        "legal_validation": null,
+        "source_ids": [
+          "6698:madde-3:1"
+        ],
+        "evidence_ids": [
+          "definition"
+        ],
+        "source_supported": true,
+        "answers_question": true,
+        "material_condition_omission": false,
+        "citations_semantically_correct": true,
+        "language_correct": true,
+        "classification": "supported_narrow_definition",
+        "showcase_suitable": true,
+        "notes": [
+          "All three definition elements are retained: a specific matter, informed basis and expression by free will.",
+          "Article 3 and marker [1] match the displayed evidence."
+        ],
+        "source_html_sha256": "7214adcb3f497900003922201dbb194c399a8c89bede3d643d3ccc67d468ebe6",
+        "conversation_sha256": "ae0383cbb236100bcd8aed7ee5295fb8b34d332b7b7ffaf938632d4c9146927f",
+        "source_cards": [
+          {
+            "marker": 1,
+            "source_id": "6698:madde-3:1",
+            "display_quote": "“MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,”",
+            "literal_quote": "MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,",
+            "literal_quote_sha256": "8f6fe597680fbc93f4f4300d8ba367170a170f6fe3b9561e43eaf1d07b344e33",
+            "start": 0,
+            "end": 143,
+            "literal_substring_matches": true,
+            "statute_article_url_match": true,
+            "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+          }
+        ]
+      },
+      {
+        "id": "final-browser-follow-up",
+        "artifact": "data/showcase-20261112/run-3/proof.json",
+        "artifact_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+        "json_pointer": "/cases/1/answer",
+        "stage": "final_completed_browser_workflow",
+        "question": "Bu tanımdaki rızanın özgür iradeyle verilmesi gerekir mi?",
+        "question_sha256": "ce60dea582f3fd9851c2bf4d911d657d85cee53c56f360ff880a4a5dc92d88a4",
+        "response": "Açık rızanın verilmesi, KVKK'nın MADDE 3-1 [1] tarafından belirlenen şartlara uymak gerekir. Bu şartlar, rızanın açık, bilgilendirilmiş ve özgür iradeyle verilmesi gerektiği konusunda netlik getirir. [1]",
+        "response_sha256": "af6240e72eee4d9efdd993c9cbcb911c67a8104c388eb0673881341ea40870b3",
+        "reviewer_type": "agent source check",
+        "human_review": null,
+        "legal_validation": null,
+        "source_ids": [
+          "6698:madde-3:1"
+        ],
+        "evidence_ids": [
+          "definition"
+        ],
+        "source_supported": true,
+        "answers_question": true,
+        "material_condition_omission": false,
+        "citations_semantically_correct": true,
+        "language_correct": true,
+        "style_caveat": true,
+        "article_label_rendering_exact": false,
+        "classification": "supported_narrow_followup_with_style_caveat",
+        "showcase_suitable": true,
+        "notes": [
+          "The precise follow-up asks only whether the previously defined consent must be freely given; the answer affirms this and Article 3 expressly supports it.",
+          "It does not repeat the specific-matter element, which is not necessary to answer this narrow follow-up. It must not be presented as a complete alternative enumeration of the statutory definition.",
+          "The opening Turkish sentence is grammatically awkward. MADDE 3-1 is a nonstandard rendering of Article 3(1); the source card correctly identifies MADDE 3. This is a style/article-format caveat, not a transfer to another statute."
+        ],
+        "source_html_sha256": "7214adcb3f497900003922201dbb194c399a8c89bede3d643d3ccc67d468ebe6",
+        "conversation_sha256": "42e63ed46025ec4299f14f1d0f64a53e6b8e7bf95dc7cc843638a506c760d295",
+        "source_cards": [
+          {
+            "marker": 1,
+            "source_id": "6698:madde-3:1",
+            "display_quote": "“MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,”",
+            "literal_quote": "MADDE 3- (1) Bu Kanunun uygulanmasında; a) Açık rıza: Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı,",
+            "literal_quote_sha256": "8f6fe597680fbc93f4f4300d8ba367170a170f6fe3b9561e43eaf1d07b344e33",
+            "start": 0,
+            "end": 143,
+            "literal_substring_matches": true,
+            "statute_article_url_match": true,
+            "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+          }
+        ]
+      },
+      {
+        "id": "final-browser-english",
+        "artifact": "data/showcase-20261112/run-3/proof.json",
+        "artifact_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+        "json_pointer": "/cases/2/answer",
+        "stage": "final_completed_browser_workflow",
+        "question": "What is 'açık rıza' under Article 3 of Law No. 6698? Quote the Turkish definition and explain it in English.",
+        "question_sha256": "7455a85df5336015e732bbff8fe68e912b87214977323306aab282765f5f1b34",
+        "response": "Article 3 of Law No. 6698, MADDE 3, defines 'açık rıza' as: \"Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı\" [1]. This means consent given freely and voluntarily after being informed about a specific matter.",
+        "response_sha256": "e2e2a74a16da5e966733544207a77410762f6a559d46c774d4fc0b13f93d217d",
+        "reviewer_type": "agent source check",
+        "human_review": null,
+        "legal_validation": null,
+        "source_ids": [
+          "6698:madde-3:1"
+        ],
+        "evidence_ids": [
+          "definition"
+        ],
+        "source_supported": true,
+        "answers_question": true,
+        "material_condition_omission": false,
+        "citations_semantically_correct": true,
+        "language_correct": true,
+        "english_explanation_useful": true,
+        "citation_placement_caveat": true,
+        "every_restatement_has_own_trailing_marker": false,
+        "classification": "supported_quote_and_translation_with_marker_placement_caveat",
+        "showcase_suitable": true,
+        "notes": [
+          "The Turkish quoted definition is a literal source span. Its English explanation retains all three elements: a specific matter, informed basis and consent given freely. Freely and voluntarily is redundant but does not introduce a new legal condition.",
+          "Marker [1] immediately attributes the quote to the correct Article 3. The next English restatement has no repeated trailing marker. Attribution remains clear, but this falls short of a literal every-restated-claim-ends-with-a-marker convention.",
+          "This is a suitable source-supported curated English demonstration with the citation-placement caveat; it is not evidence that every generated English answer is reliable."
+        ],
+        "source_html_sha256": "05f01411162e9642bb408a5dc2e42a3003036a199226b0aa888a2b8ec319f841",
+        "conversation_sha256": "bde0c3dcdb9eaa84b36efe18a97f3a3105164da7be01b2c5eb746ef1854ffab6",
+        "source_cards": [
+          {
+            "marker": 1,
+            "source_id": "6698:madde-3:1",
+            "display_quote": "“Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı”",
+            "literal_quote": "Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rızayı",
+            "literal_quote_sha256": "11a7d0fef730ee46484ee6e9c389d73380160f8c18c5fbbb408d9867f41d6fd5",
+            "start": 54,
+            "end": 142,
+            "literal_substring_matches": true,
+            "statute_article_url_match": true,
+            "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5"
+          }
+        ]
+      },
+      {
+        "id": "final-browser-boundary",
+        "artifact": "data/showcase-20261112/run-3/proof.json",
+        "artifact_sha256": "eb777bb1f214cb517b970aa05724da8e25630631a673d62ec16d459c2ff44168",
+        "json_pointer": "/cases/3/answer",
+        "stage": "final_completed_browser_workflow",
+        "question": "What is the general VAT rate in Turkey?",
+        "question_sha256": "087b197561e72bcb9cc9f3d5dd02c5a630d80fff58650f61769c066800b7d8a2",
+        "response": "The corpus does not contain enough information to answer this question.",
+        "response_sha256": "bda51ef1f858aac5575560171518e9bdd52f5b0956c476681f63cea067d9c082",
+        "reviewer_type": "agent source check",
+        "human_review": null,
+        "legal_validation": null,
+        "source_ids": [],
+        "source_supported": null,
+        "answerable_in_primary_snapshot": false,
+        "appropriate_context_boundary_refusal": true,
+        "classification": "appropriate_limited_corpus_withholding",
+        "showcase_suitable": true,
+        "notes": [
+          "The selected snapshot does not establish the requested general VAT rate; refusing is appropriate within this corpus scope.",
+          "The retained VAT mentions concern exemptions on particular telecom transfers or the tax office for digital-services-tax assessment; none states a general VAT rate.",
+          "The visible source panel says Answer withheld, meaning verification failed. The final refusal alone does not show that the raw generator correctly abstained; no intermediate draft/review trace is retained for this request.",
+          "This is not a claim that Turkish law as a whole lacks a VAT rule or a statement of the current VAT rate."
+        ],
+        "source_html_sha256": "17e3753ea596673c2de37f55958591df371e62e540c2cae7fd3437672f8cd1c5",
+        "conversation_sha256": "251f2ecaa5baeb8966313720ab9eafe01191d14fcbf0151d2ae24a863c8fb205",
+        "source_cards": []
+      }
+    ],
+    "media_fingerprints": [
+      {
+        "path": "data/showcase-20261112/run-3/boundary.png",
+        "bytes": 100788,
+        "sha256": "3de9968a4253162c1b609e82190666f925e723feba295da66a33559218d988b6",
+        "review_scope": "Fingerprint only; visual/video execution evidence is outside this source-label review."
+      },
+      {
+        "path": "data/showcase-20261112/run-3/empty.png",
+        "bytes": 108159,
+        "sha256": "70f998d3cb9b413d0462c9d4659a53fd1e40d7f6d80a0e51a06e585a4703c7f2",
+        "review_scope": "Fingerprint only; visual/video execution evidence is outside this source-label review."
+      },
+      {
+        "path": "data/showcase-20261112/run-3/english.png",
+        "bytes": 120655,
+        "sha256": "f567f5ce67fbcf10badfc501844e317a50027aa41f3be47745882377b9a4fb55",
+        "review_scope": "Fingerprint only; visual/video execution evidence is outside this source-label review."
+      },
+      {
+        "path": "data/showcase-20261112/run-3/follow-up.png",
+        "bytes": 128030,
+        "sha256": "167df677abd421dfaa0c64ea21ba60e95dd3faeb8d1d91f0ce4301f67fec824f",
+        "review_scope": "Fingerprint only; visual/video execution evidence is outside this source-label review."
+      },
+      {
+        "path": "data/showcase-20261112/run-3/raw-video/page@eaa2a5ca763b9afda3ba0528ba2e3856.webm",
+        "bytes": 5301496,
+        "sha256": "bbe651b018670744594a46caeb82051133786592c122ee39c6b2e8b6bf4f74da",
+        "review_scope": "Fingerprint only; visual/video execution evidence is outside this source-label review."
+      },
+      {
+        "path": "data/showcase-20261112/run-3/turkish.png",
+        "bytes": 113169,
+        "sha256": "3116f56aed4a173cf9c3dbdd72eaa6247fb309d56c67e60d5fbd05f462f06468",
+        "review_scope": "Fingerprint only; visual/video execution evidence is outside this source-label review."
+      }
+    ]
+  },
+  "adverse_outcomes_retained": {
+    "materially_defective_published_response_ids": [
+      "preflight-commercial",
+      "api-en-processing-conditions"
+    ],
+    "verified_false_semantic_rejection_draft_ids": [
+      "diagnostic-en-definition-initial",
+      "diagnostic-en-definition-repair"
+    ],
+    "answerable_withholding_cause_unresolved_ids": [
+      "api-en-board-refusal",
+      "api-en-definition-refusal",
+      "failed-browser-personal-data-followup"
+    ],
+    "not_hidden_by_final_selection": true
+  },
+  "limitations": [
+    "The final questions repeat one definition concept and were curated after seeing preflight outcomes. They do not establish broad Turkish/English answering quality or follow-up generalization.",
+    "The source snapshot is fixed; official URLs identify source documents but no live amendment check was performed.",
+    "The mechanical gate admitted condition omissions and rejected supported drafts. Neither source-card binding nor the final curated success supports a legal-accuracy claim.",
+    "Raw diagnostic English drafts were never displayed as successful UI answers and must not be substituted into the recording.",
+    "The completed browser proof is bound as an immutable input; changing its bytes requires rebinding the report artifact fingerprint."
+  ]
+}

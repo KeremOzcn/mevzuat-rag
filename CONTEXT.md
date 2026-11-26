@@ -6,6 +6,21 @@ golden set.
 
 ## Language
 
+### Product and research scope
+
+**RAG application**:
+The legislation-research demonstration over a corpus snapshot, with source-bound
+answers and explicit refusal or withholding outcomes.
+
+**Training experiment**:
+A separately evaluated research trial of evidence-grounded answering behavior.
+Its adapter artifacts and findings are supporting research, distinct from the
+RAG application's demonstrated capabilities.
+
+**Portfolio release**:
+A reviewed snapshot of the RAG application, reproduction instructions, recorded
+demonstration and disclosed evaluation limits for sharing the engineering work.
+
 ### Legal sources
 
 **Mevzuat**:
@@ -26,6 +41,10 @@ documents to an in-scope statute.
 The current text of a statute with all amendments applied inline, as served
 by mevzuat.gov.tr; the only thing this system answers from.
 _Avoid_: latest version, current law
+
+**Corpus snapshot**:
+The selected consolidated texts as downloaded for a particular preparation
+of the corpus; it does not imply continuous monitoring of amendments.
 
 **Amendment annotation**:
 An inline marker recording where and when an article was added or changed
@@ -64,6 +83,10 @@ may state as law.
 **Faithfulness**:
 The property that every answer claim appears in, or is a trivial rephrasing
 of, the retrieved context.
+
+**Withheld answer**:
+A draft excluded from display because its citations or supporting evidence
+could not be verified; this does not establish that no relevant provision exists.
 
 **Refusal**:
 An answer that declines because the retrieved context does not support one;

@@ -1,145 +1,191 @@
-# mevzuat-rag
+# Mevzuat RAG
 
-Citation-enforced retrieval-augmented generation over Turkish legislation.
-Ask questions about Turkish statutes; every answer carries numbered citation
-markers bound to the exact article and passage it rests on — and the
-evaluation harness checks that binding mechanically, not by trusting the
-model.
+A local research assistant for **five Turkish statutes**, with Turkish and
+English questions, article-level citations, and inspectable source passages.
+An independent capstone applying concepts from the
+[IBM Generative AI Engineering Professional Certificate](https://www.coursera.org/professional-certificates/ibm-generative-ai-engineering).
 
-![CI](https://github.com/KeremOzcn/mevzuat-rag/actions/workflows/ci.yml/badge.svg)
+![Mevzuat research workspace](docs/assets/portfolio-turkish.png)
 
-## Why this project
+[Watch the 64-second captioned demo](docs/assets/mevzuat-rag-demo.mp4) ·
+[English screenshot](docs/assets/portfolio-english.png) ·
+[Portfolio summary](docs/PORTFOLIO.md)
 
-Two differentiators in one repo:
+The project demonstrates document ingestion, multilingual retrieval, local
+inference, citation validation, session isolation, and reproducible evaluation.
+It is a research demonstration, **not legal advice**. Sources are a downloaded
+consolidated-text snapshot; the application does not continuously monitor amendments.
 
-1. **Turkish-language retrieval.** Agglutinative morphology, article-structured
-   PDFs, and an all-Turkish corpus stress RAG far more than the usual demo
-   datasets do.
-2. **Verifiable answers.** The citation contract (see
-   [ADR-0003](docs/adr/0003-citation-contract.md)): if the model cites an
-   article, that article was in the retrieved context — a property the
-   pipeline enforces and the eval harness measures.
+## Run locally
 
-## Status — Week 2: citation-enforced RAG core
-
-- [x] Corpus selection, glossary, ADRs
-- [x] Polite downloader for mevzuat.gov.tr statute PDFs (cached, validated, retried)
-- [x] PDF extraction + artifact normalization
-- [x] Article-aware chunking (one chunk per MADDE, overflow at fıkra boundaries)
-- [x] Vector index: ChromaDB + local bge-m3 embeddings (cosine, incremental upsert)
-- [x] Retrieval + citation-enforced generation with canonical refusals
-- [x] Multi-turn sessions (query rewriting from the last 6 turns) + Gradio interface
-- [x] Golden-set evaluation: 46 questions (40 answerable + 6 refusal probes), hit@k/MRR,
-      citation validity, refusal correctness — numbers below
-- [x] Deployment packaging (`Dockerfile`, [DEPLOY.md](DEPLOY.md)); public Space creation
-      left as a one-click step for the repo owner
-
-## Evaluation
-
-Hand-built golden set: **46 questions** — 40 answerable (24 Turkish, 16 English)
-with known statute+article, 6 out-of-corpus probes that must trigger the
-canonical refusal. Retrieval is scored at the article level (any chunk of the
-expected article counts). Regenerate with:
+Requires Python 3.12+, [uv](https://docs.astral.sh/uv/), and a running
+[Ollama](https://ollama.com/) server. No paid model API or API key is needed.
 
 ```bash
-uv run python -m mevzuat_rag.eval                  # both stages
-uv run python -m mevzuat_rag.eval --retrieval-only # embeddings only, ~2 s
+ollama pull bge-m3
+ollama pull qwen2.5:7b
+uv sync --frozen
+uv run python -m mevzuat_rag.ingest all
+uv run python -m mevzuat_rag.app --port 7861
 ```
 
-| retrieval mode (40 answerable Qs) | hit@1 | hit@3 | hit@5 | mrr@10 |
-|---|---|---|---|---|
-| dense top-6 (app default) | 0.875 | 0.950 | 0.950 | 0.9125 |
-| dense top-10 | 0.875 | 0.950 | 0.950 | 0.9125 |
-| lexical-rescue rerank of top-20 | 0.725 | 0.925 | 0.925 | 0.8208 |
+Open **http://127.0.0.1:7861**. The app synchronizes the index at startup:
+changed passages are re-embedded, obsolete chunks are removed for the supplied
+statutes, and unchanged text is reused.
 
-The lexical-rescue experiment is an honest negative result: overlap-based
-reranking penalizes paraphrased questions and lost to plain dense retrieval,
-so it is not the default. Answer-side metrics come from running the full
-pipeline (local `qwen2.5:7b`) on all 46 questions, each with a fresh session;
-full per-question detail is committed at
-[`docs/eval-report.json`](docs/eval-report.json).
-
-| answer checks (46 questions) | value |
-|---|---|
-| refusal correctness — out-of-corpus → refuse, in-corpus → answer | **0.935** |
-| citation validity — every `[n]` marker resolves to a retrieved chunk | **0.973** |
-| cited-article match — expected article among cited sources | **0.850** |
-
-Error analysis (the interesting part):
-- **2 false refusals** on in-corpus questions (`g008`, `g032`) — the model
-  chose the canonical refusal where the answer existed in context.
-- **1 missed refusal**: a KDV-rate question was answered by blending the
-  *digital services tax* chunks into an answer about a different tax — the
-  exact over-generalization the citation contract exists to expose.
-- **1 invalid citation** (`[7]`, `[8]` from a 6-chunk context) — caught
-  mechanically, as designed.
-- Article-level misses (`0.85 → 0.935` achievable) are mostly the model
-  citing a *related* article of the same law instead of the expected one.
-
-## How it works
-
-```
-mevzuat.gov.tr PDFs ──download──▶ raw PDFs ──extract/normalize──▶ statute text
-        ──chunk (per MADDE, overflow at fıkra)──▶ 351 citation-ready chunks
-        ──embed (local bge-m3)──▶ ChromaDB (cosine) ──▶ dense retrieval (top-k)
-        ──▶ citation-enforced generation (local qwen2.5:7b) ──▶ [n]-marked answer
-        ──▶ mechanical citation validation ──▶ source panel
-```
-
-Every answer's `[n]` markers are bound to retrieved chunk ids and checked
-mechanically — an answer that cites a chunk outside its retrieved context is
-a failure, by construction (see [ADR-0003](docs/adr/0003-citation-contract.md)).
-Multi-turn conversations rewrite follow-ups ("what about the exceptions?")
-into standalone search queries before retrieval.
-
-## Local-first stack
-
-Zero paid APIs: generation runs on a local Ollama model (qwen2.5:7b) and
-embeddings on Ollama's bge-m3 — see [ADR-0004](docs/adr/0004-local-first-generation-via-ollama.md).
-The `ChatClient` / `EmbeddingClient` protocols are the seam where a hosted
-provider becomes a configuration change.
-
-## Quickstart
-
-Requires [uv](https://docs.astral.sh/uv/) and a running [Ollama](https://ollama.com)
-server with two models:
+An index created before the capstone hardening needs one explicit rebuild:
 
 ```bash
-ollama pull bge-m3 && ollama pull qwen2.5:7b
-uv sync
-
-uv run python -m mevzuat_rag.ingest all      # download -> extract -> chunk
-uv run python -m mevzuat_rag.indexing        # embed chunks -> data/index
-uv run python -m mevzuat_rag.app             # Gradio UI on http://127.0.0.1:7860
+uv run python -m mevzuat_rag.indexing --rebuild
 ```
 
-Tests: `uv run pytest`. Lint: `uv run ruff check .`.
-Model and endpoint overrides live in `.env` (see [`.env.example`](.env.example)).
+Environment overrides are `MEVZUAT_OLLAMA_URL`, `MEVZUAT_CHAT_MODEL`, and
+`MEVZUAT_EMBED_MODEL`; see [.env.example](.env.example). They must be exported
+into the process environment. An `.env` file is not loaded automatically.
+Changing the embedding model requires rebuilding the index.
 
-## Deployment
+## Try the workflow
 
-See [DEPLOY.md](DEPLOY.md): a self-contained Docker image (Ollama + models
-baked in), Hugging Face Spaces steps, and the trade-offs of running
-generation locally ([ADR-0004](docs/adr/0004-local-first-generation-via-ollama.md)).
+1. Ask: **KVKK'da açık rıza nasıl tanımlanır?**
+2. Inspect the numbered markers and the corresponding article cards.
+3. Follow an **Official text** link and compare the excerpt with the statute.
+4. Start a new conversation and ask an English question, such as:
+   **What is 'açık rıza' under Article 3 of Law No. 6698? Quote the Turkish definition and explain it in English.**
+5. Test the boundary with a question about a general VAT rate or the Turkish
+   Constitution. The selected corpus does not establish those answers.
 
-## Corpus
+The five example chips populate bilingual questions. The withdrawal chip explicitly
+labels a corpus-boundary check. A source
+verification failure is shown separately from a lack of corpus support.
+Each browser conversation reconstructs its own history from its transcript;
+model and retrieval resources are shared without sharing conversation turns.
 
-The curated internet/e-commerce subset: **6563** (e-commerce), **5809**
-(electronic communications), **6698** (KVKK, personal-data protection),
-**5651** (internet publications), **7194** (digital services tax — the
-Dijital Hizmet Vergisi provisions). Defined in
-[`corpus/manifest.json`](corpus/manifest.json); source rationale in
-[ADR-0001](docs/adr/0001-mevzuat-gov-tr-pdfs-as-corpus-source.md).
+## How answers are published
 
-Domain language (Statute, Article, Fıkra, citation contract, golden set) is
-defined in [`CONTEXT.md`](CONTEXT.md).
+```mermaid
+flowchart LR
+    A[Official PDFs] --> B[Normalize and split articles]
+    B --> C[bge-m3 embeddings / Chroma]
+    Q[Question and browser history] --> R[Resolve references and retrieve]
+    C --> R
+    R --> G[Local answer draft]
+    G --> V[Citation and evidence checks]
+    V -->|accepted| U[Answer and source cards]
+    V -->|failed| P[One bounded repair]
+    P --> V2[Check again]
+    V2 -->|accepted| U
+    V2 -->|failed| F[Withhold the draft]
+```
 
-Legal note: Turkish statute text is excluded from copyright under FSEK
-No. 5846 art. 1/4. Downloads are cached, rate-limited, and comply with
-mevzuat.gov.tr robots.txt (no disallow, no crawl-delay). Only consolidated
-(current) texts are ingested; amendment history is explicitly out of scope.
+- Articles retain labels such as **MADDE 6/A**, **EK MADDE 2**, and **GEÇİCİ MADDE 5**.
+  Oversized paragraphs remain intact instead of being cut into separate meanings.
+- Generation is bounded and pinned to the question's language. Follow-ups retain
+  the original intent alongside the reference-resolution query.
+- Every published non-refusal must have resolvable `[n]` markers. Missing,
+  malformed, and out-of-range citations cannot be published.
+- A structured model review checks relevance, source attribution, language and
+  claim support. Supporting passages must match the cited source; PDF layout
+  whitespace is tolerated, while cards display the original source span.
+- Named-tax scope checks prevent substituting digital-services-tax provisions
+  for a VAT question. These are entity checks, not stored answers.
+- The semantic reviewer uses the same local model. **Its approval is not
+  independent proof of faithfulness or legal correctness.** The system can
+  still refuse answerable questions or make interpretation errors.
+
+## Evaluation and tests
+
+The source-audited golden set has **46 questions: 41 answerable and 5 out of
+corpus**, across Turkish and English. [The audit](docs/golden-set-audit.md)
+records corrections to the earlier benchmark, including the formerly
+misclassified seller-identification question. Scores before and after those
+corrections are not directly comparable.
+
+```bash
+uv run ruff format --check .
+uv run ruff check .
+uv run pytest -q
+uv run python -m mevzuat_rag.eval --output data/eval/report.json
+# Fast retrieval-only comparison:
+uv run python -m mevzuat_rag.eval --retrieval-only --output data/eval/retrieval.json
+```
+
+The [recorded evaluation](docs/eval-report.json) reports retrieval hit@k,
+statute–article citation matches, refusals, and citation-contract validity.
+Missing citations count as failures for substantive answers. It also records
+model settings, source-code hashes, corpus hashes and the exact golden-set
+fingerprint. Language quality and faithfulness fields remain unscored until
+an attributed independent review is supplied; model self-review is only a
+diagnostic.
+
+See [VALIDATION.md](docs/VALIDATION.md) for the checked behaviors, package
+verification, browser evidence and remaining limits.
+
+### Recorded capstone run
+
+| Check | Result |
+|---|---:|
+| Expected statute–article retrieved within top five | 41/41 |
+| Answerable questions receiving an accepted answer | 25/41 |
+| Answerable questions withheld | 16/41 |
+| Out-of-corpus questions declined | 5/5 |
+| Published answers with valid citation bindings | 25/25 |
+| Expected statute–article cited, over all answerable questions | 25/41 |
+| Independent faithfulness / language review | Not scored |
+
+This is a conservative publication gate with substantial false refusals.
+The 100% citation-binding figure applies only to the 25 published answers;
+it is **not overall answer accuracy**. The retained report includes every
+response and rejection reason. Automated tests cover the engineering
+contracts; they cannot establish legal correctness.
+
+## Research appendix
+
+The application uses `qwen2.5:7b`. Separate local QLoRA experiments produced
+reloadable adapters and reproducible comparisons, but did not establish an
+overall answering-quality improvement. They remain supporting research.
+The original adapter has a private Hugging Face archive with exact-revision
+download and real-inference proof; its adverse results are retained.
+
+[Research index](docs/experiments/README.md) ·
+[Original private release](docs/experiments/huggingface-v1-release.md) ·
+[V3 stopped experiment](docs/experiments/v3-report.md)
+
+## Corpus and refresh
+
+[The manifest](corpus/manifest.json) selects **6563** (e-commerce), **5809**
+(electronic communications), **6698** (personal data), **5651** (internet
+publications) and **7194** (digital-services-tax provisions and amendments).
+Secondary regulations and historical-version reconstruction are not included.
+
+PDF downloads are cached. To fetch a fresh snapshot without deleting the
+existing one, use another data directory:
+
+```bash
+uv run python -m mevzuat_rag.ingest all --data-dir data/refreshed
+uv run python -m mevzuat_rag.app --data-dir data/refreshed --port 7861
+```
+
+Compare source changes and rerun evaluation before claiming refreshed results.
+
+## Packaging and portfolio demonstration
+
+[DEPLOY.md](DEPLOY.md) provides local and Docker instructions. The container
+recipe installs frozen dependencies and downloads its official corpus and
+models at first startup, using persistent data/model volumes. Public hosting
+is not configured. The Linux arm64 container build and a real Gradio API
+answer were checked with cached weights/PDFs and an isolated index; see
+[container evidence](docs/container-smoke.json). Cold downloads, other
+architectures and hosted performance have not been established.
+
+[SHOWCASE.md](docs/SHOWCASE.md) gives the demo sequence and the claims that can
+be supported by the recorded evidence. No certificate credential, public
+hosting, or LinkedIn publication is implied by this repository.
 
 ## License
 
-MIT for the code. Turkish statute text is public official material (FSEK
-5846 art. 1/4) and carries no separate license from this project.
+Code: [MIT](LICENSE). Official Turkish statute text is separate source
+material; source attribution and the original official links are retained.
+
+## Portfolio presentation
+
+Open the [combined portfolio presentation](docs/portfolio/README.md) for the seven-page carousel, draft LinkedIn post and the seven related public Kaggle studies. The application runs locally; a public source repository does not imply a hosted demo or independent legal validation. [Publication notes](docs/PUBLICATION.md) distinguish the current source release from historical verification records.
